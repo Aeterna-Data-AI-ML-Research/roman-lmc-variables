@@ -1,0 +1,35 @@
+# Downloaded observations, simulations, and generated results
+/data/
+/outputs/
+*.asdf
+*.fits
+*.fit
+*.fts
+*.fits.gz
+*.fit.gz
+*.fts.gz
+*.parquet
+*.npy
+*.npz
+*.part
+
+# Python environments and generated caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Local configuration and logs
+.env
+.env.*
+!.env.example
+*.log
+
+# macOS metadata
+.DS_Store
+._*

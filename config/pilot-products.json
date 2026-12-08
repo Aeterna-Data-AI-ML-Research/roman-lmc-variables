@@ -1,0 +1,7 @@
+{
+  "program": "1018",
+  "detector": "WFI09",
+  "filter": "F146",
+  "visit_list": "https://roman-docs.stsci.edu/files/278176851/278176858/1/1796739026355/visits_M.csv",
+  "visits": ["0101802001001002194", "0101802001001002195", "0101802001001002196"]
+}
