@@ -1,0 +1,54 @@
+# Pipeline data explorer
+
+A static, single-page dashboard of what the pipeline has produced: run logs from every `progress.sqlite3`, per-visit diagnostics for the 33-visit WFI09/F146 patch, candidate 1272, the area of work on the detector and sky, light curves of the 416 screened sources, rendered images, and a listing of the files on disk.
+
+It is deployed to GitHub Pages by `.github/workflows/pages.yml` whenever `site/` changes on `main`.
+
+## Run locally
+
+```sh
+python3 -m http.server -d site 8000
+# open http://localhost:8000
+```
+
+(Opening `index.html` directly from disk will not load the data, because browsers block `fetch` from `file://`.)
+
+## Update the data
+
+The files in `site/data/` and `site/images/` are a snapshot. To refresh them from a local run folder (the one holding `data/` and `outputs/`):
+
+```sh
+# 1. File listing used by the "Files on disk" section
+python3 - <<'PY'
+import os, json
+rows = []
+for top in ["data", "outputs"]:
+    for dp, dn, fn in os.walk(top):
+        if dp.startswith("outputs/dashboard"): continue
+        for f in fn:
+            if f.startswith("._") or f == ".DS_Store": continue
+            p = os.path.join(dp, f); s = os.stat(p); rows.append([p, s.st_size, int(s.st_mtime)])
+os.makedirs("outputs/dashboard", exist_ok=True)
+json.dump(rows, open("outputs/dashboard/inventory.json", "w"))
+PY
+
+# 2. Datasets (writes {rows, meta} JSON; the page accepts that form too)
+python3 src/dashboard/extract.py "$PWD" site/data
+
+# 3. Images (needs only numpy and Pillow; reads the lz4 ASDF blocks directly)
+cp src/dashboard/render_images.py src/dashboard/asdfread.py outputs/dashboard/
+python3 outputs/dashboard/render_images.py full
+python3 outputs/dashboard/render_images.py patch
+python3 outputs/dashboard/render_images.py stamps 0 33
+python3 outputs/dashboard/render_images.py sprite
+cp outputs/dashboard/images/*.png outputs/dashboard/images/*.jpg site/images/
+cp outputs/dashboard/images/patch_meta.json site/data/image_patches.json
+cp outputs/dashboard/images/stamps_meta.json site/data/stamps_1272.json
+```
+
+## Files
+
+- `index.html` — the page (all charts are D3, drawn client-side)
+- `dash-shim.js` — a small loader that fetches `data/*.json` and redraws charts when data arrives or the window resizes
+- `vendor/d3.v7.min.js` — D3 v7 (ISC licence, see `vendor/d3-LICENSE.txt`)
+- `data/` — JSON datasets, `images/` — rendered images

@@ -1,0 +1,969 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roman LMC variables: pipeline data explorer</title>
+<style>
+:root {
+  color-scheme: light;
+  --font-anthropic-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-anthropic-serif: Georgia, "Times New Roman", serif;
+  --color-fg: #191919; --color-fg-muted: #5f5f5f; --color-bg: #fafaf8; --color-panel: #ffffff; --color-border-line: #e3e3e0;
+  --color-ok: #0aac23; --color-warn: #fbb315; --color-bad: #dc3c3d;
+  --cds-font-size-caption: 12px; --cds-font-size-body: 15px; --cds-font-size-heading: 19px; --cds-font-size-title: 30px; --cds-font-weight-medium: 600;
+  --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 16px; --cds-gap-lg: 24px; --cds-gap-xl: 32px;
+  --cds-pad-sm: 8px; --cds-pad-md: 12px; --cds-pad-lg: 16px; --cds-radius: 8px;
+  --cds-chart-muted: #c4c4c0; --cds-chart-grid: #ececea; --cds-chart-axis: #c9c9c5; --cds-chart-reference: #9c9c98;
+  --cds-text-secondary: #666666; --cds-surface-popover: #ffffff; --cds-border: #dddddb; --cds-shadow-popover: 0 4px 16px rgba(0,0,0,.12);
+  --series-1: #257de0; --series-2: #f47230; --series-3: #00b894; --series-4: #f2a600; --series-5: #ee7fac; --series-6: #008a17; --series-7: #6a4ce2; --series-8: #ec4647;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-fg: #efefef; --color-fg-muted: #a6a6a6; --color-bg: #141414; --color-panel: #1d1d1d; --color-border-line: #333333;
+    --cds-chart-muted: #555555; --cds-chart-grid: #2a2a2a; --cds-chart-axis: #4a4a4a; --cds-chart-reference: #777777;
+    --cds-text-secondary: #9c9c9c; --cds-surface-popover: #262626; --cds-border: #3a3a3a; --cds-shadow-popover: 0 4px 16px rgba(0,0,0,.5);
+    --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05; --series-5: #e24d8b; --series-6: #0aac23; --series-7: #9887ef; --series-8: #eb6263;
+  }
+}
+html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-body); line-height: 1.45; }
+#dash-root { max-width: 1280px; margin: 0 auto; padding: 24px 20px 48px; }
+.dash-select { font: inherit; font-size: 13px; padding: 4px 8px; border: 1px solid var(--color-border-line); border-radius: 6px; background-color: var(--color-panel); color: var(--color-fg); }
+.dash-skeleton { color: transparent !important; background: var(--color-border-line); border-radius: 4px; min-width: 2em; display: inline-block; }
+code { font-size: .92em; }
+.site-foot { margin-top: 32px; color: var(--color-fg-muted); font-size: 12px; }
+</style>
+<script src="vendor/d3.v7.min.js"></script>
+<script src="dash-shim.js"></script>
+</head>
+<body>
+<div id="dash-root">
+<style>
+.rl { display: flex; flex-direction: column; gap: var(--cds-gap-xl); }
+.rl h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+.rl h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.rl h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.rl .lede { color: var(--color-fg-muted); margin: var(--cds-gap-sm) 0 0; max-width: 70ch; }
+.rl .sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0 0 var(--cds-gap-sm); max-width: 75ch; }
+.rl .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--cds-gap-md); }
+.rl .card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+.rl .tile .lbl { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.rl .tile .num { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin-top: var(--cds-gap-xs); }
+.rl .tile .note { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin-top: var(--cds-gap-xs); }
+.rl .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--cds-gap-md); }
+.rl .chart { position: relative; width: 100%; min-height: 220px; }
+.rl .chart.tall { min-height: 340px; }
+.rl .chart svg { display: block; width: 100%; overflow: visible; }
+.rl .chart text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+.rl .chart .axis path, .rl .chart .axis line { stroke: var(--cds-chart-axis); }
+.rl .chart .grid line { stroke: var(--cds-chart-grid); }
+.rl .chart .grid path { display: none; }
+.rl .chart .ref { stroke: var(--cds-chart-reference); stroke-dasharray: 3 3; }
+.rl .tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 6px 8px; font-size: var(--cds-font-size-caption); line-height: 1.4; white-space: nowrap; z-index: 5; }
+.rl .tip b { font-weight: var(--cds-font-weight-medium); }
+.rl .tip span { color: var(--cds-text-secondary); }
+.rl .legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-sm); }
+.rl .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.rl .legend i.sq { border-radius: 2px; }
+.rl .lg-ok { background: var(--color-ok); }
+.rl .lg-bad { background: var(--color-bad); }
+.rl .lg-0 { background: var(--chart-c0); }
+.rl .lg-1 { background: var(--chart-c1); }
+.rl .lg-2 { background: var(--chart-c2); }
+.rl .row { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; margin-bottom: var(--cds-gap-sm); }
+.rl .row label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.rl input.q { font: inherit; padding: 4px 8px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-bg); color: var(--color-fg); min-width: 160px; }
+.rl .tablewrap { overflow: auto; max-height: 520px; }
+.rl table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); }
+.rl th, .rl td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+.rl th { position: sticky; top: 0; background: var(--color-panel); font-weight: var(--cds-font-weight-medium); }
+.rl td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.rl td code { font-size: 11px; white-space: pre-wrap; word-break: break-all; color: var(--color-fg-muted); }
+.rl .st-ok::before { content: "✓ "; color: var(--color-ok); }
+.rl .st-bad::before { content: "✕ "; color: var(--color-bad); }
+.rl .err { color: var(--color-bad); font-size: var(--cds-font-size-caption); }
+.rl details summary { cursor: pointer; color: var(--color-fg-muted); }
+.rl .lg-m { background: var(--cds-chart-muted); }
+.rl .legend i.hollow { background: transparent; border: 2px solid var(--chart-c0); width: 6px; height: 6px; }
+.rl .chart.sq { min-height: 300px; }
+.rl .imgbox { position: relative; width: 100%; max-width: 560px; min-height: 200px; background: #000; border-radius: var(--cds-radius); overflow: hidden; }
+.rl .imgbox img { display: block; width: 100%; height: auto; image-rendering: auto; }
+.rl .imgbox svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.rl .legend i.ring0 { background: transparent; border: 2px solid var(--chart-c0); width: 6px; height: 6px; }
+.rl .legend i.ring2 { background: transparent; border: 2px solid var(--chart-c2); width: 6px; height: 6px; }
+.rl .stamps { position: relative; display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); min-height: 120px; }
+.rl figure.stamp { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.rl .stampimg { position: relative; width: 96px; height: 96px; border: 2px solid; border-radius: 4px; background-color: #000; background-repeat: no-repeat; image-rendering: pixelated; }
+.rl .stampimg svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rl figure.stamp figcaption { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+</style>
+
+<div class="rl">
+  <header id="top">
+    <h1>Roman LMC variables: what the pipeline logs hold</h1>
+    <p class="lede">The pipeline recorded <b data-draw="k-runs" data-source="summary" data-field="runs" data-row="0">—</b> runs (<b data-draw="k-failed" data-source="summary" data-field="failed_runs" data-row="0">—</b> failed and retried) across <b data-draw="k-dbs" data-source="summary" data-field="databases" data-row="0">—</b> progress databases. In the 33-visit WFI09/F146 patch, source 1272 is still the one candidate: its flux changes survive pointing and jitter corrections, but its 4.5 px neighbour 1252 cannot be measured on its own.</p>
+  </header>
+
+  <section class="tiles" id="kpis">
+    <div class="card tile"><div class="lbl">Runs logged</div><div class="num" data-draw="t-runs" data-source="summary" data-field="runs" data-row="0">—</div><div class="note"><span data-draw="t-ok" data-source="summary" data-field="succeeded_runs" data-row="0">—</span> succeeded</div></div>
+    <div class="card tile"><div class="lbl">Events logged</div><div class="num" data-draw="t-events" data-source="summary" data-field="events" data-row="0">—</div><div class="note">stage starts, results and errors</div></div>
+    <div class="card tile"><div class="lbl">Visits in the LMC patch</div><div class="num" data-draw="t-visits" data-source="summary" data-field="visits" data-row="0">—</div><div class="note">two blocks, 17 and 30 Nov 2026</div></div>
+    <div class="card tile"><div class="lbl">Source 1272, FDR q (spatial PSF)</div><div class="num" data-draw="t-q" data-source="screen_1272" data-field="fdr_q" data-where="psf=spatial">—</div><div class="note">peak z <span data-draw="t-z" data-source="screen_1272" data-field="peak_z" data-where="psf=spatial">—</span>, <span data-draw="t-uv" data-source="screen_1272" data-field="usable_visits" data-where="psf=spatial">—</span> usable visits</div></div>
+  </section>
+
+  <section class="card" id="area">
+    <h2>Area of work</h2>
+    <p class="sub">All 33 visits fall on detector WFI09 in filter F146. The pipeline analyses one patch, about <b data-draw="a-w" data-source="area" data-field="width_arcsec" data-row="0">—</b>″ × <b data-draw="a-h" data-source="area" data-field="height_arcsec" data-row="0">—</b>″ on the sky, centred near RA <b data-draw="a-ra" data-source="area" data-field="ra_center" data-row="0">—</b>°, Dec <b data-draw="a-dec" data-source="area" data-field="dec_center" data-row="0">—</b>° in the LMC. The two blocks put that patch on different parts of the detector.</p>
+    <div class="grid2">
+      <div id="c-det">
+        <h3>Where the patch sits on WFI09 (pixels)</h3>
+        <div class="legend"><span><i class="sq lg-0"></i>Block 1 visits</span><span><i class="sq lg-1"></i>Block 2 visits</span></div>
+        <div class="chart" data-draw="det" data-source="footprint" role="img" aria-label="Detector map of WFI09 with the analysed patch outlined for each visit"></div>
+      </div>
+      <div id="c-sky">
+        <h3>Sources in the patch (RA, Dec)</h3>
+        <div class="legend"><span><i class="lg-m"></i>Measured, not screened</span><span><i class="lg-0"></i>Screened</span><span><i class="lg-2"></i>Selected source</span></div>
+        <div class="chart sq" data-draw="sky" data-source="sources" role="img" aria-label="Sky map of measured sources; click a screened source to see its light curve"></div>
+        <p class="sub">East is left. Click a screened source to load its light curve.</p>
+      </div>
+    </div>
+    <div id="c-lc" style="margin-top: var(--cds-gap-md)">
+      <div class="row">
+        <h3 style="margin:0">Light curve of source</h3>
+        <select id="rl-src" class="dash-select" aria-label="Source" data-draw="srcsel" data-source="sources"></select>
+        <span class="sub" style="margin:0" data-draw="srcinfo">—</span>
+      </div>
+      <div class="legend"><span><i class="lg-0"></i>Block 1 (17 Nov)</span><span><i class="lg-1"></i>Block 2 (30 Nov)</span><span><i class="hollow"></i>Not usable (flagged)</span></div>
+      <div class="chart" data-draw="lc" data-source="lightcurves" role="img" aria-label="Scaled flux per visit for the selected source"></div>
+    </div>
+  </section>
+
+  <section class="card" id="images">
+    <h2>The images themselves</h2>
+    <p class="sub">Rendered from the science array of the Roman L2 calibrated images (WFI09, F146) with an asinh stretch; north is not up, pixels are shown with detector y increasing upward. Saturated star cores show white in the patch and stamps.</p>
+    <div class="grid2">
+      <div id="c-full">
+        <h3>Whole WFI09 detector, visit 1 (17 Nov), binned 4×4</h3>
+        <div class="imgbox" data-draw="imgfull" data-source="image_patches" role="img" aria-label="Whole WFI09 detector image with the analysed patch outlined"></div>
+      </div>
+      <div id="c-patch">
+        <div class="row">
+          <h3 style="margin:0">The analysed patch at full resolution</h3>
+          <select id="rl-pb" class="dash-select" aria-label="Block">
+            <option value="1">Block 1 (17 Nov)</option>
+            <option value="2">Block 2 (30 Nov)</option>
+          </select>
+        </div>
+        <div class="legend"><span><i class="ring0"></i>Screened source</span><span><i class="ring2"></i>Selected source</span></div>
+        <div class="imgbox" data-draw="imgpatch" data-source="image_patches sources" role="img" aria-label="Full-resolution cutout of the analysed patch with screened sources circled"></div>
+        <p class="sub">Click a circle to select that source (also updates the light curve above).</p>
+      </div>
+    </div>
+    <div id="c-stamps" style="margin-top: var(--cds-gap-md)">
+      <h3>Source 1272 in every visit</h3>
+      <p class="sub">25 × 25 px around 1272 (inner circle) with its neighbour 1252 (dashed). Every stamp uses the same brightness scale, so a brighter core means more flux. The number under each is the pipeline's scaled flux.</p>
+      <div class="stamps" data-draw="stamps" data-source="stamps_1272"></div>
+    </div>
+  </section>
+
+  <section class="card" id="files">
+    <h2>Files on disk</h2>
+    <p class="sub">Everything under data/ and outputs/ in the local working folder: <b data-draw="f-n" data-source="file_totals" data-field="files" data-row="0">—</b> files, <b data-draw="f-gb" data-source="file_totals" data-field="gb" data-row="0">—</b> GB, of which <b data-draw="f-img" data-source="file_totals" data-field="images" data-row="0">—</b> are Roman L2 images of about 207 MB each.</p>
+    <h3>Storage by folder</h3>
+    <div class="chart" data-draw="fbars" data-source="files" role="img" aria-label="Storage used per folder"></div>
+    <h3 style="margin-top: var(--cds-gap-md)">File list</h3>
+    <div class="row">
+      <label for="rl-ff">Folder</label>
+      <select id="rl-ff" class="dash-select" aria-label="Folder" data-draw="ffsel" data-source="files"></select>
+      <label for="rl-fk">Kind</label>
+      <select id="rl-fk" class="dash-select" aria-label="Kind" data-draw="fksel" data-source="files"></select>
+      <input id="rl-fq" class="q" type="search" placeholder="Filter path" aria-label="Filter path">
+      <span class="sub" style="margin:0" data-draw="fcount">—</span>
+    </div>
+    <div class="tablewrap">
+      <table data-source="files" data-row-key="path">
+        <thead><tr><th data-field="path">Path</th><th data-field="kind">Kind</th><th data-field="size_mb">Size (MB)</th><th data-field="modified">Modified (UTC)</th><th data-field="image_role">Image set</th><th data-field="block">Block</th></tr></thead>
+        <tbody data-draw="ftable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="timeline">
+    <h2>Pipeline runs over time</h2>
+    <p class="sub">Each bar is one run in one progress database, from start to finish (UTC). Failed runs were retried; most failures were bind-mount or staging errors.</p>
+    <div class="row">
+      <label for="rl-day">Day</label>
+      <select id="rl-day" class="dash-select" aria-label="Day">
+        <option value="2026-12-09">9 Dec 2026</option>
+        <option value="2026-12-08">8 Dec 2026</option>
+      </select>
+    </div>
+    <div class="legend"><span><i class="sq lg-ok"></i>Succeeded</span><span><i class="sq lg-bad"></i>Failed</span></div>
+    <div class="chart tall" data-draw="timeline" data-source="runs" role="img" aria-label="Gantt chart of pipeline runs by database over time"></div>
+  </section>
+
+  <section id="patch">
+    <h2>The 33-visit LMC patch, visit by visit</h2>
+    <p class="sub">Per-visit diagnostics from the joint photometry run and the pointing read-out, in observing order. Block 1 is 17 Nov, block 2 is 30 Nov.</p>
+    <div class="legend"><span><i class="lg-0"></i>Block 1</span><span><i class="lg-1"></i>Block 2</span></div>
+    <div class="grid2">
+      <div class="card" id="c-resid"><h3>Astrometric residual (px)</h3><div class="chart" data-draw="v-resid" data-source="visits" role="img" aria-label="Astrometric residual per visit"></div></div>
+      <div class="card" id="c-match"><h3>Astrometric matches</h3><div class="chart" data-draw="v-match" data-source="visits" role="img" aria-label="Astrometric matches per visit"></div></div>
+      <div class="card" id="c-clean"><h3>Clean measurements</h3><div class="chart" data-draw="v-clean" data-source="visits" role="img" aria-label="Clean measurements per visit"></div></div>
+      <div class="card" id="c-jit"><h3>Guiding jitter, major axis</h3><div class="chart" data-draw="v-jit" data-source="visits" role="img" aria-label="Guiding jitter major axis per visit"></div></div>
+      <div class="card" id="c-sky"><h3>Median unflagged science level</h3><div class="chart" data-draw="v-sky" data-source="visits" role="img" aria-label="Median science level per visit"></div></div>
+      <div class="card" id="c-off"><h3>Registration offset, x vs y (px)</h3><div class="chart" data-draw="v-off" data-source="visits" role="img" aria-label="Registration offsets scatter"></div></div>
+    </div>
+  </section>
+
+  <section id="s1272">
+    <h2>Candidate 1272</h2>
+    <p class="sub">RA <span data-draw="s-ra" data-source="screen_1272" data-field="ra_deg" data-where="psf=spatial">—</span>°, Dec <span data-draw="s-dec" data-source="screen_1272" data-field="dec_deg" data-where="psf=spatial">—</span>°. Neighbour 1252 sits <span data-draw="s-sep" data-source="screen_1272" data-field="separation_px" data-where="psf=spatial">—</span> px away.</p>
+    <div class="grid2">
+      <div class="card" id="c-flux">
+        <h3>Local blend fit: target flux in low and high states</h3>
+        <p class="sub">Dot is the fit at the catalogue position; the whisker spans fits shifted ±0.08 px.</p>
+        <div class="legend"><span><i class="lg-0"></i>Low state</span><span><i class="lg-1"></i>High state</span></div>
+        <div class="chart" data-draw="flux" data-source="blend_fits_1272" role="img" aria-label="Target flux per visit for source 1272"></div>
+      </div>
+      <div class="card" id="c-pix">
+        <h3>Which pixel model fits best? (weighted RMS², lower is better)</h3>
+        <p class="sub">Target-variable wins in both blocks and both PSF modes.</p>
+        <div class="legend"><span><i class="sq lg-0"></i>Pooled PSF</span><span><i class="sq lg-1"></i>Spatial PSF</span></div>
+        <div class="chart" data-draw="pix" data-source="pixel_models_1272" role="img" aria-label="Weighted RMS squared by pixel model"></div>
+      </div>
+      <div class="card" id="c-pt">
+        <h3>Flux χ² after each pointing correction</h3>
+        <p class="sub">If pointing or jitter caused the variation, χ² would fall sharply. It barely moves.</p>
+        <div class="legend"><span><i class="sq lg-0"></i>Matched pooled</span><span><i class="sq lg-1"></i>Production pooled</span></div>
+        <div class="chart" data-draw="pt" data-source="pointing_1272" role="img" aria-label="Chi squared after pointing corrections"></div>
+      </div>
+      <div class="card" id="c-sites">
+        <h3>Blend sites used for cadence injection tests</h3>
+        <p class="sub">Separation vs neighbour-to-target flux ratio; 1272 and its neighbour are highlighted.</p>
+        <div class="legend"><span><i class="lg-2"></i>1272 / 1252</span><span><i class="lg-0"></i>Control pairs</span></div>
+        <div class="chart" data-draw="sites" data-source="blend_sites" role="img" aria-label="Blend sites scatter"></div>
+      </div>
+    </div>
+    <div class="card" id="c-screen" style="margin-top: var(--cds-gap-md)">
+      <h3>Variability screen result by PSF mode</h3>
+      <div class="tablewrap">
+        <table data-source="screen_1272" data-row-key="psf">
+          <thead><tr><th data-field="psf">PSF</th><th data-field="usable_visits">Usable visits</th><th data-field="p_value">p-value</th><th data-field="fdr_q">FDR q</th><th data-field="peak_z">Peak z</th><th data-field="excursions_ge_3sigma">≥3σ excursions</th><th data-field="status">Status</th></tr></thead>
+          <tbody data-draw="screen"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="resources">
+    <h2>Peak memory per run</h2>
+    <p class="sub">From the resource monitor stage; the Mac's Docker limit was never approached.</p>
+    <div class="chart" data-draw="res" data-source="resources" role="img" aria-label="Peak memory by run"></div>
+  </section>
+
+  <section class="card" id="explorer">
+    <h2>Event log explorer</h2>
+    <p class="sub">Every event from every database. Details are the stage's JSON payload (cut at 600 characters).</p>
+    <div class="row">
+      <label for="rl-db">Database</label>
+      <select id="rl-db" class="dash-select" aria-label="Database" data-draw="dbsel" data-source="events"></select>
+      <label for="rl-st">Status</label>
+      <select id="rl-st" class="dash-select" aria-label="Status">
+        <option value="">Any</option><option value="succeeded">Succeeded</option><option value="failed">Failed</option><option value="started">Started</option>
+      </select>
+      <input id="rl-q" class="q" type="search" placeholder="Filter stage or details" aria-label="Filter stage or details">
+      <span class="sub" style="margin:0" data-draw="evcount">—</span>
+    </div>
+    <div class="tablewrap">
+      <table data-source="events" data-row-key="key">
+        <thead><tr><th data-field="recorded_at">Time (UTC)</th><th data-field="database">Database</th><th data-field="run_id">Run</th><th data-field="stage">Stage</th><th data-field="status">Status</th><th data-field="details">Details</th></tr></thead>
+        <tbody data-draw="evtable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details>
+    <summary>How these numbers were made</summary>
+    <p class="sub">The pipeline writes a <code>progress.sqlite3</code> log next to each run's outputs, with two tables: <code>runs</code> (job, status, start, finish) and <code>events</code> (stage, status, time, JSON details). <code>src/dashboard/extract.py</code> read the twelve logs, <code>outputs/lmc-33/photometry.csv</code> and <code>variability.csv</code>, and a listing of the local <code>data/</code> and <code>outputs/</code> folders on 9 Dec 2026, and wrote the files in <code>site/data/</code>. <code>src/dashboard/render_images.py</code> rendered the images in <code>site/images/</code> from the Roman L2 ASDF files. Per-visit numbers come from the last successful lmc_33_photometry and lmc_33_pointing_diagnostics runs. RA/Dec of sources that were not screened is fitted from their detector positions. This page is a snapshot; rerun the scripts and commit the new files to update it.</p>
+  </details>
+</div>
+
+<script>
+window.RL = (function () {
+  const fmt = {
+    int: d3.format(','),
+    f2: d3.format('.2f'),
+    f3: d3.format('.3f'),
+    sci: (v) => (v < 1e-3 ? d3.format('.2~e')(v) : d3.format('.3~g')(v)),
+    t: d3.utcFormat('%H:%M'),
+    dt: d3.utcFormat('%d %b %H:%M:%S'),
+  };
+  function col(i) { return dash.colors[i % dash.colors.length]; }
+  function setColorVars(root) {
+    [0, 1, 2].forEach((i) => root.style.setProperty('--chart-c' + i, col(i)));
+  }
+  function placeholder(el, st) {
+    el.replaceChildren();
+    if (st && st.status === 'error') { const p = document.createElement('p'); p.className = 'err'; p.textContent = 'This data failed to load.'; el.appendChild(p); }
+    else el.textContent = '—';
+    el.classList.toggle('dash-skeleton', !!st && st.status === 'loading');
+  }
+  function tip(el) {
+    let t = el.querySelector(':scope > .tip');
+    if (!t) { t = document.createElement('div'); t.className = 'tip'; t.hidden = true; el.appendChild(t); }
+    return {
+      show(ev, lines) {
+        t.replaceChildren();
+        lines.forEach((l, i) => {
+          const d = document.createElement('div');
+          if (i === 0) { const b = document.createElement('b'); b.textContent = l; d.appendChild(b); }
+          else { const s = document.createElement('span'); s.textContent = l[0] + ': '; d.appendChild(s); d.appendChild(document.createTextNode(l[1])); }
+          t.appendChild(d);
+        });
+        t.hidden = false;
+        const r = el.getBoundingClientRect();
+        let x = ev.clientX - r.left + 12, y = ev.clientY - r.top + 12;
+        const w = t.offsetWidth, h = t.offsetHeight;
+        if (x + w > r.width) x = Math.max(0, ev.clientX - r.left - w - 12);
+        if (y + h > r.height + 40) y = Math.max(0, ev.clientY - r.top - h - 12);
+        t.style.left = x + 'px'; t.style.top = y + 'px';
+      },
+      hide() { t.hidden = true; },
+    };
+  }
+  function measure(svg, labels) {
+    const t = svg.append('text').attr('visibility', 'hidden');
+    let m = 0;
+    labels.forEach((l) => { t.text(l); m = Math.max(m, t.node().getComputedTextLength()); });
+    t.remove();
+    return m;
+  }
+  // per-visit dot+line chart
+  function visitChart(el, field, label, f) {
+    const st = dash.data('visits');
+    if (st.status !== 'ok') return placeholder(el, st);
+    el.classList.remove('dash-skeleton');
+    setColorVars(el.closest('.rl'));
+    const rows = st.data.filter((r) => r[field] != null);
+    el.replaceChildren();
+    const W = el.clientWidth || 320, H = 200;
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', label);
+    const y = d3.scaleLinear().domain(d3.extent(rows, (r) => r[field])).nice(5);
+    const ml = measure(svg, y.ticks(5).map(f)) + 10;
+    const m = { l: ml, r: 8, t: 8, b: 26 };
+    const x = d3.scaleLinear().domain([0.5, rows.length + 0.5]).range([m.l, W - m.r]);
+    y.range([H - m.b, m.t]);
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(''));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(f));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.min(8, Math.floor(W / 50))).tickFormat((d) => 'v' + d));
+    [1, 2].forEach((b, i) => {
+      const rb = rows.filter((r) => r.block === b);
+      svg.append('path').datum(rb).attr('fill', 'none').style('stroke', col(i)).attr('stroke-width', 2)
+        .attr('d', d3.line().x((r) => x(r.index)).y((r) => y(r[field])));
+    });
+    const T = tip(el);
+    svg.append('g').selectAll('circle').data(rows).join('circle')
+      .attr('cx', (r) => x(r.index)).attr('cy', (r) => y(r[field])).attr('r', 4)
+      .style('fill', (r) => col(r.block - 1)).style('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+    svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', (r) => x(r.index - 0.5)).attr('width', (r) => x(r.index + 0.5) - x(r.index - 0.5)).attr('y', m.t).attr('height', H - m.t - m.b)
+      .attr('fill', 'transparent')
+      .on('pointermove', (ev, r) => T.show(ev, ['Visit ' + r.index + ' · block ' + r.block, ['ID', r.visit], ['UTC', fmt.dt(new Date(r.utc))], [label, f(r[field])]]))
+      .on('pointerleave', () => T.hide());
+  }
+  // grouped horizontal bars
+  function hbars(el, src, opts) {
+    const st = dash.data(src);
+    if (st.status !== 'ok') return placeholder(el, st);
+    el.classList.remove('dash-skeleton');
+    setColorVars(el.closest('.rl'));
+    el.replaceChildren();
+    const rows = st.data;
+    const cats = opts.cats, series = opts.series;
+    const W = el.clientWidth || 320;
+    const bh = 10, gap = 2, grp = series.length * (bh + gap) + 10;
+    const panels = opts.panels || [null];
+    const ph = cats.length * grp;
+    const H = panels.length * (ph + 22) + 24;
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+    const ml = measure(svg, cats.map(opts.catLabel)) + 10;
+    const m = { l: ml, r: 44, t: 4, b: 20 };
+    const vals = rows.map((r) => r[opts.value]);
+    const x = d3.scaleLinear().domain(opts.domain || [0, d3.max(vals)]).nice(4).range([m.l, W - m.r]);
+    const T = tip(el);
+    panels.forEach((p, pi) => {
+      const top = m.t + pi * (ph + 22);
+      if (p != null) svg.append('text').attr('x', 0).attr('y', top + 10).style('font-weight', 600).text(opts.panelLabel(p));
+      const y0 = top + (p != null ? 18 : 0);
+      cats.forEach((c, ci) => {
+        svg.append('text').attr('x', m.l - 8).attr('y', y0 + ci * grp + (series.length * (bh + gap)) / 2 + 4).attr('text-anchor', 'end').text(opts.catLabel(c));
+        series.forEach((s, si) => {
+          const r = rows.find((d) => d[opts.catField] === c && d[opts.seriesField] === s && (p == null || d[opts.panelField] === p));
+          if (!r) return;
+          const yy = y0 + ci * grp + si * (bh + gap);
+          svg.append('rect').attr('x', x.range()[0]).attr('y', yy).attr('height', bh).attr('rx', 2)
+            .attr('width', Math.max(1, x(r[opts.value]) - x.range()[0])).style('fill', col(si))
+            .on('pointermove', (ev) => T.show(ev, opts.tip(r)))
+            .on('pointerleave', () => T.hide());
+          svg.append('text').attr('x', x(r[opts.value]) + 4).attr('y', yy + bh - 1).text(opts.fmt(r[opts.value]));
+        });
+      });
+    });
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(W / 90))));
+  }
+  return { fmt, col, placeholder, tip, measure, visitChart, hbars, setColorVars, state: { day: '2026-12-09', db: '', st: '', q: '' } };
+})();
+
+dash.calc('summary', {
+  title: 'Run and event totals',
+  description: 'Counts of runs, failed runs, events, databases and LMC patch visits.',
+  inputs: ['runs', 'events', 'visits'],
+  fn: (runs, events, visits) => [{
+    runs: runs.length,
+    succeeded_runs: runs.filter((r) => r.status === 'succeeded').length,
+    failed_runs: runs.filter((r) => r.status === 'failed').length,
+    databases: new Set(runs.map((r) => r.database)).size,
+    events: events.length,
+    visits: visits.length,
+  }],
+});
+
+(function () {
+  const F = RL.fmt;
+  function kpi(name, field, f) {
+    dash.draw(name, (el) => {
+      const s = dash.data('summary');
+      if (s.status !== 'ok' || !s.data || !s.data[0]) { RL.placeholder(el, s); return; }
+      el.classList.remove('dash-skeleton');
+      el.textContent = f(s.data[0][field]);
+    });
+  }
+  kpi('k-runs', 'runs', F.int); kpi('k-failed', 'failed_runs', F.int); kpi('k-dbs', 'databases', F.int);
+  kpi('t-runs', 'runs', F.int); kpi('t-ok', 'succeeded_runs', F.int); kpi('t-events', 'events', F.int); kpi('t-visits', 'visits', F.int);
+  function scr(name, field, f) {
+    dash.draw(name, (el) => {
+      const s = dash.data('screen_1272');
+      const r = s.status === 'ok' && s.data.find((d) => d.psf === 'spatial');
+      if (!r) { RL.placeholder(el, s); return; }
+      el.classList.remove('dash-skeleton');
+      el.textContent = f(r[field]);
+    });
+  }
+  scr('t-q', 'fdr_q', F.sci); scr('t-z', 'peak_z', F.f2); scr('t-uv', 'usable_visits', F.int);
+  scr('s-ra', 'ra_deg', d3.format('.5f')); scr('s-dec', 'dec_deg', d3.format('.5f')); scr('s-sep', 'separation_px', F.f2);
+
+  // timeline
+  dash.draw('timeline', (el) => {
+    const st = dash.data('runs');
+    if (st.status !== 'ok') return RL.placeholder(el, st);
+    el.classList.remove('dash-skeleton');
+    el.replaceChildren();
+    const day = RL.state.day;
+    const rows = st.data.filter((r) => r.started_at.slice(0, 10) === day);
+    const dbs = Array.from(new Set(st.data.map((r) => r.database))).sort().filter((d) => rows.some((r) => r.database === d));
+    const W = el.clientWidth || 600, rh = 26;
+    const H = dbs.length * rh + 40;
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+    const ml = RL.measure(svg, dbs) + 12;
+    const m = { l: ml, r: 12, t: 6, b: 24 };
+    const t0 = d3.min(rows, (r) => new Date(r.started_at)), t1 = d3.max(rows, (r) => new Date(r.finished_at || r.started_at));
+    const pad = (t1 - t0) * 0.03 || 60000;
+    const x = d3.scaleUtc().domain([new Date(+t0 - pad), new Date(+t1 + pad)]).range([m.l, W - m.r]);
+    const y = d3.scaleBand().domain(dbs).range([m.t, H - m.b]).padding(0.3);
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(W / 110))).tickSize(-(H - m.t - m.b)).tickFormat(''));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(W / 110))).tickFormat(d3.utcFormat('%H:%M')));
+    svg.append('g').selectAll('text').data(dbs).join('text').attr('x', m.l - 8).attr('y', (d) => y(d) + y.bandwidth() / 2 + 4).attr('text-anchor', 'end').text((d) => d);
+    const T = RL.tip(el);
+    svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', (r) => x(new Date(r.started_at)))
+      .attr('width', (r) => Math.max(4, x(new Date(r.finished_at || r.started_at)) - x(new Date(r.started_at))))
+      .attr('y', (r) => y(r.database)).attr('height', y.bandwidth()).attr('rx', 2)
+      .style('fill', (r) => (r.status === 'failed' ? 'var(--color-bad)' : 'var(--color-ok)'))
+      .style('opacity', 0.85).style('stroke', 'var(--color-panel)').attr('stroke-width', 1)
+      .on('pointermove', (ev, r) => T.show(ev, [r.job + ' (run ' + r.run_id + ')', ['Database', r.database], ['Status', r.status], ['Start', F.dt(new Date(r.started_at))], ['Duration', r.duration_s == null ? 'unfinished' : d3.format(',.1f')(r.duration_s) + ' s'], ['Events', F.int(r.events) + (r.failed_events ? ' (' + r.failed_events + ' failed)' : '')]]))
+      .on('pointerleave', () => T.hide());
+  });
+  document.querySelectorAll('#rl-day').forEach((s) => s.addEventListener('change', () => { RL.state.day = s.value; dash.draw('timeline'); }));
+
+  dash.draw('v-resid', (el) => RL.visitChart(el, 'residual_px', 'Residual (px)', F.f3));
+  dash.draw('v-match', (el) => RL.visitChart(el, 'astrometric_matches', 'Matches', F.int));
+  dash.draw('v-clean', (el) => RL.visitChart(el, 'clean_measurements', 'Clean measurements', F.int));
+  dash.draw('v-jit', (el) => RL.visitChart(el, 'jitter_major', 'Jitter major', F.f2));
+  dash.draw('v-sky', (el) => RL.visitChart(el, 'median_sky', 'Median level', F.f3));
+
+  // registration offsets scatter
+  dash.draw('v-off', (el) => {
+    const st = dash.data('visits');
+    if (st.status !== 'ok') return RL.placeholder(el, st);
+    el.classList.remove('dash-skeleton'); el.replaceChildren();
+    const rows = st.data.filter((r) => r.offset_x != null);
+    const W = el.clientWidth || 320, H = 220;
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+    const ext = d3.max(rows, (r) => Math.max(Math.abs(r.offset_x), Math.abs(r.offset_y))) * 1.1;
+    const m = { l: 44, r: 10, t: 8, b: 26 };
+    const x = d3.scaleLinear().domain([-ext, ext]).nice(4).range([m.l, W - m.r]);
+    const y = d3.scaleLinear().domain([-ext, ext]).nice(4).range([H - m.b, m.t]);
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(''));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(5));
+    svg.append('line').attr('class', 'ref').attr('x1', x(0)).attr('x2', x(0)).attr('y1', m.t).attr('y2', H - m.b);
+    svg.append('line').attr('class', 'ref').attr('y1', y(0)).attr('y2', y(0)).attr('x1', m.l).attr('x2', W - m.r);
+    const T = RL.tip(el);
+    svg.append('g').selectAll('circle').data(rows).join('circle')
+      .attr('cx', (r) => x(r.offset_x)).attr('cy', (r) => y(r.offset_y)).attr('r', 5)
+      .style('fill', (r) => RL.col(r.block - 1)).style('stroke', 'var(--color-panel)').attr('stroke-width', 2)
+      .on('pointermove', (ev, r) => T.show(ev, ['Visit ' + r.index + ' · block ' + r.block, ['dx', F.f3(r.offset_x) + ' px'], ['dy', F.f3(r.offset_y) + ' px'], ['Scatter', F.f3(r.registration_scatter) + ' px']]))
+      .on('pointerleave', () => T.hide());
+  });
+
+  // 1272 flux
+  dash.draw('flux', (el) => {
+    const st = dash.data('blend_fits_1272');
+    if (st.status !== 'ok') return RL.placeholder(el, st);
+    el.classList.remove('dash-skeleton'); el.replaceChildren();
+    const g = d3.groups(st.data, (r) => r.visit).map(([v, fs]) => {
+      const c = fs.find((f) => f.target_shift_px === 0) || fs[0];
+      return { visit: v, utc: c.utc, block: c.block, state: c.state, flux: c.target_flux, lo: d3.min(fs, (f) => f.target_flux), hi: d3.max(fs, (f) => f.target_flux), chi2: c.target_chi2, nflux: c.neighbor_flux };
+    }).sort((a, b) => d3.ascending(a.utc, b.utc));
+    const W = el.clientWidth || 320, H = 220;
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+    const y = d3.scaleLinear().domain([d3.min(g, (r) => r.lo), d3.max(g, (r) => r.hi)]).nice(5);
+    const ml = RL.measure(svg, y.ticks(5).map(String)) + 10;
+    const m = { l: ml, r: 10, t: 8, b: 40 };
+    y.range([H - m.b, m.t]);
+    const x = d3.scalePoint().domain(g.map((r) => r.visit)).range([m.l, W - m.r]).padding(0.5);
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(''));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5));
+    const ax = svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickFormat((v) => { const r = g.find((d) => d.visit === v); return d3.utcFormat('%d %b')(new Date(r.utc)); }));
+    ax.selectAll('text').append('tspan').attr('x', 0).attr('dy', '1.2em').text((v) => d3.utcFormat('%H:%M')(new Date(g.find((d) => d.visit === v).utc)));
+    svg.append('g').selectAll('line').data(g).join('line').attr('x1', (r) => x(r.visit)).attr('x2', (r) => x(r.visit)).attr('y1', (r) => y(r.lo)).attr('y2', (r) => y(r.hi)).style('stroke', (r) => RL.col(r.state === 'high' ? 1 : 0)).attr('stroke-width', 2);
+    const T = RL.tip(el);
+    svg.append('g').selectAll('circle').data(g).join('circle').attr('cx', (r) => x(r.visit)).attr('cy', (r) => y(r.flux)).attr('r', 5)
+      .style('fill', (r) => RL.col(r.state === 'high' ? 1 : 0)).style('stroke', 'var(--color-panel)').attr('stroke-width', 2)
+      .on('pointermove', (ev, r) => T.show(ev, ['Visit ' + r.visit, ['UTC', F.dt(new Date(r.utc))], ['State', r.state], ['Target flux', F.f2(r.flux)], ['Range ±0.08 px', F.f2(r.lo) + '–' + F.f2(r.hi)], ['Neighbour flux', F.f2(r.nflux)], ['Target χ²', F.f2(r.chi2)]]))
+      .on('pointerleave', () => T.hide());
+  });
+
+  const modelLabel = { constant: 'Constant', target_variable: 'Target variable', neighbor_variable: 'Neighbour variable', both_variable: 'Both variable' };
+  dash.draw('pix', (el) => RL.hbars(el, 'pixel_models_1272', {
+    cats: ['constant', 'target_variable', 'neighbor_variable', 'both_variable'], catField: 'model', catLabel: (c) => modelLabel[c],
+    series: ['pooled', 'spatial'], seriesField: 'psf', value: 'weighted_rms2', fmt: RL.fmt.f2,
+    panels: [1, 2], panelField: 'block', panelLabel: (p) => 'Block ' + p,
+    tip: (r) => [modelLabel[r.model] + ' · block ' + r.block, ['PSF', r.psf], ['Weighted RMS²', RL.fmt.f3(r.weighted_rms2)]],
+  }));
+  const corrLabel = { constant: 'None (constant)', phase: 'Phase', pointing: 'Pointing', jitter: 'Jitter', combined: 'Combined' };
+  dash.draw('pt', (el) => RL.hbars(el, 'pointing_1272', {
+    cats: ['constant', 'phase', 'pointing', 'jitter', 'combined'], catField: 'correction', catLabel: (c) => corrLabel[c],
+    series: ['matched_pooled', 'production_pooled'], seriesField: 'archive', value: 'chi2', fmt: d3.format('.1f'),
+    tip: (r) => [corrLabel[r.correction], ['Archive', r.archive.replace('_', ' ')], ['χ²', d3.format('.1f')(r.chi2)], ['p (conditional)', RL.fmt.sci(r.p_value)], ['≥3σ excursions', r.excursions_ge_3]],
+  }));
+
+  dash.draw('sites', (el) => {
+    const st = dash.data('blend_sites');
+    if (st.status !== 'ok') return RL.placeholder(el, st);
+    el.classList.remove('dash-skeleton'); el.replaceChildren();
+    const rows = st.data;
+    const W = el.clientWidth || 320, H = 220;
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+    const m = { l: 40, r: 12, t: 10, b: 34 };
+    const x = d3.scaleLinear().domain([2, 9]).range([m.l, W - m.r]);
+    const y = d3.scaleLog().domain([0.2, 4]).range([H - m.b, m.t]);
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues([0.25, 0.5, 1, 2, 4]).tickSize(-(W - m.l - m.r)).tickFormat(''));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues([0.25, 0.5, 1, 2, 4]).tickFormat(d3.format('~g')));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(7));
+    svg.append('text').attr('x', W - m.r).attr('y', H - 4).attr('text-anchor', 'end').text('Separation (px)');
+    svg.append('text').attr('x', m.l + 4).attr('y', m.t + 4).text('Neighbour / target flux');
+    const T = RL.tip(el);
+    const is1272 = (r) => +r.target === 1272;
+    svg.append('g').selectAll('circle').data(rows).join('circle')
+      .attr('cx', (r) => x(r.separation_px)).attr('cy', (r) => y(r.neighbor_to_target_flux)).attr('r', (r) => (is1272(r) ? 7 : 5))
+      .style('fill', (r) => RL.col(is1272(r) ? 2 : 0)).style('stroke', 'var(--color-panel)').attr('stroke-width', 2)
+      .on('pointermove', (ev, r) => T.show(ev, [r.target + ' / ' + r.neighbor, ['Group', r.group], ['Separation', RL.fmt.f2(r.separation_px) + ' px'], ['Flux ratio', RL.fmt.f2(r.neighbor_to_target_flux)], ['Injection trials', RL.fmt.int(r.trials)]]))
+      .on('pointerleave', () => T.hide());
+    svg.append('text').attr('x', (d) => x(rows.find(is1272)?.separation_px ?? 0) + 10).attr('y', y(rows.find(is1272)?.neighbor_to_target_flux ?? 1) + 4).style('fill', 'var(--color-fg)').text('1272');
+  });
+
+  dash.draw('screen', (tb) => {
+    const st = dash.data('screen_1272');
+    tb.replaceChildren();
+    if (st.status !== 'ok') return;
+    st.data.forEach((r) => {
+      const tr = document.createElement('tr');
+      [[r.psf], [r.usable_visits, 1], [RL.fmt.sci(r.p_value), 1], [RL.fmt.sci(r.fdr_q), 1], [RL.fmt.f2(r.peak_z), 1], [r.excursions_ge_3sigma, 1], [String(r.status).replace(/_/g, ' ')]].forEach(([v, n]) => {
+        const td = document.createElement('td'); td.textContent = v; if (n) td.className = 'num'; tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+  });
+
+  dash.draw('res', (el) => {
+    const st = dash.data('resources');
+    if (st.status !== 'ok') return RL.placeholder(el, st);
+    el.classList.remove('dash-skeleton'); el.replaceChildren();
+    const rows = st.data.slice().sort((a, b) => b.peak_memory_gb - a.peak_memory_gb);
+    const lab = (r) => r.database + ' · ' + r.job + ' #' + r.run_id;
+    const W = el.clientWidth || 600, bh = 14, gap = 6;
+    const H = rows.length * (bh + gap) + 28;
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+    const narrow = W < 520;
+    const ml = narrow ? 0 : RL.measure(svg, rows.map(lab)) + 10;
+    const rowH = narrow ? bh + gap + 14 : bh + gap;
+    const H2 = rows.length * rowH + 28;
+    svg.attr('viewBox', `0 0 ${W} ${H2}`).attr('height', H2);
+    const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.peak_memory_gb)]).nice(4).range([ml, W - 50]);
+    const T = RL.tip(el);
+    rows.forEach((r, i) => {
+      const yy = i * rowH + (narrow ? 14 : 0);
+      svg.append('text').attr('x', narrow ? 0 : ml - 8).attr('y', narrow ? yy - 3 : yy + bh - 3).attr('text-anchor', narrow ? 'start' : 'end').text(lab(r));
+      svg.append('rect').attr('x', ml).attr('y', yy).attr('height', bh).attr('rx', 2).attr('width', Math.max(1, x(r.peak_memory_gb) - ml)).style('fill', RL.col(0))
+        .on('pointermove', (ev) => T.show(ev, [lab(r), ['Peak memory', RL.fmt.f2(r.peak_memory_gb) + ' GB'], ['Peak CPU', RL.fmt.f2(r.peak_cpu_cores) + ' cores'], ['Samples', r.samples]]))
+        .on('pointerleave', () => T.hide());
+      svg.append('text').attr('x', x(r.peak_memory_gb) + 4).attr('y', yy + bh - 3).text(RL.fmt.f2(r.peak_memory_gb) + ' GB');
+    });
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H2 - 22})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(W / 100))).tickFormat((d) => d + ' GB'));
+  });
+
+  // explorer
+  dash.draw('dbsel', (sel) => {
+    const st = dash.data('events');
+    const dbs = st.status === 'ok' ? Array.from(new Set(st.data.map((r) => r.database))).sort() : [];
+    sel.replaceChildren(new Option('All databases', ''), ...dbs.map((d) => new Option(d, d)));
+    sel.value = RL.state.db;
+    sel.onchange = () => { RL.state.db = sel.value; dash.draw('evtable'); dash.draw('evcount'); };
+  });
+  function filtered() {
+    const st = dash.data('events');
+    if (st.status !== 'ok') return null;
+    const s = RL.state, q = s.q.toLowerCase();
+    return st.data.filter((r) => (!s.db || r.database === s.db) && (!s.st || r.status === s.st) && (!q || r.stage.toLowerCase().includes(q) || r.details.toLowerCase().includes(q)));
+  }
+  dash.draw('evcount', (el) => {
+    const f = filtered();
+    el.textContent = f == null ? '—' : RL.fmt.int(f.length) + ' events' + (f.length > 300 ? ', newest 300 shown' : '');
+  });
+  dash.draw('evtable', (tb) => {
+    const f = filtered();
+    tb.replaceChildren();
+    if (!f) return;
+    f.slice().sort((a, b) => d3.descending(a.recorded_at, b.recorded_at)).slice(0, 300).forEach((r) => {
+      const tr = document.createElement('tr');
+      tr.dataset.key = encodeURIComponent(r.key);
+      const cells = [r.recorded_at.replace('T', ' ').replace('Z', ''), r.database, r.run_id, r.stage, r.status];
+      cells.forEach((v, i) => { const td = document.createElement('td'); td.textContent = v; if (i === 2) td.className = 'num'; if (i === 4) td.className = v === 'failed' ? 'st-bad' : v === 'succeeded' ? 'st-ok' : ''; tr.appendChild(td); });
+      const td = document.createElement('td'); const c = document.createElement('code'); c.textContent = r.details; td.appendChild(c); tr.appendChild(td);
+      tb.appendChild(tr);
+    });
+  });
+  document.querySelectorAll('#rl-st').forEach((s) => s.addEventListener('change', () => { RL.state.st = s.value; dash.draw('evtable'); dash.draw('evcount'); }));
+  document.querySelectorAll('#rl-q').forEach((s) => s.addEventListener('input', () => { RL.state.q = s.value; dash.draw('evtable'); dash.draw('evcount'); }));
+})();
+</script>
+
+<script>
+dash.calc('area', {
+  title: 'Patch size and centre',
+  description: 'Sky extent of all measured sources: RA span × cos(Dec) and Dec span, in arcseconds.',
+  inputs: ['sources'],
+  fn: (sources) => {
+    const s = sources.filter((r) => r.ra_deg != null);
+    const ra = s.map((r) => r.ra_deg), de = s.map((r) => r.dec_deg);
+    const rmin = Math.min(...ra), rmax = Math.max(...ra), dmin = Math.min(...de), dmax = Math.max(...de);
+    const dc = (dmin + dmax) / 2;
+    return [{
+      width_arcsec: Math.round((rmax - rmin) * Math.cos(dc * Math.PI / 180) * 3600),
+      height_arcsec: Math.round((dmax - dmin) * 3600),
+      ra_center: Math.round(((rmin + rmax) / 2) * 1e4) / 1e4,
+      dec_center: Math.round(dc * 1e4) / 1e4,
+    }];
+  },
+});
+dash.calc('file_totals', {
+  title: 'File totals',
+  description: 'Number of files, total size in GB and number of ASDF images on disk.',
+  inputs: ['files'],
+  fn: (files) => [{
+    files: files.length,
+    gb: Math.round(files.reduce((a, f) => a + Number(f.bytes), 0) / 1e8) / 10,
+    images: files.filter((f) => f.kind === 'Roman L2 image (ASDF)').length,
+  }],
+});
+
+(function () {
+  const F = RL.fmt;
+  RL.state.src = 1272; RL.state.ff = ''; RL.state.fk = ''; RL.state.fq = '';
+  function one(name, src, field, f) {
+    dash.draw(name, (el) => {
+      const s = dash.data(src);
+      if (s.status !== 'ok' || !s.data || !s.data[0]) { RL.placeholder(el, s); return; }
+      el.classList.remove('dash-skeleton');
+      el.textContent = f(s.data[0][field]);
+    });
+  }
+  one('a-w', 'area', 'width_arcsec', F.int); one('a-h', 'area', 'height_arcsec', F.int);
+  one('a-ra', 'area', 'ra_center', d3.format('.4f')); one('a-dec', 'area', 'dec_center', d3.format('.4f'));
+  one('f-n', 'file_totals', 'files', F.int); one('f-gb', 'file_totals', 'gb', d3.format('.1f')); one('f-img', 'file_totals', 'images', F.int);
+  const mb = (v) => (v >= 1000 ? d3.format('.2f')(v / 1000) + ' GB' : v >= 1 ? d3.format('.1f')(v) + ' MB' : d3.format('.0f')(v * 1000) + ' KB');
+
+  // detector map
+  dash.draw('det', (el) => {
+    const st = dash.data('footprint');
+    if (st.status !== 'ok') return RL.placeholder(el, st);
+    el.classList.remove('dash-skeleton'); el.replaceChildren();
+    RL.setColorVars(el.closest('.rl'));
+    const W = el.clientWidth || 320, S = Math.min(W - 50, 340), H = S + 30;
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+    const m = { l: 44, t: 4 };
+    const x = d3.scaleLinear().domain([0, 4088]).range([m.l, m.l + S]);
+    const y = d3.scaleLinear().domain([0, 4088]).range([m.t + S, m.t]);
+    svg.append('rect').attr('x', x(0)).attr('y', y(4088)).attr('width', S).attr('height', S).attr('fill', 'none').style('stroke', 'var(--cds-chart-axis)');
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${m.t + S})`).call(d3.axisBottom(x).tickValues([0, 1024, 2048, 3072, 4088]));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues([0, 1024, 2048, 3072, 4088]));
+    const T = RL.tip(el);
+    svg.append('g').selectAll('rect').data(st.data).join('rect')
+      .attr('x', (r) => x(r.x0)).attr('y', (r) => y(r.y1)).attr('width', (r) => x(r.x1) - x(r.x0)).attr('height', (r) => y(r.y0) - y(r.y1))
+      .style('fill', (r) => RL.col(r.block - 1)).style('fill-opacity', 0.06).style('stroke', (r) => RL.col(r.block - 1)).attr('stroke-width', 1)
+      .on('pointermove', (ev, r) => T.show(ev, ['Visit ' + r.index + ' · block ' + r.block, ['ID', r.visit], ['x', r.x0 + '–' + r.x1 + ' px'], ['y', r.y0 + '–' + r.y1 + ' px']]))
+      .on('pointerleave', () => T.hide());
+    [1, 2].forEach((b) => {
+      const rs = st.data.filter((r) => r.block === b);
+      if (!rs.length) return;
+      svg.append('text').attr('x', x(d3.max(rs, (r) => r.x1)) + 6).attr('y', y(d3.max(rs, (r) => r.y1)) + 10).style('fill', 'var(--color-fg)').text('Block ' + b);
+    });
+  });
+
+  // sky map
+  dash.draw('sky', (el) => {
+    const st = dash.data('sources');
+    if (st.status !== 'ok') return RL.placeholder(el, st);
+    el.classList.remove('dash-skeleton'); el.replaceChildren();
+    RL.setColorVars(el.closest('.rl'));
+    const rows = st.data.filter((r) => r.ra_deg != null);
+    const W = el.clientWidth || 320;
+    const dc = d3.mean(rows, (r) => r.dec_deg), cosd = Math.cos(dc * Math.PI / 180);
+    const rx = d3.extent(rows, (r) => r.ra_deg), dy = d3.extent(rows, (r) => r.dec_deg);
+    const wArc = (rx[1] - rx[0]) * cosd, hArc = dy[1] - dy[0];
+    const m = { l: 62, r: 10, t: 8, b: 26 };
+    const pw = W - m.l - m.r, ph = Math.min(pw * hArc / wArc, 420);
+    const H = ph + m.t + m.b;
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+    const scale = Math.min(pw / wArc, ph / hArc);
+    const cx = (rx[0] + rx[1]) / 2, cy = (dy[0] + dy[1]) / 2;
+    const x = d3.scaleLinear().domain([cx + pw / 2 / scale / cosd, cx - pw / 2 / scale / cosd]).range([m.l, m.l + pw]);
+    const y = d3.scaleLinear().domain([cy - ph / 2 / scale, cy + ph / 2 / scale]).range([m.t + ph, m.t]);
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${m.t + ph})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(pw / 90))).tickFormat(d3.format('.3f')));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(d3.format('.3f')));
+    const sel = RL.state.src;
+    const sorted = rows.slice().sort((a, b) => (a.screened - b.screened) || (a.source_id === sel) - (b.source_id === sel));
+    const T = RL.tip(el);
+    svg.append('g').selectAll('circle').data(sorted).join('circle')
+      .attr('cx', (r) => x(r.ra_deg)).attr('cy', (r) => y(r.dec_deg))
+      .attr('r', (r) => (r.source_id === sel ? 7 : r.screened ? 3.5 : 2))
+      .style('fill', (r) => (r.source_id === sel ? RL.col(2) : r.screened ? RL.col(0) : 'var(--cds-chart-muted)'))
+      .style('stroke', (r) => (r.source_id === sel ? 'var(--color-fg)' : 'none')).attr('stroke-width', 1.5)
+      .style('cursor', (r) => (r.screened ? 'pointer' : 'default'))
+      .on('pointermove', (ev, r) => T.show(ev, ['Source ' + r.source_id, ['RA, Dec', d3.format('.5f')(r.ra_deg) + ', ' + d3.format('.5f')(r.dec_deg) + (r.sky_from === 'fitted' ? ' (fitted)' : '')], ['Status', String(r.status).replace(/_/g, ' ')], ['Usable measurements', r.usable_measurements], ['Median flux', r.median_flux == null ? 'n/a' : F.f2(r.median_flux)]].concat(r.p_value != null ? [['p-value', F.sci(r.p_value)]] : [])))
+      .on('pointerleave', () => T.hide())
+      .on('click', (ev, r) => { if (!r.screened) return; RL.state.src = r.source_id; dash.draw('sky'); dash.draw('lc'); dash.draw('srcsel'); dash.draw('srcinfo'); });
+  });
+
+  // source selector
+  dash.draw('srcsel', (sel) => {
+    const st = dash.data('sources');
+    const rows = st.status === 'ok' ? st.data.filter((r) => r.screened).sort((a, b) => a.p_value - b.p_value) : [];
+    sel.replaceChildren(...rows.map((r) => new Option(r.source_id + '  (p ' + F.sci(r.p_value) + ')', String(r.source_id))));
+    sel.value = String(RL.state.src);
+    sel.onchange = () => { RL.state.src = +sel.value; dash.draw('sky'); dash.draw('lc'); dash.draw('srcinfo'); };
+  });
+  dash.draw('srcinfo', (el) => {
+    const st = dash.data('sources');
+    const r = st.status === 'ok' && st.data.find((d) => d.source_id === RL.state.src);
+    el.textContent = r ? String(r.status).replace(/_/g, ' ') + ' · peak z ' + F.f2(r.peak_z) + (r.neighbor_id ? ' · nearest neighbour ' + r.neighbor_id : '') : '—';
+  });
+
+  // light curve
+  dash.draw('lc', (el) => {
+    const st = dash.data('lightcurves');
+    if (st.status !== 'ok') return RL.placeholder(el, st);
+    el.classList.remove('dash-skeleton'); el.replaceChildren();
+    RL.setColorVars(el.closest('.rl'));
+    const rows = st.data.filter((r) => r.source_id === RL.state.src).sort((a, b) => a.index - b.index);
+    if (!rows.length) { el.textContent = 'No measurements for this source.'; return; }
+    const vs = dash.data('visits');
+    const vmap = new Map((vs.status === 'ok' ? vs.data : []).map((v) => [v.index, v]));
+    const W = el.clientWidth || 600, H = 240;
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+    const basis = rows.some((r) => r.usable) ? rows.filter((r) => r.usable) : rows;
+    const y = d3.scaleLinear().domain([d3.min(basis, (r) => r.scaled_flux - r.flux_err), d3.max(basis, (r) => r.scaled_flux + r.flux_err)]).nice(5);
+    const ml = RL.measure(svg, y.ticks(5).map(String)) + 10;
+    const m = { l: ml, r: 10, t: 8, b: 26 };
+    y.range([H - m.b, m.t]);
+    const x = d3.scaleLinear().domain([0.5, 33.5]).range([m.l, W - m.r]);
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(''));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.min(11, Math.floor(W / 50))).tickFormat((d) => 'v' + d));
+    const yc = (v) => Math.max(m.t, Math.min(H - m.b, y(v)));
+    svg.append('g').selectAll('line').data(rows).join('line').attr('x1', (r) => x(r.index)).attr('x2', (r) => x(r.index))
+      .attr('y1', (r) => yc(r.scaled_flux - r.flux_err)).attr('y2', (r) => yc(r.scaled_flux + r.flux_err)).style('stroke', (r) => RL.col(r.block - 1)).attr('stroke-width', 1.5).style('opacity', (r) => (r.usable ? 1 : 0.4));
+    const T = RL.tip(el);
+    svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx', (r) => x(r.index)).attr('cy', (r) => yc(r.scaled_flux)).attr('r', 4.5)
+      .style('fill', (r) => (r.usable ? RL.col(r.block - 1) : 'var(--color-panel)')).style('stroke', (r) => (r.usable ? 'var(--color-panel)' : RL.col(r.block - 1))).attr('stroke-width', 2)
+      .on('pointermove', (ev, r) => { const v = vmap.get(r.index); T.show(ev, ['Visit ' + r.index + ' · block ' + r.block, ['UTC', v ? F.dt(new Date(v.utc)) : '?'], ['Scaled flux', F.f2(r.scaled_flux) + ' ± ' + F.f2(r.flux_err)], ['Reduced χ²', F.f2(r.reduced_chi2)], ['Usable', r.usable ? 'yes' : 'no']]); })
+      .on('pointerleave', () => T.hide());
+  });
+
+  // storage by folder
+  dash.draw('fbars', (el) => {
+    const st = dash.data('files');
+    if (st.status !== 'ok') return RL.placeholder(el, st);
+    el.classList.remove('dash-skeleton'); el.replaceChildren();
+    const g = d3.rollups(st.data, (fs) => ({ mb: d3.sum(fs, (f) => f.size_mb), n: fs.length }), (f) => f.folder).map(([k, v]) => ({ folder: k, ...v })).sort((a, b) => b.mb - a.mb);
+    const W = el.clientWidth || 600, bh = 14, gap = 6, H = g.length * (bh + gap) + 6;
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+    const ml = RL.measure(svg, g.map((r) => r.folder)) + 10;
+    const x = d3.scaleLinear().domain([0, d3.max(g, (r) => r.mb)]).range([ml, W - 120]);
+    const T = RL.tip(el);
+    g.forEach((r, i) => {
+      const yy = i * (bh + gap);
+      svg.append('text').attr('x', ml - 8).attr('y', yy + bh - 3).attr('text-anchor', 'end').text(r.folder);
+      svg.append('rect').attr('x', ml).attr('y', yy).attr('height', bh).attr('rx', 2).attr('width', Math.max(2, x(r.mb) - ml)).style('fill', RL.col(0))
+        .on('pointermove', (ev) => T.show(ev, [r.folder, ['Size', mb(r.mb)], ['Files', r.n]])).on('pointerleave', () => T.hide());
+      svg.append('text').attr('x', Math.max(ml + 2, x(r.mb)) + 4).attr('y', yy + bh - 3).text(mb(r.mb) + ' · ' + r.n + ' files');
+    });
+  });
+
+  function fsel(name, field, allLabel, key) {
+    dash.draw(name, (sel) => {
+      const st = dash.data('files');
+      const vals = st.status === 'ok' ? Array.from(new Set(st.data.map((f) => f[field]))).sort() : [];
+      sel.replaceChildren(new Option(allLabel, ''), ...vals.map((v) => new Option(v, v)));
+      sel.value = RL.state[key];
+      sel.onchange = () => { RL.state[key] = sel.value; dash.draw('ftable'); dash.draw('fcount'); };
+    });
+  }
+  fsel('ffsel', 'folder', 'All folders', 'ff'); fsel('fksel', 'kind', 'All kinds', 'fk');
+  function ffiltered() {
+    const st = dash.data('files');
+    if (st.status !== 'ok') return null;
+    const s = RL.state, q = s.fq.toLowerCase();
+    return st.data.filter((f) => (!s.ff || f.folder === s.ff) && (!s.fk || f.kind === s.fk) && (!q || f.path.toLowerCase().includes(q)));
+  }
+  dash.draw('fcount', (el) => {
+    const f = ffiltered();
+    el.textContent = f == null ? '—' : F.int(f.length) + ' files, ' + mb(d3.sum(f, (r) => r.size_mb));
+  });
+  dash.draw('ftable', (tb) => {
+    const f = ffiltered();
+    tb.replaceChildren();
+    if (!f) return;
+    f.slice().sort((a, b) => d3.ascending(a.path, b.path)).forEach((r) => {
+      const tr = document.createElement('tr');
+      [[r.path], [r.kind], [d3.format(',.3f')(r.size_mb), 1], [r.modified.replace('T', ' ').replace('Z', '')], [r.image_role || ''], [r.block == null ? '' : r.block, 1]].forEach(([v, n]) => {
+        const td = document.createElement('td'); td.textContent = v; if (n) td.className = 'num'; tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+  });
+  document.querySelectorAll('#rl-fq').forEach((s) => s.addEventListener('input', () => { RL.state.fq = s.value; dash.draw('ftable'); dash.draw('fcount'); }));
+})();
+</script>
+
+<script>
+(function () {
+  const F = RL.fmt;
+  const IMG = {
+    full: 'images/wfi09_full_visit1.jpg',
+    patch1: 'images/patch_block1.png',
+    patch2: 'images/patch_block2.png',
+    stamps: 'images/stamps_1272.png',
+  };
+  RL.state.pb = 1;
+  const NS = 'http://www.w3.org/2000/svg';
+  function frame(el, src, w, h, alt) {
+    el.replaceChildren();
+    const img = document.createElement('img');
+    img.src = src; img.alt = alt; img.width = w; img.height = h;
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    svg.setAttribute('preserveAspectRatio', 'none');
+    el.appendChild(img); el.appendChild(svg);
+    return d3.select(svg);
+  }
+
+  dash.draw('imgfull', (el) => {
+    const st = dash.data('image_patches');
+    if (st.status !== 'ok') return RL.placeholder(el, st);
+    el.classList.remove('dash-skeleton');
+    RL.setColorVars(el.closest('.rl'));
+    const s = frame(el, IMG.full, 1022, 1022, 'WFI09 visit 1');
+    const k = 1022 / 4088;
+    st.data.forEach((p) => {
+      s.append('rect').attr('x', p.x0 * k).attr('y', (4088 - p.y1) * k).attr('width', (p.x1 - p.x0) * k).attr('height', (p.y1 - p.y0) * k)
+        .attr('fill', 'none').style('stroke', RL.col(p.block - 1)).attr('stroke-width', 3).attr('vector-effect', 'non-scaling-stroke');
+      s.append('text').attr('x', p.x1 * k + 8).attr('y', (4088 - p.y1) * k + 26).style('fill', RL.col(p.block - 1)).style('font-size', '28px').style('font-weight', 600)
+        .text('Block ' + p.block + ' patch');
+    });
+  });
+
+  dash.draw('imgpatch', (el) => {
+    const st = dash.data('image_patches'), ss = dash.data('sources');
+    if (st.status !== 'ok') return RL.placeholder(el, st);
+    el.classList.remove('dash-skeleton');
+    RL.setColorVars(el.closest('.rl'));
+    const p = st.data.find((d) => d.block === RL.state.pb) || st.data[0];
+    const w = p.x1 - p.x0, h = p.y1 - p.y0;
+    const s = frame(el, p.block === 2 ? IMG.patch2 : IMG.patch1, w, h, 'Patch, block ' + p.block);
+    if (ss.status !== 'ok') return;
+    const xf = 'x_block' + p.block, yf = 'y_block' + p.block;
+    const rows = ss.data.filter((r) => r.screened && r[xf] != null).sort((a, b) => (a.source_id === RL.state.src) - (b.source_id === RL.state.src));
+    const T = RL.tip(el);
+    s.append('g').selectAll('circle').data(rows).join('circle')
+      .attr('cx', (r) => r[xf] - p.x0).attr('cy', (r) => h - (r[yf] - p.y0))
+      .attr('r', (r) => (r.source_id === RL.state.src ? 12 : 6))
+      .attr('fill', 'transparent').style('stroke', (r) => (r.source_id === RL.state.src ? RL.col(2) : RL.col(0)))
+      .attr('stroke-width', (r) => (r.source_id === RL.state.src ? 2.5 : 1.2)).attr('vector-effect', 'non-scaling-stroke').style('cursor', 'pointer')
+      .on('pointermove', (ev, r) => T.show(ev, ['Source ' + r.source_id, ['Detector x, y', F.f2(r[xf]) + ', ' + F.f2(r[yf])], ['Status', String(r.status).replace(/_/g, ' ')], ['Median flux', r.median_flux == null ? 'n/a' : F.f2(r.median_flux)]]))
+      .on('pointerleave', () => T.hide())
+      .on('click', (ev, r) => { RL.state.src = r.source_id; ['imgpatch', 'sky', 'lc', 'srcsel', 'srcinfo'].forEach((n) => dash.draw(n)); });
+  });
+  document.querySelectorAll('#rl-pb').forEach((s) => s.addEventListener('change', () => { RL.state.pb = +s.value; dash.draw('imgpatch'); }));
+
+  dash.draw('stamps', (el) => {
+    const st = dash.data('stamps_1272');
+    if (st.status !== 'ok') return RL.placeholder(el, st);
+    el.classList.remove('dash-skeleton');
+    RL.setColorVars(el.closest('.rl'));
+    el.replaceChildren();
+    const rows = st.data.slice().sort((a, b) => a.index - b.index);
+    const T = RL.tip(el);
+    const D = 96;
+    rows.forEach((r) => {
+      const fig = document.createElement('figure');
+      fig.className = 'stamp';
+      const box = document.createElement('div');
+      box.className = 'stampimg';
+      const k = D / r.tile_px, cols = 11, nrows = Math.ceil(rows.length / cols);
+      box.style.backgroundImage = `url(${IMG.stamps})`;
+      box.style.backgroundSize = `${cols * D}px ${nrows * D}px`;
+      box.style.backgroundPosition = `${-r.col * D}px ${-r.row * D}px`;
+      box.style.borderColor = RL.col(r.block - 1);
+      const s = d3.select(box).append('svg').attr('viewBox', `0 0 ${r.stamp_px} ${r.stamp_px}`);
+      const fy = (v) => r.stamp_px - v - 0.5, fx = (v) => v + 0.5;
+      s.append('circle').attr('cx', fx(r.dx_1272)).attr('cy', fy(r.dy_1272)).attr('r', 2.6).attr('fill', 'none').style('stroke', RL.col(2)).attr('stroke-width', 1).attr('vector-effect', 'non-scaling-stroke');
+      if (r.dx_1252 != null) s.append('circle').attr('cx', fx(r.dx_1252)).attr('cy', fy(r.dy_1252)).attr('r', 2.6).attr('fill', 'none').style('stroke', 'var(--cds-chart-muted)').attr('stroke-dasharray', '2 2').attr('stroke-width', 1).attr('vector-effect', 'non-scaling-stroke');
+      const cap = document.createElement('figcaption');
+      cap.textContent = 'v' + r.index + ' · ' + F.f2(r.scaled_flux) + (r.usable ? '' : ' (flagged)');
+      fig.appendChild(box); fig.appendChild(cap);
+      fig.addEventListener('pointermove', (ev) => T.show(ev, ['Visit ' + r.index + ' · block ' + r.block, ['ID', r.visit], ['UTC', F.dt(new Date(r.utc.replace(' ', 'T').replace('+00:00', 'Z')))], ['Scaled flux', F.f2(r.scaled_flux) + ' ± ' + F.f2(r.flux_err)], ['Usable', r.usable ? 'yes' : 'no']]));
+      fig.addEventListener('pointerleave', () => T.hide());
+      el.appendChild(fig);
+    });
+  });
+})();
+</script>
+
+<p class="site-foot">Data snapshot: 9 Dec 2026, 11:33 UTC. Roman WFI Level 2 images from the MAST archive. Built with <a href="https://d3js.org">D3</a>.</p>
+</div>
+</body>
+</html>

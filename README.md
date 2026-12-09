@@ -8,8 +8,11 @@ This pilot checks that Roman’s calibrated exposures can be downloaded and open
 config/   Pilot visit manifest
 docs/     Scientific goals, methods, and success criteria
 src/      Pilot downloader, ASDF verifier, and photometry smoke test
+site/     Static data explorer published to GitHub Pages (see site/README.md)
 data/     Local downloaded files, ignored by Git
 ```
+
+An interactive [pipeline data explorer](site/README.md) shows the run logs, the 33-visit patch, candidate 1272, light curves and rendered images. It is deployed to GitHub Pages from `site/`.
 
 ## Verification status
 
