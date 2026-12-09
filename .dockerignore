@@ -12,5 +12,7 @@
 !src/expanded_sample.py
 !src/expanded_photometry.py
 !src/expanded_followup.py
+!src/catalog_match.py
+!src/validate_source.py
 !config/
 !config/pilot-products.json

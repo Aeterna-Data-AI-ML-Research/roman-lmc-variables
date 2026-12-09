@@ -11,4 +11,6 @@ COPY src/roman_pilot.py src/photometry_smoke_test.py src/progress.py src/real_ph
 COPY src/compare_photometry.py ./src/
 COPY src/blend_review.py ./src/
 COPY src/expanded_sample.py src/expanded_photometry.py src/expanded_followup.py ./src/
+COPY src/catalog_match.py ./src/
+COPY src/validate_source.py ./src/
 ENTRYPOINT ["python", "/app/src/roman_pilot.py"]

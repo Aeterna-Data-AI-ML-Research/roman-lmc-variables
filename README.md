@@ -52,6 +52,7 @@ COPYFILE_DISABLE=1 tar --format ustar --no-xattrs -cf - \
   Dockerfile requirements.txt src/roman_pilot.py src/photometry_smoke_test.py src/progress.py \
   src/real_photometry.py src/crowded_psf.py src/compare_photometry.py src/blend_review.py \
   src/expanded_sample.py src/expanded_photometry.py src/expanded_followup.py \
+  src/catalog_match.py src/validate_source.py \
   config/pilot-products.json \
   | docker build -t roman-lmc-pilot -
 ```
@@ -241,3 +242,30 @@ The fitter maps a common 512 × 512 reference patch to the native pixels of each
 The candidate screen requires at least 22 usable visits, with at least seven in each block. It includes local fit residuals and comparison-star scatter in the errors and allows separate mean fluxes in the two blocks. Preliminary candidates must pass 1% false-discovery-rate control and have at least two 3-sigma excursions around their block means. A close neighbor with a coincident or unchecked excursion sends the source to blend review. The test targets variation within blocks. The irregular cadence and gap affect sensitivity, and the pipeline does not assign periods. Results are saved in `outputs/lmc-33/SUMMARY.md`, `photometry.csv`, `variability.csv`, and `candidates.csv`.
 
 The December 9 screen measured 1,990 sources, of which 416 met the coverage and quality cuts. Source 1272 passed the variability test and was held for blend review because source 1252, 4.45 pixels away, failed the neighbor fit-quality cut. To reproduce its targeted eight-visit refit, repeat the offline Docker command with container name `roman-lmc-followup` and entry point script `/app/src/expanded_followup.py`. The results are `outputs/lmc-33/BLEND_FOLLOWUP.md` and `blend_followup.csv`. The target retained the high-to-low flux change in both blocks while the fitted neighbor barely changed. The neighbor residuals remain too large to clear the original blend veto.
+
+## Validate the 33-visit candidate
+
+Rebuild the image, then use the archived 33-visit data and photometry. The catalog match downloads only the seven public OGLE identification tables and caches their exact bytes with SHA-256 recorded in the match report. Later catalog runs can use `--network none` when all seven tables are cached.
+
+```sh
+mkdir -p outputs/lmc-validation data/ogle-lmc data/simulation/cadence-validation
+docker run --rm --name roman-ogle-validation \
+  --cpus=1.5 --memory=2g --memory-swap=2g -e OPENBLAS_NUM_THREADS=1 \
+  --mount "type=bind,source=$PWD/data,target=/data,readonly" \
+  --mount "type=bind,source=$PWD/outputs/lmc-33,target=/previous,readonly" \
+  --mount "type=bind,source=$PWD/outputs/lmc-validation,target=/output" \
+  --mount "type=bind,source=$PWD/data/ogle-lmc,target=/catalogs" \
+  --entrypoint python roman-lmc-pilot /app/src/catalog_match.py
+docker run --rm --name roman-lmc-validation \
+  --cpus=1.5 --memory=2g --memory-swap=2g --network none \
+  -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 \
+  --mount "type=bind,source=$PWD/data,target=/data,readonly" \
+  --mount "type=bind,source=$PWD/outputs/lmc-33,target=/previous,readonly" \
+  --mount "type=bind,source=$PWD/outputs/lmc-validation,target=/output" \
+  --mount "type=bind,source=$PWD/data/simulation/cadence-validation,target=/simulation" \
+  --entrypoint python roman-lmc-pilot /app/src/validate_source.py
+```
+
+The validation fits each hypothesis on four of five native-pixel folds and scores its predictions on the unused pixels near both stellar cores, for every visit. It uses the same dates and masks to test synthetic pulsations, eclipses, and flares. Real scores, cross-matches, resource samples, and stage records go to `outputs/lmc-validation/`. Injection results and their SQLite log go to `data/simulation/cadence-validation/`. [Validation results and completion roadmap](docs/VALIDATION_REPORT.md)
+
+Source 1272 was favored over its neighbor in both blocks and remains provisional. Neither source matched an entry within 2 arcseconds in the seven OGLE tables. Among the three eligible blends with no pre-existing flag, the temporal screen attributed 39/48 of the 30% pulsations, 13/48 of the 30% eclipses, and 0/48 of the 30% flares to the injected star.
