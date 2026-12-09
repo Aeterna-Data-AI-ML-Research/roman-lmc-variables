@@ -3,5 +3,14 @@
 !requirements.txt
 !src/
 !src/roman_pilot.py
+!src/photometry_smoke_test.py
+!src/progress.py
+!src/real_photometry.py
+!src/crowded_psf.py
+!src/compare_photometry.py
+!src/blend_review.py
+!src/expanded_sample.py
+!src/expanded_photometry.py
+!src/expanded_followup.py
 !config/
 !config/pilot-products.json

@@ -7,7 +7,7 @@ This pilot checks that Roman’s calibrated exposures can be downloaded and open
 ```text
 config/   Pilot visit manifest
 docs/     Scientific goals, methods, and success criteria
-src/      Pilot downloader and ASDF verifier
+src/      Pilot downloader, ASDF verifier, and photometry smoke test
 data/     Local downloaded files, ignored by Git
 ```
 
@@ -15,7 +15,15 @@ data/     Local downloaded files, ignored by Git
 
 On December 8, 2026, the pinned Docker image built on `linux/arm64`. Inside Docker, the STScI tutorial control opened as a Roman `ImageModel` with a 4088 × 4088 science array, matching uncertainty and data-quality arrays, and 16,026,206 unflagged pixels with finite science and positive uncertainty. The saved control has SHA-256 `c59d9c060e40dc20933b6e863e48e8b72edc88b94cc0f59e9163dd36f4fb77fa`.
 
-The public MAST download route returned HTTP 404 with an upstream DAAPI 503 for each selected LMC filename. The three actual science files remain pending. The pilot is limited to those three products, so rerunning it cannot start the full sequence.
+The initial MAST retrieval returned HTTP 404 with an upstream DAAPI 503. On retry it redirected to S3 and returned HTTP 403 `SignatureDoesNotMatch`. The download-info endpoint returned a presigned URL for each expected filename. Removing the explicit default `:443` from the URL authority, while preserving the signed path and query, returned valid ASDF data for all three objects. The downloader now performs this fallback and logs only the unsigned cloud object path. The pilot is limited to the three selected products.
+
+All three real Level 2 files were downloaded and verified in Docker with networking disabled and `data/` mounted read-only. Each file contains 4088 × 4088 science, uncertainty, and DQ arrays and matches the manifest’s visit, detector, and filter. The third file succeeded on retry after a staging-file error on the external volume.
+
+| Visit suffix | SHA-256 |
+| --- | --- |
+| `2194` | `e9cad62c4ce287003d437c952086f4885f39b654a7b7481496781e96ed8522c7` |
+| `2195` | `61c0f5e2781ba5f2259d0c094d9d4b278e0d61e9dc4e4a029ab664b007a5afbc` |
+| `2196` | `0fc080380b8a3cd582e12493066b2450d8b7e4fd66054ed59928ac435023a5ba` |
 
 ## Selected exposures
 
@@ -41,7 +49,10 @@ If Docker reports an xattr or AppleDouble error when building from a macOS exter
 
 ```sh
 COPYFILE_DISABLE=1 tar --format ustar --no-xattrs -cf - \
-  Dockerfile requirements.txt src/roman_pilot.py config/pilot-products.json \
+  Dockerfile requirements.txt src/roman_pilot.py src/photometry_smoke_test.py src/progress.py \
+  src/real_photometry.py src/crowded_psf.py src/compare_photometry.py src/blend_review.py \
+  src/expanded_sample.py src/expanded_photometry.py src/expanded_followup.py \
+  config/pilot-products.json \
   | docker build -t roman-lmc-pilot -
 ```
 
@@ -49,7 +60,7 @@ The run uses `config/pilot-products.json` as its fixed visit manifest. It writes
 
 ## Verify locally
 
-The verifier opens each ASDF as a Roman `ImageModel`, checks the detector and filter, and reads the science, uncertainty, and integer data-quality arrays. It emits one JSON record per file with the science shape, count and median of usable pixels, and the file’s SHA-256 checksum. The pilot passes only when all three LMC files pass. Repeat verification with networking disabled and the data mounted read-only.
+The verifier opens each ASDF as a Roman `ImageModel`, checks the visit ID, detector, and filter, and reads the science, uncertainty, and integer data-quality arrays. It emits one JSON record per file with the science shape, count and median of usable pixels, and the file’s SHA-256 checksum. The pilot passes only when all three LMC files pass. Repeat verification with networking disabled and the data mounted read-only.
 
 ```sh
 docker run --rm --network none \
@@ -59,6 +70,41 @@ docker run --rm --network none \
 
 ## Archive troubleshooting
 
+The Astroquery Roman WFI metadata and product-list requests timed out during this check, so no catalog `dataURI` was returned. The separately tested direct MAST download-info lookup verified the three filenames and these S3 object URIs. The Astroquery public cloud index listed Roman, but returned no usable locations for the three filename-based lookups. MAST’s presigned URLs provided a working route to the objects below. The presigned credentials expire and are never persisted.
+
+```text
+s3://roman-hlpp-arch-stor-l2-ops/science_wfi_level_2/r0101802001001002194_0001_wfi09_f146_cal.asdf
+s3://roman-hlpp-arch-stor-l2-ops/science_wfi_level_2/r0101802001001002195_0001_wfi09_f146_cal.asdf
+s3://roman-hlpp-arch-stor-l2-ops/science_wfi_level_2/r0101802001001002196_0001_wfi09_f146_cal.asdf
+```
+
+Repeat the exact catalog comparison in Docker when the search service responds. The Roman mission product-list fields for the filename and archive URI are `filename` and `uri`.
+
+```sh
+docker run --rm -i --entrypoint python roman-lmc-pilot - <<'PY'
+import json
+from pathlib import Path
+from astroquery.mast import MastMissions, Observations, conf
+
+conf.timeout = 15
+config = json.loads(Path('/app/config/pilot-products.json').read_text())
+mast = MastMissions(mission='roman_wfi')
+rows = mast.query_criteria(program=config['program'], detector=config['detector'],
+                          optical_element=config['filter'], visit_id=config['visits'], limit=12)
+dataset_column = mast.get_dataset_kwd()
+expected = {f'r{visit}_0001_wfi09_f146' for visit in config['visits']}
+datasets = [str(row[dataset_column]) for row in rows if str(row[dataset_column]) in expected]
+if datasets:
+    products = mast.get_product_list(datasets)
+    selected = [row for row in products if str(row['filename']) in {f'{s}_cal.asdf' for s in expected}]
+    if selected:
+        for row in selected:
+            print(row['filename'], row['uri'])
+        Observations.enable_cloud_dataset()
+        print(Observations.get_cloud_uris([str(row['uri']) for row in selected]))
+PY
+```
+
 If the download route is unavailable, search the visit or detector identifiers in [MAST Roman WFI](https://mast.stsci.edu/search/ui/#/roman), select the three WFI09 `*_cal.asdf` products, and generate a Quick API Script from the download menu. The resulting official URLs can also be used to retrieve the products into `data/`, followed by offline verification. [MAST download options](https://archive.stsci.edu/contents/newsletters/september-2026/ftps-batch-staging-discontinuing-from-mast)
 
 The STScI tutorial simulation provides an independent check of the reader if the real-exposure archive is temporarily unavailable. The result is marked `simulated` and saved under `data/simulation/`. This check does not count toward the three LMC exposures. [STScI ASDF tutorial](https://spacetelescope.github.io/roman_notebooks/notebooks/working_with_asdf/working_with_asdf.html)
@@ -67,3 +113,131 @@ The STScI tutorial simulation provides an independent check of the reader if the
 docker run --rm --mount "type=bind,source=$PWD/data,target=/data" \
   roman-lmc-pilot --simulation
 ```
+
+## Offline photometry smoke test
+
+With the STScI simulation saved under `data/simulation/`, run the same image with networking disabled. The mount must be writable for the JSON report. All input and output for this test are confined to `data/simulation/`.
+
+```sh
+docker run --rm --network none \
+  --mount "type=bind,source=$PWD/data,target=/data" \
+  --entrypoint python roman-lmc-pilot /app/src/photometry_smoke_test.py
+```
+
+The test uses the 512 × 512 native patch at detector coordinates `(3200, 128)`, masking flagged pixels and invalid measurements. DAOStarFinder detected **19** sources. Eight isolated stars supplied the empirical PSF, and **15** sources yielded usable fits. The median reduced chi-squared was **1.84** in the original cutout and **0.99** in the injected frames.
+
+The test renders the fitted field and ten known variables onto three native pixel grids, with subpixel shifts and seeded Poisson and read noise. Six injections sample sinusoidal changes, two are single-frame flares, and two are single-frame eclipses. A source must be detected in at least two frames. Forced PSF fits on all three frames must recover both changes from the first frame within 15% of the star’s largest injected change, with peak change detected at five sigma. All **10 of 10** passed, with a delta-flux RMSE of **3.39** in the simulated image’s rate units. The detailed results are in `data/simulation/photometry_smoke_report.json`.
+
+The injected frames use the same regularized empirical PSF for rendering and fitting. This checks the measurement path under controlled conditions. Period recovery, PSF mismatch, and sensitivity on real crowded LMC fields need separate tests.
+
+## SQLite progress
+
+Preparing real exposures records a run and per-file checkpoints in `data/progress.sqlite3`. The simulated reader and photometry smoke test record checkpoints in `data/simulation/progress.sqlite3`. The smoke test records source detection, ePSF fitting, each injection frame, the report write, and the recovery count. Each invocation appends a new run. Checkpoints commit as they occur, and a run left `running` after its process exits indicates an interruption. The database tracks progress while verified files and reports remain the source for reruns.
+
+`--verify-only` stays write-free by default. To track an offline verification, mount the data read-only and send SQLite output to a separate writable directory.
+
+```sh
+mkdir -p outputs/overnight
+docker run --rm --network none \
+  --mount "type=bind,source=$PWD/data,target=/data,readonly" \
+  --mount "type=bind,source=$PWD/outputs/overnight,target=/output" \
+  roman-lmc-pilot --verify-only --progress-db /output/progress.sqlite3
+```
+
+Inspect the runs and their latest checkpoints with SQLite. Use the simulation database path when reviewing simulated work.
+
+```sh
+sqlite3 -header -column outputs/overnight/progress.sqlite3 \
+  'SELECT id, job, status, started_at, finished_at FROM runs ORDER BY id DESC LIMIT 10;'
+sqlite3 -header -column outputs/overnight/progress.sqlite3 \
+  'SELECT run_id, stage, status, recorded_at, details FROM events ORDER BY id DESC LIMIT 10;'
+```
+
+## Run the three real exposures
+
+After rebuilding and verifying the three local ASDF files, run native-pixel photometry in Docker with the data read-only. Docker enforces the CPU and memory limits. The script samples container usage at half-second intervals and requests a stop if memory reaches 90% of its cap. On macOS, `caffeinate -i` prevents idle sleep while the command runs.
+
+```sh
+mkdir -p outputs/overnight
+caffeinate -i docker run --rm --name roman-overnight-real \
+  --cpus=1.5 --memory=2g --memory-swap=2g --network none \
+  -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 \
+  --mount "type=bind,source=$PWD/data,target=/data,readonly" \
+  --mount "type=bind,source=$PWD/outputs/overnight,target=/output" \
+  --entrypoint python roman-lmc-pilot /app/src/real_photometry.py --fit-mode independent
+```
+
+Results go to `outputs/overnight/`, including `SUMMARY.md`, `epoch_photometry.csv`, `candidates.csv`, `run.json`, `resources.csv`, and `progress.sqlite3`. The real pilot measures one shared 512 × 512 patch in the three exposures. A preliminary candidate must have unflagged core pixels, no fit flags, reduced chi-squared below five in each visit, no detected neighbor within nine pixels, and a maximum corrected pairwise score of at least five. The score includes a scatter floor estimated from up to 30 isolated comparison stars with signal-to-noise above ten in each visit, ranked by their worst fit residual relative to flux. [Pilot plan](docs/OVERNIGHT_RUN.md)
+
+On macOS, keep the machine powered and the lid open during unattended runs. To stop an active run, use `docker stop roman-overnight-real`. SQLite retains committed stages.
+
+## Rerun with crowded-field photometry
+
+Keep the independent-fit baseline in `outputs/overnight/`. The crowded-field run fits neighboring sources and a smooth background simultaneously on native pixels. It pools ePSF training stamps across the three visits and uses the same neighbor catalog in each fit. The candidate screen retains the original core DQ, reduced chi-squared, isolation, and significance cuts. An 11 × 11 fitting window can now contain up to 41 masked pixels if the core stays clean. The comparison also reports counts with all 121 pixels valid.
+
+```sh
+mkdir -p outputs/crowded-field/shared-scene
+docker run --rm --name roman-crowded-field \
+  --cpus=1.5 --memory=2g --memory-swap=2g --network none \
+  -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 \
+  --mount "type=bind,source=$PWD/data,target=/data,readonly" \
+  --mount "type=bind,source=$PWD/outputs/crowded-field/shared-scene,target=/output" \
+  --entrypoint python roman-lmc-pilot /app/src/real_photometry.py
+docker run --rm --cpus=1.5 --memory=2g --memory-swap=2g --network none \
+  -e OPENBLAS_NUM_THREADS=1 \
+  --mount "type=bind,source=$PWD/outputs/overnight,target=/baseline,readonly" \
+  --mount "type=bind,source=$PWD/outputs/crowded-field/shared-scene,target=/output" \
+  --entrypoint python roman-lmc-pilot /app/src/compare_photometry.py
+```
+
+The December 9 run reduced median matched residual chi-squared from **49.38 to 16.94** overall and from **79.46 to 16.17** for sources with a neighbor within five pixels. The number passing all three epochs’ fit and core-quality cuts rose from **2 to 37**, including **24** with all 121 fitting pixels valid in every visit. The isolation gate left **3**, and none passed the candidate significance threshold. Flux scatter on the same 143 isolated comparison stars went from **4.82% to 5.08%**. The joint fit improved crowded-image residuals, while isolated-star repeatability remained slightly worse. The run used about **866 MiB RAM and one CPU core**. Read the full output in `outputs/crowded-field/shared-scene/COMPARISON.md` and the stage history in that directory’s `progress.sqlite3`.
+
+The intermediate experiments are in `outputs/crowded-field/` (separate PSFs and neighbor catalogs per visit) and `outputs/crowded-field/shared-psf/` (shared PSF with separate neighbor catalogs). To reproduce these options in new output directories, use `--psf-mode per-visit` and `--neighbors per-visit` as appropriate.
+
+## Test and review blended sources
+
+Use the archived `shared-scene` results to reconstruct the 34 sources that passed the fit and detector-quality gates but had a detected neighbor within nine pixels. The script checks the hashes of the three real files and reproduces the archived centroid mapping before running either analysis.
+
+```sh
+mkdir -p outputs/crowded-field/blend-review data/simulation/blend-injection
+docker run --rm --name roman-blend-review \
+  --cpus=1.5 --memory=2g --memory-swap=2g --network none \
+  -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 \
+  --mount "type=bind,source=$PWD/data,target=/data,readonly" \
+  --mount "type=bind,source=$PWD/outputs/crowded-field/shared-scene,target=/previous,readonly" \
+  --mount "type=bind,source=$PWD/outputs/crowded-field/blend-review,target=/output" \
+  --mount "type=bind,source=$PWD/data/simulation/blend-injection,target=/simulation-output" \
+  --entrypoint python roman-lmc-pilot /app/src/blend_review.py
+```
+
+The injection test adds a 10% or 30% flare or dip to one visit at a time at each source, for 408 trials. It uses a per-visit empirical PSF with a small centroid offset to render the additional signal. The joint refit uses the shared PSF and includes sources whose wings overlap the native cutout. All trials retain the noise and masks from the real images. The test keeps the recorded pixel variance fixed and adds no shot-noise realization. Recovery requires the correct sign, amplitude error of at most 20%, nearest-neighbor leakage of at most 20%, and a valid flux fit. The separate significance check compares the changed visit to the other two with the archived scatter floor. The injection report and SQLite trial records are under `data/simulation/blend-injection/`.
+
+The real review compares the original pairwise score with a local deblended fit, checks for a coincident change in the nearest neighbor, and checks sensitivity to ±0.08-pixel centroid perturbations. It records three-visit fluxes, uncertainties, and residual statistics in `outputs/crowded-field/blend-review/review.csv`. The same directory contains the review summary, resource samples, and SQLite stage and source records. Injection recovery tests this selected sample under controlled perturbations. It does not establish completeness for closer or more unequal blends across the full field.
+
+The December 9 test recovered all **408** injected amplitudes, with a median amplitude error of **6.6%** and a maximum leakage of **1.6%** into the nearest neighbor. The five-sigma detection check found **0/204** for 10% changes and **157/204** for 30% changes, including **66/102** flares and **91/102** dips. The real review found **0/34** preliminary candidates. The largest production score was **2.01σ** and the largest local-refit score was **2.14σ**.
+
+## Expand to 33 visits across both LMC blocks
+
+The downloader uses the official dataset M visit list to select 15 additional F146 visits from each observing block. It includes each block's endpoints and perturbs interior time slots with a fixed seed before choosing the nearest actual visits. The three original visits remain in the sample. All new files go under `data/lmc-sample/`. The selection is saved before transfer, and the verified manifest includes visit IDs, timestamps, and checksums. Downloads use at most three connections. Validation and publication are serialized, and a rerun reuses verified files.
+
+```sh
+mkdir -p outputs/lmc-33 data/lmc-sample
+caffeinate -i docker run --rm --name roman-download-30 \
+  --cpus=1.5 --memory=2g --memory-swap=2g \
+  -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 \
+  --mount "type=bind,source=$PWD/data,target=/data" \
+  --mount "type=bind,source=$PWD/outputs/lmc-33,target=/output" \
+  --entrypoint python roman-lmc-pilot /app/src/expanded_sample.py
+caffeinate -i docker run --rm --name roman-lmc-33 \
+  --cpus=1.5 --memory=2g --memory-swap=2g --network none \
+  -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 \
+  --mount "type=bind,source=$PWD/data,target=/data,readonly" \
+  --mount "type=bind,source=$PWD/outputs/lmc-33,target=/output" \
+  --entrypoint python roman-lmc-pilot /app/src/expanded_photometry.py
+```
+
+The fitter maps a common 512 × 512 reference patch to the native pixels of each exposure, accounting for the change in pointing and roll between blocks. It builds one empirical PSF per block and fits a common source and neighbor catalog with a smooth background. Each fit and download is logged in `outputs/lmc-33/progress.sqlite3`. The photometry resource log, `photometry_working_set.csv`, records both total charged memory and the Docker-style working set. Its early stop guard uses the working set so inactive file cache can be reclaimed normally under the same hard 2 GiB cap.
+
+The candidate screen requires at least 22 usable visits, with at least seven in each block. It includes local fit residuals and comparison-star scatter in the errors and allows separate mean fluxes in the two blocks. Preliminary candidates must pass 1% false-discovery-rate control and have at least two 3-sigma excursions around their block means. A close neighbor with a coincident or unchecked excursion sends the source to blend review. The test targets variation within blocks. The irregular cadence and gap affect sensitivity, and the pipeline does not assign periods. Results are saved in `outputs/lmc-33/SUMMARY.md`, `photometry.csv`, `variability.csv`, and `candidates.csv`.
+
+The December 9 screen measured 1,990 sources, of which 416 met the coverage and quality cuts. Source 1272 passed the variability test and was held for blend review because source 1252, 4.45 pixels away, failed the neighbor fit-quality cut. To reproduce its targeted eight-visit refit, repeat the offline Docker command with container name `roman-lmc-followup` and entry point script `/app/src/expanded_followup.py`. The results are `outputs/lmc-33/BLEND_FOLLOWUP.md` and `blend_followup.csv`. The target retained the high-to-low flux change in both blocks while the fitted neighbor barely changed. The neighbor residuals remain too large to clear the original blend veto.
