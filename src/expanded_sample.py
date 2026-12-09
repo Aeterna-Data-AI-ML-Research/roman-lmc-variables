@@ -76,11 +76,12 @@ def select_visits(config):
     return sorted(result, key=lambda row: row['utc'])
 
 
-def download_visit(data, row, validation_lock):
+def download_visit(data, row, validation_lock, *, detector='WFI09', optical_filter='F146',
+                   verifier=inspect):
     path = data / row['path']
     if path.exists():
         with validation_lock:
-            return inspect(path, 'WFI09', 'F146', row['visit'])
+            return verifier(path, detector, optical_filter, row['visit'])
     if row['original']:
         raise FileNotFoundError(f'Original product is missing: {path.name}')
 
@@ -93,7 +94,7 @@ def download_visit(data, row, validation_lock):
                 url, object_path = cloud_download(path.name)
                 copy_product(url, staged)
                 with validation_lock:
-                    result = inspect(staged, 'WFI09', 'F146', row['visit'])
+                    result = verifier(staged, detector, optical_filter, row['visit'])
                     publish(staged, path)
                 return {'cloud_object': object_path, 'attempt': attempt + 1, **result}
         except DownloadError as exc:

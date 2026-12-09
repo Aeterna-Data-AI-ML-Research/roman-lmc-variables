@@ -55,7 +55,9 @@ COPYFILE_DISABLE=1 tar --format ustar --no-xattrs -cf - \
   Dockerfile requirements.txt src/roman_pilot.py src/photometry_smoke_test.py src/progress.py \
   src/real_photometry.py src/crowded_psf.py src/compare_photometry.py src/blend_review.py \
   src/expanded_sample.py src/expanded_photometry.py src/expanded_followup.py \
-  src/catalog_match.py src/validate_source.py \
+  src/catalog_match.py src/validate_source.py src/spatial_psf.py src/pointing_diagnostics.py \
+  src/holdout_sample.py src/holdout_photometry.py src/blend_diagnostics.py src/patch_comparison.py \
+  src/m13_sample.py src/m13_comparison.py \
   config/pilot-products.json \
   | docker build -t roman-lmc-pilot -
 ```
@@ -272,3 +274,121 @@ docker run --rm --name roman-lmc-validation \
 The validation fits each hypothesis on four of five native-pixel folds and scores its predictions on the unused pixels near both stellar cores, for every visit. It uses the same dates and masks to test synthetic pulsations, eclipses, and flares. Real scores, cross-matches, resource samples, and stage records go to `outputs/lmc-validation/`. Injection results and their SQLite log go to `data/simulation/cadence-validation/`. [Validation results and completion roadmap](docs/VALIDATION_REPORT.md)
 
 Source 1272 was favored over its neighbor in both blocks and remains provisional. Neither source matched an entry within 2 arcseconds in the seven OGLE tables. Among the three eligible blends with no pre-existing flag, the temporal screen attributed 39/48 of the 30% pulsations, 13/48 of the 30% eclipses, and 0/48 of the 30% flares to the injected star.
+
+## Compare a position-dependent PSF
+
+Rebuild the image and reuse the 33 verified exposures and archived centroids. The comparison fits a pooled ePSF and a smoothly varying ePSF from the same training stars in each block. Each of the four local ePSFs is averaged with the pooled model, then blended bilinearly using the star's absolute detector coordinates. Both fits use the same detector pixels, masks, source positions, and neighbor and background models. The residual comparison excludes any star used as a PSF training center in either block. Source IDs 1272 and 1252 are explicitly excluded from PSF training.
+
+```sh
+mkdir -p outputs/lmc-spatial-psf
+docker run --rm --name roman-lmc-spatial-psf \
+  --cpus=1.5 --memory=2g --memory-swap=2g --network none \
+  -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 \
+  --mount "type=bind,source=$PWD/data,target=/data,readonly" \
+  --mount "type=bind,source=$PWD/outputs/lmc-33,target=/previous,readonly" \
+  --mount "type=bind,source=$PWD/outputs/lmc-spatial-psf,target=/output" \
+  --entrypoint python roman-lmc-pilot /app/src/spatial_psf.py
+```
+
+The run writes paired residual summaries, resource samples and SQLite progress to `outputs/lmc-spatial-psf/`. The `pooled/` and `spatial/` subdirectories contain photometry, variability screens, and the four source-attribution models scored on held-out pixels around 1272 and 1252. The archived run remains under `outputs/lmc-33/`. [Position-dependent PSF report](docs/SPATIAL_PSF_REPORT.md)
+
+## Diagnose phase, pointing, and guide jitter with the pooled PSF
+
+Rebuild the image and run against the production pooled archive and the matched pooled control from the spatial-PSF test. The diagnostic leaves each visit out of the regression in turn and checks whether measured pointing, within-pixel star position, or the guide-star jitter widths predict the residuals in the omitted visit. It uses the archived native-pixel fits and reads geometry and guide metadata from the same 33 ASDF files.
+
+```sh
+mkdir -p outputs/lmc-pointing
+docker run --rm --name roman-lmc-pointing \
+  --cpus=1.5 --memory=2g --memory-swap=2g --network none \
+  -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 \
+  --mount "type=bind,source=$PWD/data,target=/data,readonly" \
+  --mount "type=bind,source=$PWD/outputs/lmc-spatial-psf,target=/comparison,readonly" \
+  --mount "type=bind,source=$PWD/outputs/lmc-33,target=/production,readonly" \
+  --mount "type=bind,source=$PWD/outputs/lmc-pointing,target=/output" \
+  --entrypoint python roman-lmc-pilot /app/src/pointing_diagnostics.py
+```
+
+Outputs include telemetry by visit, corrected and predicted fluxes for 1272, a JSON report, a resource log, and the SQLite stage history. The pooled image model, quality masks, and original candidate catalog are unchanged by the diagnostic. [Pointing diagnostics report](docs/POINTING_DIAGNOSTICS.md)
+
+## Test source 1272 on unused visits
+
+Rebuild the image, then select and verify six unused WFI09/F146 visits per observing block. The downloader excludes all 33 archived visits and selects by time alone. It pins the 12 IDs in a separate selection file before downloading. The photometry run reads both manifests and rebuilds the pooled PSFs exclusively from the old training visits.
+
+```sh
+mkdir -p data/lmc-holdout outputs/lmc-holdout
+docker run --rm --name roman-lmc-holdout-download \
+  --cpus=1.5 --memory=2g --memory-swap=2g \
+  -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 \
+  --mount "type=bind,source=$PWD/data,target=/data,readonly" \
+  --mount "type=bind,source=$PWD/data/lmc-holdout,target=/data/lmc-holdout" \
+  --mount "type=bind,source=$PWD/outputs/lmc-holdout,target=/output" \
+  --entrypoint python roman-lmc-pilot /app/src/holdout_sample.py
+docker run --rm --name roman-lmc-holdout-fit \
+  --cpus=1.5 --memory=2g --memory-swap=2g --network none \
+  -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 \
+  --mount "type=bind,source=$PWD/data,target=/data,readonly" \
+  --mount "type=bind,source=$PWD/outputs/lmc-33,target=/previous,readonly" \
+  --mount "type=bind,source=$PWD/outputs/lmc-holdout,target=/output" \
+  --entrypoint python roman-lmc-pilot /app/src/holdout_photometry.py
+```
+
+The fit reports source 1272 and neighbor 1252, compares four blend hypotheses on held-out pixels, and logs download and fit stages to the same SQLite database. [Unused-visit validation report](docs/HOLDOUT_VALIDATION.md)
+
+## Diagnose the 1272/1252 blend
+
+Rebuild the image, then use the existing 33 discovery exposures and 12 unused-visit exposures. The diagnostic retains the pooled block PSFs, native masks, and archived calibration. It learns local changes to the blend model on the original 33 visits and evaluates them on the 12 other visits.
+
+```sh
+mkdir -p outputs/lmc-blend-diagnostics
+docker run --rm --name roman-lmc-blend-diagnostics \
+  --cpus=1.5 --memory=2g --memory-swap=2g --network none \
+  -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 \
+  --mount "type=bind,source=$PWD/data,target=/data,readonly" \
+  --mount "type=bind,source=$PWD/outputs/lmc-33,target=/previous,readonly" \
+  --mount "type=bind,source=$PWD/outputs/lmc-holdout,target=/holdout,readonly" \
+  --mount "type=bind,source=$PWD/outputs/lmc-blend-diagnostics,target=/output" \
+  --entrypoint python roman-lmc-pilot /app/src/blend_diagnostics.py
+```
+
+The run writes diagnostic measurements, the spatial search around 1252, held-out pixel scores, resource samples, and SQLite checkpoints to `outputs/lmc-blend-diagnostics/`. Repeat the Docker command with `--review-only` after the entry point script to check for coincident variability on the saved measurements. [Blend diagnosis](docs/BLEND_DIAGNOSIS.md)
+
+## Compare a disjoint WFI09 patch
+
+Rebuild the image and reuse the 45 verified observations. The comparison fits both patches with the same pooled ePSFs trained on the original discovery patch. It compares the field deblending pass rates and matches pairs across fields by separation and reference brightness before checking native-pixel residuals and injecting synthetic signals.
+
+```sh
+mkdir -p outputs/lmc-patch-comparison data/simulation/patch-comparison
+docker run --rm --name roman-lmc-patch-comparison \
+  --cpus=1.5 --memory=2g --memory-swap=2g --network none \
+  -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 \
+  --mount "type=bind,source=$PWD/data,target=/data,readonly" \
+  --mount "type=bind,source=$PWD/outputs/lmc-patch-comparison,target=/output" \
+  --mount "type=bind,source=$PWD/data/simulation/patch-comparison,target=/simulation" \
+  --entrypoint python roman-lmc-pilot /app/src/patch_comparison.py
+```
+
+The real fit outputs and SQLite log are in `outputs/lmc-patch-comparison/`. The injected measurements and their two SQLite logs stay under `data/simulation/patch-comparison/`. [Patch comparison report](docs/PATCH_COMPARISON.md)
+
+## Compare M13 with the LMC controls
+
+Rebuild the image, then download exactly 12 F146 Level 2 exposures from the November M13 sequence in commissioning program 1055. Use WFI14, whose footprint contains the cluster. The analysis benchmarks M13 against 12 existing November LMC exposures chosen to minimize the differences in elapsed time. Both LMC control patches use those same exposures.
+
+```sh
+mkdir -p data/m13-f146 outputs/m13-comparison data/simulation/m13-comparison
+docker run --rm --name roman-m13-download \
+  --cpus=1.5 --memory=2g --memory-swap=2g \
+  -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 \
+  --mount "type=bind,source=$PWD/data,target=/data,readonly" \
+  --mount "type=bind,source=$PWD/data/m13-f146,target=/data/m13-f146" \
+  --mount "type=bind,source=$PWD/outputs/m13-comparison,target=/output" \
+  --entrypoint python roman-lmc-pilot /app/src/m13_sample.py --detector WFI14
+docker run --rm --name roman-m13-comparison \
+  --cpus=1.5 --memory=2g --memory-swap=2g --network none \
+  -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 \
+  --mount "type=bind,source=$PWD/data,target=/data,readonly" \
+  --mount "type=bind,source=$PWD/outputs/m13-comparison,target=/output" \
+  --mount "type=bind,source=$PWD/data/simulation/m13-comparison,target=/simulation" \
+  --entrypoint python roman-lmc-pilot /app/src/m13_comparison.py
+```
+
+The real measurements, exposure selections and main SQLite log are under `outputs/m13-comparison/`. Simulated measurements and their field-specific SQLite logs remain under `data/simulation/m13-comparison/`. [M13 comparison report](docs/M13_COMPARISON.md)

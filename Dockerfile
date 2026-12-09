@@ -13,4 +13,12 @@ COPY src/blend_review.py ./src/
 COPY src/expanded_sample.py src/expanded_photometry.py src/expanded_followup.py ./src/
 COPY src/catalog_match.py ./src/
 COPY src/validate_source.py ./src/
+COPY src/spatial_psf.py ./src/
+COPY src/pointing_diagnostics.py ./src/
+COPY src/holdout_sample.py ./src/
+COPY src/holdout_photometry.py ./src/
+COPY src/blend_diagnostics.py ./src/
+COPY src/patch_comparison.py ./src/
+COPY src/m13_sample.py ./src/
+COPY src/m13_comparison.py ./src/
 ENTRYPOINT ["python", "/app/src/roman_pilot.py"]

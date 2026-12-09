@@ -72,10 +72,10 @@ def locate_patch(data, manifest, record):
     raise ValueError('No common 512-pixel WFI09 patch found within the bounded native windows')
 
 
-def fit_block_models(data, manifest, bounds, models, reference, positions, record):
+def fit_block_models(data, manifest, bounds, models, reference, positions, record, *, block_ids=(1, 2)):
     pooled = {}
     representative = []
-    for block in (1, 2):
+    for block in block_ids:
         done = stage(record, 'train_block_psf', block=block)
         indexes = [i for i, row in enumerate(manifest) if row['block'] == block]
         sampled = np.linspace(0, len(indexes) - 1, 4, dtype=int)

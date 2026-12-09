@@ -14,5 +14,13 @@
 !src/expanded_followup.py
 !src/catalog_match.py
 !src/validate_source.py
+!src/spatial_psf.py
+!src/pointing_diagnostics.py
+!src/holdout_sample.py
+!src/holdout_photometry.py
+!src/blend_diagnostics.py
+!src/patch_comparison.py
+!src/m13_sample.py
+!src/m13_comparison.py
 !config/
 !config/pilot-products.json

@@ -95,6 +95,8 @@ def make_cutout(frame, xy, extras, psf, inject_psf, scale, exposure, epoch_numbe
     near = np.vstack((xy[2:], extras)) - shift
     inside = np.all((near >= -PSF_RADIUS) & (near < HEIGHT + PSF_RADIUS), axis=1)
     centers = xy[:2] - shift
+    if hasattr(psf, 'shifted'):
+        psf = psf.shifted(shift)
     matrix = scene_matrix((HEIGHT, HEIGHT), np.vstack((centers, near[inside])), psf).toarray()
     good = ~mask[region].ravel()
     sig = error[region].ravel()[good] / scale
@@ -109,16 +111,17 @@ def make_cutout(frame, xy, extras, psf, inject_psf, scale, exposure, epoch_numbe
     focus = np.array([((xx-x)**2 + (yy-y)**2 <= 4**2).ravel()[good] for x, y in centers])
     pixel_chi2 = np.array([np.mean(residual[in_core]**2) for in_core in focus])
     pixel_dq = footprints(dq[region], centers)
-    sign = 1 if epoch_number % 2 == 0 else -1
-    injected = []
-    for x, y in centers:
-        template = inject_psf.evaluate(xx, yy, 1, x + sign*0.08, y - sign*0.08)
-        template = np.maximum(template, 0)
-        injected.append((template / template.sum()).ravel()[good])
-    projection = influence * weights[None, :]
     stamp = {'flux': flux, 'error': np.sqrt(np.diag(covariance)), 'pixel_chi2': pixel_chi2,
-             'dq': pixel_dq, 'influence': projection, 'profiles': np.array(injected),
-             'normalized_electrons_per_rate': GAIN * exposure * scale}
+             'dq': pixel_dq}
+    if inject_psf is not None:
+        sign = 1 if epoch_number % 2 == 0 else -1
+        injected = []
+        for x, y in centers:
+            template = inject_psf.evaluate(xx, yy, 1, x + sign*0.08, y - sign*0.08)
+            template = np.maximum(template, 0)
+            injected.append((template / template.sum()).ravel()[good])
+        stamp.update(influence=influence * weights[None, :], profiles=np.array(injected),
+                     normalized_electrons_per_rate=GAIN * exposure * scale)
     if folds:
         # Each native pixel is withheld once. All amplitudes are inferred from training pixels.
         index = ((xx + 2 * yy) % FOLDS).ravel()[good]
@@ -166,8 +169,9 @@ def four_models(stamps, blocks, output, record):
     return metrics
 
 
-def eligible_stars(core_ok, blocks):
-    return [bool(good.sum() >= 22 and all((good & (blocks == b)).sum() >= 7 for b in (1, 2)))
+def eligible_stars(core_ok, blocks, minimum=22, min_per_block=7):
+    return [bool(good.sum() >= minimum and all((good & (blocks == b)).sum() >= min_per_block
+                                             for b in np.unique(blocks)))
             for good in core_ok.T]
 
 
@@ -179,14 +183,15 @@ def temporal_screen(values, errors, core_ok, blocks, floors, eligible):
             flags.append(False)
             continue
         z = []
-        for b in (1, 2):
+        for b in np.unique(blocks):
             use = good & (blocks == b)
             f = values[use, star]
             variance = errors[use, star]**2 + (floors[str(b)] * np.abs(f))**2
             weights = 1 / variance
             z.extend((f - np.average(f, weights=weights)) / np.sqrt(variance))
         z = np.asarray(z)
-        flags.append(bool(chi2.sf(np.sum(z**2), len(z)-2) < 0.01/416 and (np.abs(z) >= 3).sum() >= 2))
+        flags.append(bool(chi2.sf(np.sum(z**2), len(z)-len(np.unique(blocks))) < 0.01/416
+                          and (np.abs(z) >= 3).sum() >= 2))
     return flags
 
 
@@ -197,15 +202,16 @@ def curve(kind, phase, times, blocks):
     if kind == 'eclipse':
         orbital_phase = (hour/3.5 + phase + 0.5) % 1 - 0.5
         return -(np.abs(orbital_phase) < 0.075).astype(float)
-    block = 1 if phase < 0.5 else 2
+    observed_blocks = np.unique(blocks)
+    block = observed_blocks[min(int(len(observed_blocks)*phase), len(observed_blocks)-1)]
     window = hour[blocks == block]
-    fractional = (2*phase) % 1
+    fractional = (len(observed_blocks)*phase) % 1
     onset = window.min() + fractional * np.ptp(window)
     dt = hour - onset
     return np.exp(-np.maximum(dt, 0)/0.65) * (dt >= 0) * (blocks == block)
 
 
-def cadence_experiment(sites, all_stamps, times, blocks, floors, output, record):
+def cadence_experiment(sites, all_stamps, times, blocks, floors, output, record, *, min_visits=22, min_per_block=7):
     rng = np.random.default_rng(1018)
     rows, controls = [], []
     for site, stamps in zip(sites, all_stamps, strict=True):
@@ -215,7 +221,7 @@ def cadence_experiment(sites, all_stamps, times, blocks, floors, output, record)
         # variability of each component with a centered three-visit running median.
         # Thus the null checks condition on the residuals of this decomposition.
         background = flux.copy()
-        for b in (1, 2):
+        for b in np.unique(blocks):
             indices = np.flatnonzero(blocks == b)
             for j, epoch in enumerate(indices):
                 background[epoch] = np.median(flux[indices[max(0, j-1):j+2]], axis=0)
@@ -223,7 +229,7 @@ def cadence_experiment(sites, all_stamps, times, blocks, floors, output, record)
         values = baseline + flux - background
         errors = np.array([stamp['error'] for stamp in stamps]) * np.sqrt(np.maximum(local_chi2, 1))
         good = (np.array([stamp['dq'] for stamp in stamps]) == 0) & (local_chi2 < 40) & (flux > 0)
-        eligible = eligible_stars(good, blocks)
+        eligible = eligible_stars(good, blocks, min_visits, min_per_block)
         passed = temporal_screen(values, errors, good, blocks, floors, eligible)
         controls.append({'ids': site['ids'], 'flagged': passed, 'eligible': eligible,
                          'usable': good.sum(axis=0).tolist()})
