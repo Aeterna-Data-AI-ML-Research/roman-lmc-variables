@@ -14,11 +14,12 @@ MIN_FIT_PIXELS = 80  # Out of the 121 pixels used for the local residual diagnos
 
 def scene_matrix(shape, xy, psf):
     height, width = shape
+    radius = getattr(psf, 'fit_radius', PSF_RADIUS)
     rows, cols, values = [], [], []
     for index, (x, y) in enumerate(xy):
         ix, iy = np.round([x, y]).astype(int)
-        native_y, native_x = np.mgrid[max(0, iy - PSF_RADIUS):min(height, iy + PSF_RADIUS + 1),
-                                     max(0, ix - PSF_RADIUS):min(width, ix + PSF_RADIUS + 1)]
+        native_y, native_x = np.mgrid[max(0, iy - radius):min(height, iy + radius + 1),
+                                     max(0, ix - radius):min(width, ix + radius + 1)]
         pixels = (native_y * width + native_x).ravel()
         rows.append(pixels)
         cols.append(np.full(len(pixels), index))

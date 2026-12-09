@@ -21,4 +21,11 @@ COPY src/blend_diagnostics.py ./src/
 COPY src/patch_comparison.py ./src/
 COPY src/m13_sample.py ./src/
 COPY src/m13_comparison.py ./src/
+COPY src/m13_focus.py ./src/
+COPY src/m13_sparse_patch.py ./src/
+COPY src/m13_local_psf.py ./src/
+COPY src/m13_variables.py ./src/
+COPY src/m13_known_variables.py ./src/
+COPY src/m13_period_recovery.py ./src/
+COPY src/m13_transit_injection.py ./src/
 ENTRYPOINT ["python", "/app/src/roman_pilot.py"]

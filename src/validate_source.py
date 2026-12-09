@@ -83,7 +83,8 @@ def profile_fit(target, nuisance, data):
     return normal, stamp.T @ profiled[:, 0], coefficients, inverse @ stamp.T, inverse
 
 
-def make_cutout(frame, xy, extras, psf, inject_psf, scale, exposure, epoch_number, *, folds=False):
+def make_cutout(frame, xy, extras, psf, inject_psf, scale, exposure, epoch_number, *,
+                folds=False, native_samples=False):
     image, error, dq, mask, _ = frame
     center = np.round(xy[:2].mean(axis=0)).astype(int)
     left, bottom = (center - HALF).tolist()
@@ -93,7 +94,8 @@ def make_cutout(frame, xy, extras, psf, inject_psf, scale, exposure, epoch_numbe
     region = np.s_[bottom:top, left:right]
     shift = np.array([left, bottom])
     near = np.vstack((xy[2:], extras)) - shift
-    inside = np.all((near >= -PSF_RADIUS) & (near < HEIGHT + PSF_RADIUS), axis=1)
+    radius = getattr(psf, 'fit_radius', PSF_RADIUS)
+    inside = np.all((near >= -radius) & (near < HEIGHT + radius), axis=1)
     centers = xy[:2] - shift
     if hasattr(psf, 'shifted'):
         psf = psf.shifted(shift)
@@ -113,6 +115,9 @@ def make_cutout(frame, xy, extras, psf, inject_psf, scale, exposure, epoch_numbe
     pixel_dq = footprints(dq[region], centers)
     stamp = {'flux': flux, 'error': np.sqrt(np.diag(covariance)), 'pixel_chi2': pixel_chi2,
              'dq': pixel_dq}
+    if native_samples:
+        stamp.update(native_rates=image[region].ravel()[good] / scale,
+                     native_region=(left, bottom, right, top), native_mask=good)
     if inject_psf is not None:
         sign = 1 if epoch_number % 2 == 0 else -1
         injected = []
@@ -211,10 +216,11 @@ def curve(kind, phase, times, blocks):
     return np.exp(-np.maximum(dt, 0)/0.65) * (dt >= 0) * (blocks == block)
 
 
-def cadence_experiment(sites, all_stamps, times, blocks, floors, output, record, *, min_visits=22, min_per_block=7):
+def cadence_experiment(sites, all_stamps, times, blocks, floors, output, record, *, min_visits=22,
+                       min_per_block=7, injection_flux_baselines=None):
     rng = np.random.default_rng(1018)
     rows, controls = [], []
-    for site, stamps in zip(sites, all_stamps, strict=True):
+    for site_index, (site, stamps) in enumerate(zip(sites, all_stamps, strict=True)):
         flux = np.array([stamp['flux'] for stamp in stamps])
         local_chi2 = np.array([stamp['pixel_chi2'] for stamp in stamps])
         # Preserve real epoch-to-epoch image-fit residuals. Remove the pre-existing
@@ -226,6 +232,12 @@ def cadence_experiment(sites, all_stamps, times, blocks, floors, output, record,
             for j, epoch in enumerate(indices):
                 background[epoch] = np.median(flux[indices[max(0, j-1):j+2]], axis=0)
         baseline = np.vstack([np.median(flux[blocks == b], axis=0) for b in blocks])
+        if injection_flux_baselines is None:
+            injection_baseline = baseline
+        else:
+            injection_baseline = np.asarray(injection_flux_baselines[site_index])
+            if injection_baseline.shape != baseline.shape:
+                raise ValueError('Shared injection baseline does not match the visit grid')
         values = baseline + flux - background
         errors = np.array([stamp['error'] for stamp in stamps]) * np.sqrt(np.maximum(local_chi2, 1))
         good = (np.array([stamp['dq'] for stamp in stamps]) == 0) & (local_chi2 < 40) & (flux > 0)
@@ -235,7 +247,7 @@ def cadence_experiment(sites, all_stamps, times, blocks, floors, output, record,
                          'usable': good.sum(axis=0).tolist()})
         for star, kind, amplitude, phase in itertools.product(range(2), CLASSES, AMPLITUDES, np.arange(8)/8):
             template = curve(kind, phase, times, blocks)
-            expected = amplitude * baseline[:, star] * template
+            expected = amplitude * injection_baseline[:, star] * template
             simulated = values.copy()
             for epoch, stamp in enumerate(stamps):
                 if expected[epoch] == 0:

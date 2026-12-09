@@ -185,14 +185,7 @@ def aperture_controls(frame, centers):
     return values
 
 
-def calibration(epochs,apertures,record):
-    fit = [row[0] for row in epochs]
-    dq = np.array([row[1] for row in epochs]).T
-    flux,error,residual,flags = (np.array([r[key] for r in fit]).T for key in
-                                ('flux_fit','flux_err','reduced_chi2','flags'))
-    clean = ((flags==0)&(dq==0)&np.isfinite(residual)&np.isfinite(flux)&np.isfinite(error)
-             &(flux>0)&(error>0))
-    valid = clean&(residual<15)
+def aperture_scale(apertures,record):
     apertures = np.asarray(apertures).T
     stable = np.isfinite(apertures).sum(axis=1)>=MINIMUM
     if stable.sum()<8:
@@ -206,6 +199,18 @@ def calibration(epochs,apertures,record):
     floor = max(0.02,float(mad_std((ratios/scale).ravel(),ignore_nan=True)))
     record('photometric_calibration','succeeded',controls=int(stable.sum()),minimum_controls_per_visit=int(count.min()),
            scale=scale.tolist(),floor=floor,method='isolated aperture')
+    return scale,floor
+
+
+def calibration(epochs,apertures,record):
+    fit = [row[0] for row in epochs]
+    dq = np.array([row[1] for row in epochs]).T
+    flux,error,residual,flags = (np.array([r[key] for r in fit]).T for key in
+                                ('flux_fit','flux_err','reduced_chi2','flags'))
+    clean = ((flags==0)&(dq==0)&np.isfinite(residual)&np.isfinite(flux)&np.isfinite(error)
+             &(flux>0)&(error>0))
+    valid = clean&(residual<15)
+    scale,floor=aperture_scale(apertures,record)
     return scale,floor,valid
 
 

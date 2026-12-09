@@ -8,11 +8,11 @@ This pilot checks that Roman’s calibrated exposures can be downloaded and open
 config/   Pilot visit manifest
 docs/     Scientific goals, methods, and success criteria
 src/      Pilot downloader, ASDF verifier, and photometry smoke test
-site/     Static data explorer published to GitHub Pages (see site/README.md)
+site/     Static GitHub Pages data explorer
 data/     Local downloaded files, ignored by Git
 ```
 
-An interactive [pipeline data explorer](site/README.md) shows the run logs, the 33-visit patch, candidate 1272, light curves and rendered images. It is deployed to GitHub Pages from `site/`.
+The [pipeline data explorer](site/README.md) shows the run logs, the 33-visit patch, candidate 1272, light curves, and rendered images.
 
 ## Verification status
 
@@ -52,13 +52,7 @@ If Docker reports an xattr or AppleDouble error when building from a macOS exter
 
 ```sh
 COPYFILE_DISABLE=1 tar --format ustar --no-xattrs -cf - \
-  Dockerfile requirements.txt src/roman_pilot.py src/photometry_smoke_test.py src/progress.py \
-  src/real_photometry.py src/crowded_psf.py src/compare_photometry.py src/blend_review.py \
-  src/expanded_sample.py src/expanded_photometry.py src/expanded_followup.py \
-  src/catalog_match.py src/validate_source.py src/spatial_psf.py src/pointing_diagnostics.py \
-  src/holdout_sample.py src/holdout_photometry.py src/blend_diagnostics.py src/patch_comparison.py \
-  src/m13_sample.py src/m13_comparison.py \
-  config/pilot-products.json \
+  Dockerfile requirements.txt src/*.py config/pilot-products.json \
   | docker build -t roman-lmc-pilot -
 ```
 
@@ -392,3 +386,171 @@ docker run --rm --name roman-m13-comparison \
 ```
 
 The real measurements, exposure selections and main SQLite log are under `outputs/m13-comparison/`. Simulated measurements and their field-specific SQLite logs remain under `data/simulation/m13-comparison/`. [M13 comparison report](docs/M13_COMPARISON.md)
+
+## Diagnose and refit the M13 PSF
+
+Rebuild the image and reuse the same 12 WFI14 exposures, 512 × 512 patch, and blend pairs. The diagnostic compares the original ePSF against a wider pooled profile and two pooled profiles conditioned on an observed stellar-shape indicator. It tests the contribution of registration separately and shares the same injection truth across all variants.
+
+```sh
+mkdir -p outputs/m13-focus data/simulation/m13-focus
+docker run --rm --name roman-m13-focus \
+  --cpus=1.5 --memory=2g --memory-swap=2g --network none \
+  -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 \
+  --mount "type=bind,source=$PWD/data,target=/data,readonly" \
+  --mount "type=bind,source=$PWD/outputs/m13-comparison,target=/previous,readonly" \
+  --mount "type=bind,source=$PWD/outputs/m13-focus,target=/output" \
+  --mount "type=bind,source=$PWD/data/simulation/m13-focus,target=/simulation" \
+  --entrypoint python roman-lmc-pilot /app/src/m13_focus.py
+```
+
+The run writes the exposure-level stellar-shape measurements, held-out pixel scores, quality counts, and SQLite progress to `outputs/m13-focus/`. Injection measurements and their SQLite logs are under `data/simulation/m13-focus/`. Repeat the command with `--baseline-ablation` after the script path to test the old fit radius and negative PSF lobes separately. [M13 focus diagnosis](docs/M13_FOCUS.md)
+
+## Compare a less crowded M13 patch
+
+Rebuild the image and reuse the 12 WFI14 exposures. The script selects a disjoint region from a grid using reference-image source counts. It recreates the focus-aware pooled profiles from the original patch and applies the same per-exposure templates to both patches.
+
+```sh
+mkdir -p outputs/m13-sparse-patch data/simulation/m13-sparse-patch
+docker run --rm --name roman-m13-sparse-patch \
+  --cpus=1.5 --memory=2g --memory-swap=2g --network none \
+  -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 \
+  --mount "type=bind,source=$PWD/data,target=/data,readonly" \
+  --mount "type=bind,source=$PWD/outputs/m13-comparison,target=/previous,readonly" \
+  --mount "type=bind,source=$PWD/outputs/m13-sparse-patch,target=/output" \
+  --mount "type=bind,source=$PWD/data/simulation/m13-sparse-patch,target=/simulation" \
+  --entrypoint python roman-lmc-pilot /app/src/m13_sparse_patch.py
+```
+
+The real measurements and SQLite log are under `outputs/m13-sparse-patch/`. The simulation measurements and SQLite logs are under `data/simulation/m13-sparse-patch/`. [Less-crowded patch report](docs/M13_SPARSE_PATCH.md)
+
+## Train the focus-aware PSF on the outer M13 patch
+
+Rebuild the image and keep the same outer patch, 12 visits, and 20 matched pairs from the previous run. Train the two pooled profiles and the focus indicator on isolated stars in the outer patch. Apply the local and transferred models with identical registration, masks, background modeling, and calibration.
+
+```sh
+mkdir -p outputs/m13-local-psf data/simulation/m13-local-psf
+docker run --rm --name roman-m13-local-psf \
+  --cpus=1.5 --memory=2g --memory-swap=2g --network none \
+  -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 \
+  --mount "type=bind,source=$PWD/data,target=/data,readonly" \
+  --mount "type=bind,source=$PWD/outputs/m13-comparison,target=/previous,readonly" \
+  --mount "type=bind,source=$PWD/outputs/m13-sparse-patch,target=/comparison,readonly" \
+  --mount "type=bind,source=$PWD/outputs/m13-local-psf,target=/output" \
+  --mount "type=bind,source=$PWD/data/simulation/m13-local-psf,target=/simulation" \
+  --entrypoint python roman-lmc-pilot /app/src/m13_local_psf.py
+```
+
+The two variants receive the same injected amplitudes and pixel signals. The simulated measurements and SQLite logs are separate from the real pixel scores and fit-quality summary. [Local versus transferred PSF report](docs/M13_LOCAL_PSF.md)
+
+## Search for variables in the outer M13 patch
+
+Rebuild the image, then use the locally trained focus-aware PSF on the same 12 exposures. The search tests constant flux for sources with at least six usable visits and applies a field-wide 1% false-discovery threshold and a repeated-excursion requirement. Native-pixel blend review compares target variability with variability assigned to cataloged or ancillary neighbors.
+
+```sh
+mkdir -p outputs/m13-variables
+docker run --rm --name roman-m13-variables \
+  --cpus=1.5 --memory=2g --memory-swap=2g --network none \
+  -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 \
+  --mount "type=bind,source=$PWD/data,target=/data,readonly" \
+  --mount "type=bind,source=$PWD/outputs/m13-comparison,target=/previous,readonly" \
+  --mount "type=bind,source=$PWD/outputs/m13-sparse-patch,target=/comparison,readonly" \
+  --mount "type=bind,source=$PWD/outputs/m13-variables,target=/output" \
+  --entrypoint python roman-lmc-pilot /app/src/m13_variables.py
+```
+
+The output directory contains all measured light curves, the ranked source list, the neighbor review and SQLite history. [M13 variable search report](docs/M13_VARIABLES.md)
+
+## Cross-match published variables in the outer M13 patch
+
+Use the same 12 Roman WFI14/F146 exposures and the saved light curves from the locally trained focus-aware PSF. First fetch the public catalogs. That container only mounts the catalog cache and report directory.
+
+```sh
+mkdir -p data/m13-variable-catalogs outputs/m13-known-variables
+COPYFILE_DISABLE=1 tar --format ustar --no-xattrs -cf - Dockerfile requirements.txt src/*.py config/pilot-products.json |
+  docker build -t roman-lmc-pilot -
+docker run --rm --name roman-m13-variable-catalogs \
+  --cpus=1.5 --memory=2g --memory-swap=2g \
+  -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 \
+  --mount "type=bind,source=$PWD/data/m13-variable-catalogs,target=/catalogs" \
+  --mount "type=bind,source=$PWD/outputs/m13-known-variables,target=/output" \
+  --entrypoint python roman-lmc-pilot /app/src/m13_known_variables.py --fetch
+```
+
+Run the footprint and recovery checks offline.
+
+```sh
+docker run --rm --name roman-m13-known-variables \
+  --cpus=1.5 --memory=2g --memory-swap=2g --network none \
+  -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 \
+  --mount "type=bind,source=$PWD/data,target=/data,readonly" \
+  --mount "type=bind,source=$PWD/data/m13-variable-catalogs,target=/catalogs,readonly" \
+  --mount "type=bind,source=$PWD/outputs/m13-sparse-patch,target=/comparison,readonly" \
+  --mount "type=bind,source=$PWD/outputs/m13-variables,target=/photometry,readonly" \
+  --mount "type=bind,source=$PWD/outputs/m13-known-variables,target=/output" \
+  --entrypoint python roman-lmc-pilot /app/src/m13_known_variables.py
+```
+
+After the offline run, check class-specific Gaia DR4 table membership for the sources flagged `VARIABLE` inside the patch.
+
+```sh
+docker run --rm --name roman-m13-gaia-details \
+  --cpus=1.5 --memory=2g --memory-swap=2g \
+  -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 \
+  --mount "type=bind,source=$PWD/data/m13-variable-catalogs,target=/catalogs" \
+  --mount "type=bind,source=$PWD/outputs/m13-known-variables,target=/output" \
+  --entrypoint python roman-lmc-pilot /app/src/m13_known_variables.py --fetch-details
+```
+
+The report directory contains the catalog footprint table, the light-curve test results and the SQLite run log. [M13 catalog recovery report](docs/M13_KNOWN_VARIABLES.md)
+
+## Test published periods in an M13 WFI14 patch
+
+Reuse the 12 WFI14/F146 images and cached Clement catalog from the cross-match above. The reference footprint is a new 512 × 512 patch at `(1728, 2272)`. On macOS with the repository on an external volume, use a temporary local output directory for live SQLite writes, then copy the completed outputs back.
+
+```sh
+COPYFILE_DISABLE=1 tar --format ustar --no-xattrs -cf - Dockerfile requirements.txt src/*.py config/pilot-products.json |
+  docker build -t roman-lmc-pilot -
+m13_period_stage=$(mktemp -d /private/tmp/roman-m13-period.XXXXXXXX)
+mkdir -p outputs/m13-period-recovery
+if [ -f outputs/m13-period-recovery/progress.sqlite3 ]; then
+  sqlite3 outputs/m13-period-recovery/progress.sqlite3 ".backup '$m13_period_stage/progress.sqlite3'"
+fi
+docker run --rm --name roman-m13-period-recovery \
+  --cpus=1.5 --memory=2g --memory-swap=2g --network none \
+  -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 \
+  --mount "type=bind,source=$PWD/data,target=/data,readonly" \
+  --mount "type=bind,source=$m13_period_stage,target=/output" \
+  --entrypoint python roman-lmc-pilot /app/src/m13_period_recovery.py &&
+  cp "$m13_period_stage"/* outputs/m13-period-recovery/
+```
+
+The outputs include phase-tagged light curves, a recovery report, focus indicators, resource samples, and the SQLite stage log. [Published-period recovery report](docs/M13_PERIOD_RECOVERY.md)
+
+## Inject 1% transits into native M13 pixels
+
+Reuse the 12 WFI14/F146 exposures and prior M13 patch selection. This experiment rebuilds the outer-patch local focus-aware PSF with the transit targets held out. All injected and control measurements are saved under `data/simulation/m13-transits/`. Stage writes on a local volume for SQLite, then copy the verified outputs back.
+
+```sh
+COPYFILE_DISABLE=1 tar --format ustar --no-xattrs -cf - Dockerfile requirements.txt src/*.py config/pilot-products.json |
+  docker build -t roman-lmc-pilot -
+m13_transit_stage=$(mktemp -d /private/tmp/roman-m13-transit.XXXXXXXX)
+mkdir -p data/simulation/m13-transits
+if [ -f data/simulation/m13-transits/progress.sqlite3 ]; then
+  sqlite3 data/simulation/m13-transits/progress.sqlite3 ".backup '$m13_transit_stage/progress.sqlite3'"
+fi
+docker run --rm --name roman-m13-transit-injection \
+  --cpus=1.5 --memory=2g --memory-swap=2g --network none \
+  -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 \
+  --mount "type=bind,source=$PWD/data,target=/data,readonly" \
+  --mount "type=bind,source=$PWD/outputs/m13-comparison,target=/previous,readonly" \
+  --mount "type=bind,source=$PWD/outputs/m13-sparse-patch,target=/comparison,readonly" \
+  --mount "type=bind,source=$m13_transit_stage,target=/output" \
+  --entrypoint python roman-lmc-pilot /app/src/m13_transit_injection.py &&
+  cp "$m13_transit_stage"/* data/simulation/m13-transits/
+```
+
+The output includes trial-level detections and sampling coverage, paired unmodified controls, a summary report, and SQLite progress. [M13 transit injection benchmark](docs/M13_TRANSIT_INJECTION.md)
+
+### Compare transit depths
+
+Use the same offline run above with `--depths 0.01 0.02 0.05 0.10 0.20` after the script path. Route the copied results to `data/simulation/m13-transit-depths/` and use that directory when seeding the progress database. Each depth reuses the same unmodified controls. The 1% row verifies the earlier run on the same light curves. [Depth sweep results](docs/M13_TRANSIT_INJECTION.md#depth-sweep) · [Agent handoff](AGENTS.md)

@@ -22,5 +22,12 @@
 !src/patch_comparison.py
 !src/m13_sample.py
 !src/m13_comparison.py
+!src/m13_focus.py
+!src/m13_sparse_patch.py
+!src/m13_local_psf.py
+!src/m13_variables.py
+!src/m13_known_variables.py
+!src/m13_period_recovery.py
+!src/m13_transit_injection.py
 !config/
 !config/pilot-products.json
