@@ -40,11 +40,11 @@ def aperture_geometry(shape, center, radius):
     return region,xx,yy,distance,area
 
 
-def aperture(frame, center, model, radius, *, sky_exclude=None, diagnostics=None):
+def aperture_weights(frame, center, radius, *, sky_exclude=None, allow_masked_wings=False):
     image, error, _, mask, _ = frame
     stamp = aperture_geometry(image.shape,center,radius)
     if stamp is None:
-        return np.full(3,np.nan)
+        return None
     x,y = center
     region,xx,yy,distance,area = stamp
     dx,dy = xx-x,yy-y
@@ -52,17 +52,34 @@ def aperture(frame, center, model, radius, *, sky_exclude=None, diagnostics=None
     if sky_exclude is not None:
         annulus &= ~sky_exclude
     pixels = image[region]
-    if mask[region][area>0].any() or annulus.sum()<30:
-        return np.full(3,np.nan)
+    flagged = mask[region] & (area>0)
+    if flagged.any():
+        if not allow_masked_wings or (distance[flagged]<=1.75).any() or area[flagged].sum()>.10*area.sum():
+            return None
+        area[flagged] = 0.
+    if annulus.sum()<30:
+        return None
     sky = pixels[annulus]
     annulus &= abs(pixels - np.median(sky)) <= 4*max(mad(sky),1e-10)
     if annulus.sum()<25:
-        return np.full(3,np.nan)
+        return None
     design = np.stack((np.ones_like(dx),dx/10,dy/10),axis=-1)
     sigma = error[region]
     sky_operator = np.linalg.pinv(design[annulus]/sigma[annulus,None])/sigma[annulus]
     weights = area.copy()
     weights[annulus] = -(area[...,None]*design).sum(axis=(0,1)) @ sky_operator
+    return region,xx,yy,area,weights,annulus
+
+
+def aperture(frame, center, model, radius, *, sky_exclude=None, diagnostics=None,
+             retain_signed_flux=False):
+    image,error,_,_,_ = frame
+    operator = aperture_weights(frame,center,radius,sky_exclude=sky_exclude)
+    if operator is None:
+        return np.full(3,np.nan)
+    region,xx,yy,area,weights,annulus = operator
+    x,y = center
+    pixels,sigma = image[region],error[region]
     use = weights!=0
     flux = weights[use] @ pixels[use]
     if diagnostics is not None:
@@ -72,7 +89,7 @@ def aperture(frame, center, model, radius, *, sky_exclude=None, diagnostics=None
                            aperture_area=float(area.sum()),sky_samples=int(annulus.sum()))
     truth = np.maximum(model.evaluate(xx,yy,1.,x,y),0.)
     total = truth.sum()
-    if flux<=0 or total<=0 or not np.isfinite(flux):
+    if (flux <= 0 and not retain_signed_flux) or total <= 0 or not np.isfinite(flux):
         return np.full(3,np.nan)
     return np.array([flux,np.linalg.norm(weights[use]*sigma[use]),np.sum(weights*truth)/total])
 

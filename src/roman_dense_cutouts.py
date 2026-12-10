@@ -31,9 +31,15 @@ PATCHES = {'development': (224, 2304), 'holdout': (1088, 512)}
 COUNT = 120
 
 
-def sha(path):
-    with path.open('rb') as handle:
-        return hashlib.file_digest(handle, 'sha256').hexdigest()
+def sha(path, *, retries=0):
+    for attempt in range(retries + 1):
+        try:
+            with path.open('rb') as handle:
+                return hashlib.file_digest(handle, 'sha256').hexdigest()
+        except FileNotFoundError:
+            if attempt == retries:
+                raise
+            time.sleep(.2 * 2**attempt)
 
 
 def existing_products(archive):

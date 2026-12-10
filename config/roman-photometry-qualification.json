@@ -1,0 +1,14 @@
+{
+  "name": "Roman 60-minute photometry qualification",
+  "status": "development_criteria",
+  "event_duration_minutes": 60,
+  "primary_extraction": "weighted differential photometry with a forced 3-pixel native aperture",
+  "median_empirical_to_formal_limit": 1.2,
+  "bright_isolated_unsaturated_formal_error_limit_pp": 0.16,
+  "bright_isolated_unsaturated_empirical_scatter_limit_pp": 0.20,
+  "brightness_stratification": "Assign F146 brightness bins from separate qualification data before reviewing evaluation depths. Use the same brightness bins and trial masks for comparing extraction methods.",
+  "empirical_estimator": "Compute injected-free control-depth RMS per star and summarize across independent stars with equal weight. Use the median of each star's empirical-to-formal ratio per brightness bin. Compare intrinsic depths and errors using injection-response calibration learned on disjoint stars.",
+  "absolute_gate": "Evaluate isolated, unsaturated stars with formal 60-minute uncertainty at or below 0.16 percentage points. Require median empirical scatter at or below 0.20 percentage points and report per-star counts and selection coverage. An empty bright cohort remains unevaluated.",
+  "signal_preservation": "Use paired native-pixel injections on evaluation stars to verify response after applying fixed calibration. Report the recovered depth distribution and coverage by brightness bin.",
+  "transit_release_freeze": "docs/roman-short-period-freeze.json"
+}

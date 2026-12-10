@@ -36,11 +36,11 @@ HYPOTHESES = {'constant': (False, False), 'target_variable': (True, False),
               'neighbor_variable': (False, True), 'both_variable': (True, True)}
 
 
-def csv_output(path, rows):
+def csv_output(path, rows, *, fields=None):
     with TemporaryDirectory(dir=path.parent, prefix='.validation-') as temp:
         staged = Path(temp) / path.name
         with staged.open('w', newline='') as stream:
-            writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+            writer = csv.DictWriter(stream, fieldnames=list(rows[0]) if fields is None else fields)
             writer.writeheader()
             writer.writerows(rows)
         staged.replace(path)

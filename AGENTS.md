@@ -38,6 +38,14 @@ This repository develops native-pixel Roman crowded-field photometry and tests v
 
 - The [held-out aperture calibration](docs/ROMAN_APERTURE_HOLDOUT.md) used the separate WFI09 patch and 72 archived exposures with disjoint response-calibration and evaluation stars. The weighted 3-pixel aperture cut single-event scatter by 17–26%. No evaluated star reached 0.115 pp on both precision measures. Use `scripts/run_roman_aperture_holdout.sh` to reproduce the held-out test and the MAST preflight. Program 1420 returned zero F146 detector rows. When the field becomes available, verify coverage from measured times and footprints before downloading pixels. Use the original frozen search and count each independent control once. The false-alert gate needs at least 299 control stars if none alert.
 
+- Use the weighted 3-pixel native aperture as the fast development baseline. Apply the [two-part photometry qualification](docs/ROMAN_PHOTOMETRY_QUALIFICATION.md) before freezing a conventional extraction. Keep ML paused and the [transit release configuration](docs/roman-short-period-freeze.json) as the search reference.
+
+- Follow the [Roman LMC active discovery plan](docs/ROMAN_LMC_ACTIVE_DISCOVERY_PLAN.md) for the Dataset M variability sweep, Dataset Q source 1272 follow-up, and SQLite verification. Record actual Zenodo and RNAAS submission receipts using the [manual register](docs/ROMAN_1272_RELEASE.md#manual-submission-register).
+
+- Reproduce the [active discovery run](docs/ROMAN_LMC_ACTIVE_DISCOVERY_RUN.md) with `bash scripts/run_roman_lmc_discovery.sh all`. Add `--include-fresh` for the disjoint 48-visit WFI09 patch. Review the candidate dispositions and the separate injection ledger before interpreting a flag.
+
+- Replay the [offline follow-up](docs/ROMAN_LMC_OFFLINE_REFINEMENT.md) with `bash scripts/run_roman_lmc_discovery.sh offline all`. The 12 fixed-period checks produced no confirmations. The neighbor-subtracted aperture yielded six non-simultaneous Dataset Q bands for 1272, whose classification remains open. High-minus-low stamps support 31 targets and favor one neighbor. The corrected queue added 15 review leads, and real signals at 23.42 minutes lose most of their amplitude. Review both rankings and use `outputs/roman-lmc-discovery/offline-refinement/progress.sqlite3` for the verified follow-up ledger.
+
 ## TESS transit validation
 
 - The [300-star held-out benchmark](docs/TESS_BLIND_BENCHMARK.md#verified-result) recovered 194/300 blind 1% injections, and 10/300 unmodified light curves raised alerts. The 5.59% upper bound exceeded the 1% alert gate. The separate candidate cohort remains untouched.

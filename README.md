@@ -2,6 +2,18 @@
 
 This pilot checks that Roman’s calibrated exposures can be downloaded and opened before retrieving the full sequence. The [search plan](docs/ROMAN_VARIABLE_STAR_PLAN.md) covers the subsequent photometry and variability search.
 
+The [Roman LMC active discovery plan](docs/ROMAN_LMC_ACTIVE_DISCOVERY_PLAN.md) covers the commissioning-data variability sweep, Dataset Q colors for source 1272, photometry qualification, and manual publication handoff.
+
+Run it with `bash scripts/run_roman_lmc_discovery.sh all`. The [discovery run report](docs/ROMAN_LMC_ACTIVE_DISCOVERY_RUN.md) covers how to resume individual stages, verified results, and unresolved candidates.
+
+With the four-patch discovery archive and cached pixels in place, replay the latest follow-up without downloading data.
+
+```bash
+bash scripts/run_roman_lmc_discovery.sh offline all
+```
+
+The offline follow-up tested 12 leads without reproducing their proposed periods, recovered six usable Dataset Q bands for source 1272, and supported target localization for 31 of 79 unresolved alerts. After rescoring all 25,998 sources, 15 entered the review queue. Both rankings remain available because the correction attenuates genuine variability near the 23.42-minute pointing period. [Methods, results, and archive paths](docs/ROMAN_LMC_OFFLINE_REFINEMENT.md)
+
 ## Repository layout
 
 ```text
