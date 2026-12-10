@@ -691,6 +691,14 @@ Archive the wider patch results in `data/simulation/lmc-centroid-independent/`. 
 
 Stage 120 contiguous WFI09/F146 visits from the late LMC block and compare native-pixel extraction, joint neighbor fitting, and common-mode correction in two disjoint detector patches. The offline run measures transit-depth noise and injection recovery with actual and decimated cadence. Follow the linked commands for capped Docker runs, resume, SQLite, and interpretation of the discovery gates. [Dense Roman transit benchmark](docs/ROMAN_DENSE_OVERNIGHT.md)
 
+## Test repeated 1% Roman transits
+
+Filling the three transit windows on the same LMC patch added 261 verified WFI01/F146 exposures. The frozen blind search recovered one of 67 previously covered injections and zero of 20,000 randomly phased injections. Nine of the random trials had three usable events. Zero of six unmodified stars alerted. [Three-window cadence benchmark and commands](docs/ROMAN_REPEATED_TRANSIT_SEARCH.md#fill-the-three-lmc-event-windows)
+
+On the same repeated-event development sample, weighted comparison-star calibration reduced the median formal depth uncertainty from 0.212 to 0.167 percentage points. The weighted 3-pixel aperture gave the lowest empirical scatter. [Repeated-event depth precision](docs/ROMAN_DEPTH_PRECISION.md)
+
+The follow-up used 72 WFI09/F146 exposures and separated stars for aperture response calibration and evaluation. The 3-pixel aperture reduced single-event depth scatter by 17–26% against the 4.25-pixel aperture. None of the 11 evaluable held-out stars reached 0.115 percentage points on both formal and empirical precision. MAST returned zero F146 detector products for Galactic Bulge survey program 1420 at the time of the check. Independent blind recovery and false-alert rates are pending. [Held-out aperture results, survey preflight, and commands](docs/ROMAN_APERTURE_HOLDOUT.md)
+
 ## Validate the TESS transit search on independent stars
 
 Use `tess_blind_benchmark.py` to acquire the four-sector cohort, score the 300 held-out injection and unmodified pairs offline, then evaluate the release gate before searching the separate 20-star candidate sample. The report specifies the frozen injection range, vetting rules, and exact Docker commands. [Held-out TESS benchmark](docs/TESS_BLIND_BENCHMARK.md)

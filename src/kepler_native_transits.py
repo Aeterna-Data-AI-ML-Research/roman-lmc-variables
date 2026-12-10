@@ -129,20 +129,22 @@ def configuration(row):
     return row['dataset'], row['detector']
 
 
-def train_profiles(data, rows, sky, trainers, record):
+def train_profiles(data, rows, sky, trainers, record, reference_products=None):
     per_group = defaultdict(list)
     geometry = []
     for row in rows:
         frame, wcs = frame_at(data, row)
         predicted, tracked, matches = registered_centers(frame, wcs, row, sky)
         geometry.append(predicted)
+        record('register_native_frame', 'succeeded', product=row['product'], matches=matches)
+        if reference_products is not None and row['product'] not in reference_products:
+            continue
         for index in trainers:
             if not np.isfinite(tracked[index]).all():
                 continue
             samples = psf_samples(frame, tracked[index])
             if samples is not None:
                 per_group[configuration(row)].append((int(index), samples))
-        record('register_native_frame', 'succeeded', product=row['product'], matches=matches)
     profiles = {}
     for key, stamps in per_group.items():
         stars = {star for star, _ in stamps}
@@ -269,12 +271,19 @@ def evaluate(data, output, freeze_path, calibration_path, record, prefix='kepler
     record('define_disjoint_source_sets', 'succeeded', reference=reference['product'], detected=detected,
            catalog_sources=sky.shape[1], training=len(trainers), ensemble=len(ensemble), targets=len(targets),
            qualification_products=[rows[i]['product'] for i in qualification])
-    geometry, psfs = train_profiles(data, rows, sky, trainers, record)
+    reference_products = manifest.get('reference_products')
+    if reference_products is not None:
+        reference_products = set(reference_products)
+        if not reference_products.issubset({row['product'] for row in rows}):
+            raise ValueError('Missing original calibration product')
+    geometry, psfs = train_profiles(data, rows, sky, trainers, record, reference_products)
     raw, stamps = photometry(data, rows, sky, geometry, psfs, set(targets), record)
     if is_lmc:
         # Use only disjoint comparison stars to measure throughput over the
         # same detector's long sequence. Target qualification stays separate.
-        references = np.flatnonzero([row['dataset'] == 'M' for row in rows])
+        references = np.flatnonzero([row['dataset'] == 'M' and
+                                     (reference_products is None or row['product'] in reference_products)
+                                     for row in rows])
         flux, sigma = lmc_differential(raw, ensemble, references)
         # Relative formal uncertainty is invariant to throughput normalization.
         q_flux, q_sigma = raw[qualification, :, 0], raw[qualification, :, 1]
@@ -289,7 +298,7 @@ def evaluate(data, output, freeze_path, calibration_path, record, prefix='kepler
             qualified.append(j)
     controls, trials, responses = [], [], []
     times = np.array([datetime.fromisoformat(row['utc']).timestamp() for row in rows]) / 86400
-    times -= times[0]
+    times -= datetime.fromisoformat(manifest.get('timing_origin_utc', rows[0]['utc'])).timestamp() / 86400
     widths = np.array([row['exposure_seconds'] for row in rows]) / 86400
     times += widths / 2
     # Every usable event needs at least five distinct exposures, and its
@@ -362,6 +371,15 @@ def evaluate(data, output, freeze_path, calibration_path, record, prefix='kepler
             exact = combine(depth, error) if len(depth) >= 3 else None
             row.update(ephemeris_matched=bool(result and matched(t[finite], (period, epoch, duration), result)),
                        exact_ephemeris_score=exact[0] / exact[1] if exact else None)
+            if reference_products is not None:
+                _, control_depth, control_error = fit_events(
+                    t[finite], flux[index[finite], j] / baseline, sigma[index[finite], j] / baseline,
+                    period, epoch, duration, EXPOSURE)
+                control_fit = combine(control_depth, control_error) if len(control_depth) >= 3 else None
+                row.update(exact_fitted_depth=exact[0] if exact else None,
+                           exact_depth_uncertainty=exact[1] if exact else None,
+                           exact_control_depth=control_fit[0] if control_fit else None,
+                           exact_control_score=control_fit[0] / control_fit[1] if control_fit else None)
         trials.append(row)
         if (trial + 1) % (25 if trial_count <= 400 else 200) == 0 or trial + 1 == trial_count:
             record('score_native_injections', 'succeeded', trials=trial + 1)

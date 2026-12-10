@@ -239,3 +239,45 @@ The separate mask audit drew 524,288 ephemerides from the frozen duration and pe
 The 67 conditioned trials modified 775 native exposure stamps. The median aperture response matched the injected change. The blind search matched none of their ephemerides. When supplied the exact injected ephemeris, only two trials crossed the frozen detection-score threshold. The test therefore found weak single-event information even where the three-event coverage rule was met. Six unique unmodified controls gave zero alerts and zero viable fitted candidates. Their one-sided 95% upper alert bound is 39.3%. Both controls tables describe the same stars and contribute a single denominator.
 
 Use `data/roman-lmc-repeat/` to reproduce both offline runs. Both reports and trial tables reproduced byte for byte under the original Docker limits. The clock checks, manifest, reports, trial tables, unmodified controls, qualified-star fluxes, and checked SQLite ledger are archived under `outputs/roman-lmc-repeat/`.
+
+### Fill the three LMC event windows
+
+Use the same sky position, six qualification-selected stars, original four qualification visits, PSF training exposures, comparison stars, throughput reference visits, search code, threshold, and trial phases as the 98-exposure benchmark. The added visits span November 17 at 16:55–22:43 UTC, November 29 at 23:26 through November 30 at 01:58 UTC, and November 30 at 17:37–20:25 UTC. The frozen 0.8–1.5 day periods allow two events in the last observing block. The windows belong to simulated transit ephemerides.
+
+For each of the 67 original usable star–ephemeris pairs, reconstruct the three event centers from that star's measured pixel-quality mask. Include unused F146 visits within 1.5 durations of any center. Require a product-specific WCS that contains the full 600 × 600 patch before requesting any full Level 2 pixels. This selected 261 WFI01 visits. The number of scheduled science visits within the three windows rose from 35, 17, and 20 to 182, 74, and 77 respectively. On a separate sample of 65,536 random clocks with every visit assumed usable, three-event coverage increased from 48 to 86. The remaining gaps between observing blocks constrain sensitivity to planets with randomly phased transits.
+
+Run from the repository root. The launcher reuses the existing Docker image by digest, applies the 1.5 CPU, 2 GiB memory and 2 GiB memory-plus-swap ceilings, and limits numerical libraries to one thread. Only the metadata and acquisition stages use networking. Stage SQLite and scratch files on the project volume.
+
+```bash
+work="$PWD/tmp/roman-lmc-cadence"
+mkdir -p "$work/cutouts/headers" "$work/run"
+cp -n data/roman-lmc-repeat/*.asdf "$work/cutouts/"
+cp -n outputs/roman-lmc-repeat/progress.sqlite3 "$work/run/"
+(set -e
+ for stage in screen acquire random prepare pair verify; do
+     bash scripts/run_lmc_cadence.sh "$stage"
+ done)
+sqlite3 -readonly "$work/run/progress.sqlite3" 'PRAGMA integrity_check; SELECT id,job,status FROM runs;'
+```
+
+The random arm repeats the original 20,000 uniformly phased trials. The paired arm repeats the identical 67 previously covered injections, whose windows guided acquisition. Each arm searches the unmodified light curves blind. Both arms share six controls, one per star. The verification stage checks the original flux and mask rows, input cutout hashes, trial identities, control coordinates and search freeze. It measures the exposure-weighted usable in-transit samples per event after the photometry cuts. Fixed-ephemeris fits of the original and injected light curves provide a separate diagnostic of the depth response.
+
+#### Verified cadence comparison
+
+All 261 new exposures passed native-pixel verification. The expanded archive has 359 cutouts, with 355 science exposures and the original four qualification exposures. Reading the actual exposure start times and integration lengths reproduced the pre-download clock counts of 48 and 86. All 588 archived star–visit photometry rows (six stars across the original 98 exposures) reproduced exactly, including their missing values.
+
+| Duration | Blind recovery across random trials | Blind recovery in usable random trials | Blind recovery in the original covered pairs |
+| --- | ---: | ---: | ---: |
+| 30–60 minutes | 0/9,963 | 0/8 | 1/62 |
+| 60–120 minutes | 0/10,037 | 0/1 | 0/5 |
+| All durations | 0/20,000 | 0/9 | 1/67 |
+
+Originally, none of the 20,000 random trials had three usable events, and the blind search recovered 0/67 covered pairs. The denser sampling raised the median usable in-transit exposure equivalents across the original pairs from 2.0, 3.0 and 3.7 to 14, 14 and 13 in chronological order. The six distinct unmodified control stars produced zero alerts at both cadences. The exact one-sided 95% upper bound is 39.3%.
+
+The blind search matched the period and event-center timing for 45/67 pairs, compared with 0/67 previously. Of those 45 matches, 44 fell below the 7.865 score threshold. The passing injection on star 21 had a 0.81319-day period, 37.8-minute duration, and a blind score of 8.25. This detection came from a deliberately injected signal. The 67 trials share measurements on three stars and were used to select the added visits.
+
+At the exact injection timing, the median score rose from 1.75 to 3.86. One of 67 exact-timing fits reached the score threshold, compared with two previously. The median fitted depth change between paired injected and original data was 1.026% for a 1% input. Median fitted depth uncertainty was 0.226 percentage points. At the frozen score threshold, a measured depth of exactly 1% requires uncertainty of about 0.127 percentage points. A longer observing sequence would cover more randomly phased transits. Use development stars to test whether photometry can reach the required event-depth uncertainty. The present field falls short of the 80% recovery and 1% false-alert upper-bound requirements.
+
+The stage history includes one Docker bind-mount failure reopening the atomically replaced final manifest after all files had verified. The retry checked every saved cutout digest, then completed the offline pipeline. Read the per-trial scores, unchanged control identities, comparison report and SQLite ledger under `outputs/roman-lmc-cadence/`. To replay the offline stages from the archived pixels, set `ROMAN_CADENCE_DATA="$PWD/data/roman-lmc-cadence"` in the environment when calling the launcher.
+
+The [Roman depth-precision experiment](ROMAN_DEPTH_PRECISION.md) compares four extraction and calibration methods on the same 67 covered native injections and checks newer independent-field metadata.

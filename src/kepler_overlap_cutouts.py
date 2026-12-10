@@ -264,12 +264,14 @@ def acquire(selection, output, record, *, workers_count=2):
                     verified.append(result)
                     record('retain_native_cutout', 'succeeded', product=row['product'], utc=result['utc'],
                            digest=result['cutout_sha256'])
-            write_json(output / 'manifest.json', dict(selection, verified=sorted(verified, key=lambda r: r['utc']),
-                                                      failed=failed, complete=start + 6 >= len(rows)))
+            manifest = dict(selection, verified=sorted(verified, key=lambda r: r['utc']),
+                            failed=failed, complete=start + 6 >= len(rows))
+            write_json(output / 'manifest.json', manifest)
             print(f'{len(verified)} verified, {len(failed)} unavailable, {len(rows)} planned', flush=True)
     expected = set(selection.get('dataset_labels', ('E', 'N')))
     if {r['dataset'] for r in verified} != expected:
         raise RuntimeError('The verified cutouts do not cover all selected programs')
+    return manifest
 
 
 def main():
