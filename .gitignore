@@ -1,6 +1,7 @@
 # Downloaded observations, simulations, and generated results
 /data/
 /outputs/
+/tmp/
 *.asdf
 *.fits
 *.fit

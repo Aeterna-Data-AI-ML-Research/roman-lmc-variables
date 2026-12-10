@@ -28,4 +28,15 @@ COPY src/m13_variables.py ./src/
 COPY src/m13_known_variables.py ./src/
 COPY src/m13_period_recovery.py ./src/
 COPY src/m13_transit_injection.py ./src/
+COPY src/m13_cadence_probe.py ./src/
+COPY src/lmc_transit_readiness.py ./src/
+COPY src/roman_dense_cutouts.py ./src/
+COPY src/roman_dense_photometry.py ./src/
+COPY src/tess_transit_control.py ./src/
+COPY src/tess_blind_benchmark.py ./src/
+COPY src/tess_native_transits.py ./src/
+COPY src/tess_alert_vetting.py ./src/
+COPY src/tess_disposition.py ./src/
+COPY src/tess_candidate_search.py ./src/
+COPY src/transit_cadence_budget.py ./src/
 ENTRYPOINT ["python", "/app/src/roman_pilot.py"]

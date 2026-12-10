@@ -16,7 +16,7 @@ from m13_comparison import aperture_controls, aperture_scale
 from m13_focus import PATCH_ORIGIN, focus_models, measure_mode, original_catalog, profile_samples
 from m13_sample import check_manifest
 from m13_sparse_patch import new_catalog, patch_bounds, recovery
-from patch_comparison import read_patches
+from patch_comparison import read_patches, scene_positions
 from progress import progress_run
 from real_photometry import resource_log
 from validate_source import cadence_experiment, csv_output
@@ -63,7 +63,7 @@ def pixel_summary(rows):
             for name, index in indexed.items()}
 
 
-def prepare(args, record, *, select_additional_targets=None):
+def prepare(args, record, *, select_additional_targets=None, additional_visits=()):
     data, out = args.data, args.output
     visits = json.loads((data / 'm13-f146/manifest.json').read_text())
     check_manifest(visits, 'WFI14')
@@ -104,6 +104,30 @@ def prepare(args, record, *, select_additional_targets=None):
     extra_sites = (select_additional_targets(outer_pos, frames[OUTER], outer_aligned, sites)
                    if select_additional_targets is not None else [])
     withheld_sites = sites + extra_sites
+    for row in additional_visits:
+        with datamodels.open(data / row['path']) as model:
+            extra_wcs = model.meta.wcs
+            shape = model.data.shape[::-1]
+        extra_bounds = patch_bounds(outer_origin, ref, [extra_wcs], [shape])
+        if extra_bounds is None or tuple(row['patch_bounds']) != extra_bounds[0]:
+            raise ValueError(f'Unexpected outer-patch footprint for {row["uid"]}')
+        bound = extra_bounds[0]
+        images, _ = read_patches(data / row['path'], {OUTER: bound})
+        frame = images[OUTER]
+        _, _, center, shift, count, residual = scene_positions(frame, bound, ref, extra_wcs, outer_pos)
+        frames[OUTER].append(frame)
+        bounds[OUTER].append(bound)
+        wcs.append(extra_wcs)
+        outer_aligned.append((center, shift))
+        visits.append(row)
+        record('register_probe_frame', 'succeeded', exposure=row['uid'], matches=count, residual_px=residual)
+    if additional_visits:
+        order = sorted(range(len(visits)), key=lambda j: visits[j]['utc'])
+        visits = [visits[j] for j in order]
+        wcs = [wcs[j] for j in order]
+        frames[OUTER] = [frames[OUTER][j] for j in order]
+        bounds[OUTER] = [bounds[OUTER][j] for j in order]
+        outer_aligned = [outer_aligned[j] for j in order]
     near = registered_neighbors(ref, wcs, outer_extra, bounds[OUTER], outer_aligned)
     profiles, trained, withheld, local_indicators = profile_samples(
         frames[OUTER], outer_aligned, outer_pos, near, withheld_sites, visits, local_log, set())
@@ -126,7 +150,7 @@ def prepare(args, record, *, select_additional_targets=None):
     model_by_name = {'transferred': transferred['focus_pooled'], 'local': local_models['focus_pooled']}
     return {'frames':frames[OUTER], 'bounds':bounds[OUTER], 'visits':visits, 'wcs':wcs, 'ref':ref,
             'positions':outer_pos, 'neighbors':outer_extra, 'aligned':outer_aligned,
-            'models':model_by_name, 'truth':truth, 'indicators':indicators, 'sites':sites,
+            'models':model_by_name, 'truth':truth, 'indicators':local_indicators if additional_visits else indicators, 'sites':sites,
             'scale':scale, 'floor':floor, 'aperture_floor':measured_floor, 'extra_sites':extra_sites}
 
 

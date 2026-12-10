@@ -68,8 +68,13 @@ class DownloadError(RuntimeError):
 
 
 def copy_product(url, staged):
+    with staged.open('wb') as output:
+        stream_product(url, output)
+
+
+def stream_product(url, output):
     try:
-        with urlopen(url, timeout=50) as response, staged.open('wb') as output:
+        with urlopen(url, timeout=50) as response:
             header = response.read(5)
             if header != b'#ASDF':
                 raise ValueError('Download response does not start with an ASDF header')

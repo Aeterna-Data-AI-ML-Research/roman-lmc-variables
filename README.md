@@ -554,3 +554,153 @@ The output includes trial-level detections and sampling coverage, paired unmodif
 ### Compare transit depths
 
 Use the same offline run above with `--depths 0.01 0.02 0.05 0.10 0.20` after the script path. Route the copied results to `data/simulation/m13-transit-depths/` and use that directory when seeding the progress database. Each depth reuses the same unmodified controls. The 1% row verifies the earlier run on the same light curves. [Depth sweep results](docs/M13_TRANSIT_INJECTION.md#depth-sweep) · [Agent handoff](AGENTS.md)
+
+## Verify denser M13 archive coverage
+
+The cadence probe keeps the original 12-exposure transit sample intact. It retrieves 12 unused WFI14/F146 Level 2 files from one undithered November visit and checks the original outer-patch footprint in each new file. Download scratch files and live SQLite databases stay under the project's `tmp/` directory. [Archive cadence probe](docs/M13_CADENCE_PROBE.md)
+
+```sh
+mkdir -p tmp data/m13-cadence-probe outputs/m13-cadence-probe
+export TMPDIR="$PWD/tmp"
+COPYFILE_DISABLE=1 tar --format ustar --no-xattrs -cf - \
+  Dockerfile requirements.txt src/*.py config/pilot-products.json |
+  docker build -t roman-lmc-pilot -
+probe_work="$PWD/tmp/m13-cadence-resume"
+mkdir -p "$probe_work/download-tmp" "$probe_work/archive"
+if [ -f outputs/m13-cadence-probe/progress.sqlite3 ] && [ ! -f "$probe_work/archive/progress.sqlite3" ]; then
+  sqlite3 outputs/m13-cadence-probe/progress.sqlite3 ".backup '$probe_work/archive/progress.sqlite3'"
+fi
+docker run --rm --name roman-m13-cadence-resume \
+  --cpus=1.5 --memory=2g --memory-swap=2g \
+  -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 -e TMPDIR=/work/tmp \
+  --mount "type=bind,source=$PWD/data,target=/data,readonly" \
+  --mount "type=bind,source=$PWD/data/m13-cadence-probe,target=/data/m13-cadence-probe" \
+  --mount "type=bind,source=$probe_work/download-tmp,target=/work/tmp" \
+  --mount "type=bind,source=$probe_work/archive,target=/output" \
+  --entrypoint python roman-lmc-pilot /app/src/m13_cadence_probe.py &&
+  cp "$probe_work/archive"/* outputs/m13-cadence-probe/
+```
+
+To verify cached products in a separate run, add `--network none` to Docker, omit the writable data submount, and append `--verify-only` after the script path.
+
+### Rerun the 1% transit test with the denser sample
+
+Use the verified footprint inventory to add all 12 probe exposures to the original 12. The paired control uses the original timestamps from the same fit, with the same targets and thresholds. The earlier stand-alone 12-exposure result stays in its original directory.
+
+```sh
+probe_work="$PWD/tmp/m13-cadence-resume"
+mkdir -p "$probe_work/transits" data/simulation/m13-transits-denser
+docker run --rm --name roman-m13-transits-denser \
+  --cpus=1.5 --memory=2g --memory-swap=2g --network none \
+  -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 -e TMPDIR=/work/tmp \
+  --mount "type=bind,source=$PWD/data,target=/data,readonly" \
+  --mount "type=bind,source=$PWD/outputs/m13-comparison,target=/previous,readonly" \
+  --mount "type=bind,source=$PWD/outputs/m13-sparse-patch,target=/comparison,readonly" \
+  --mount "type=bind,source=$probe_work/archive/archive_probe.json,target=/probe.json,readonly" \
+  --mount "type=bind,source=$probe_work/download-tmp,target=/work/tmp" \
+  --mount "type=bind,source=$probe_work/transits,target=/output" \
+  --entrypoint python roman-lmc-pilot /app/src/m13_transit_injection.py --probe-report /probe.json --depths 0.01 &&
+  cp "$probe_work/transits"/* data/simulation/m13-transits-denser/
+```
+
+### Add coverage across the other seven M13 visits
+
+The spread sample uses exposures 0012, 0032, 0054, and 0078 from each of the other seven undithered WFI14/F146 visits. It leaves the original 12-exposure manifest and the 24-exposure benchmark intact. [Spread cadence benchmark](docs/M13_CADENCE_SPREAD.md)
+
+```sh
+mkdir -p tmp data/m13-cadence-spread outputs/m13-cadence-spread data/simulation/m13-transits-spread
+export TMPDIR="$PWD/tmp"
+spread_work="$PWD/tmp/m13-cadence-spread"
+mkdir -p "$spread_work/staged" "$spread_work/archive" "$spread_work/transits"
+COPYFILE_DISABLE=1 tar --format ustar --no-xattrs -cf - \
+  Dockerfile requirements.txt src/*.py config/pilot-products.json |
+  docker build -t roman-m13-spread -
+docker run --rm --name roman-m13-spread-download --cpus=1.5 --memory=2g --memory-swap=2g \
+  -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 -e TMPDIR=/scratch \
+  --mount "type=bind,source=$PWD/data,target=/data,readonly" \
+  --mount "type=bind,source=$spread_work/staged,target=/data/m13-cadence-spread,readonly" \
+  --mount "type=bind,source=$spread_work,target=/scratch" \
+  --mount "type=bind,source=$spread_work/archive,target=/output" \
+  --entrypoint python roman-m13-spread /app/src/m13_cadence_probe.py --spread --stream |
+  tar -xf - -C "$spread_work/staged"
+docker run --rm --name roman-m13-spread-verify --cpus=1.5 --memory=2g --memory-swap=2g --network none \
+  -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 -e TMPDIR=/scratch \
+  --mount "type=bind,source=$PWD/data,target=/data,readonly" \
+  --mount "type=bind,source=$spread_work/staged,target=/data/m13-cadence-spread,readonly" \
+  --mount "type=bind,source=$spread_work,target=/scratch" \
+  --mount "type=bind,source=$spread_work/archive,target=/output" \
+  --entrypoint python roman-m13-spread /app/src/m13_cadence_probe.py --spread --verify-only &&
+  mv "$spread_work/staged"/r*_wfi14_f146_cal.asdf data/m13-cadence-spread/ &&
+  cp "$spread_work/archive"/{archive_probe.json,progress.sqlite3,resources.csv} outputs/m13-cadence-spread/
+```
+
+Run the two cadence selections through the same local fit and report paired noise on controls searchable at both cadences.
+
+```sh
+docker run --rm --name roman-m13-transits-spread --cpus=1.5 --memory=2g --memory-swap=2g --network none \
+  -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 -e TMPDIR=/scratch \
+  --mount "type=bind,source=$PWD/data,target=/data,readonly" \
+  --mount "type=bind,source=$PWD/outputs/m13-comparison,target=/previous,readonly" \
+  --mount "type=bind,source=$PWD/outputs/m13-sparse-patch,target=/comparison,readonly" \
+  --mount "type=bind,source=$PWD/outputs/m13-cadence-probe/archive_probe.json,target=/probe.json,readonly" \
+  --mount "type=bind,source=$PWD/outputs/m13-cadence-spread/archive_probe.json,target=/spread.json,readonly" \
+  --mount "type=bind,source=$spread_work,target=/scratch" \
+  --mount "type=bind,source=$spread_work/transits,target=/output" \
+  --entrypoint python roman-m13-spread /app/src/m13_transit_injection.py \
+    --probe-report /probe.json --spread-report /spread.json --depths 0.01 &&
+  cp "$spread_work/transits"/* data/simulation/m13-transits-spread/
+```
+
+## Compare LMC extraction for 1% transits
+
+The readiness benchmark uses the 24 verified later-block WFI09/F146 exposures in the existing LMC and holdout manifests. It compares local PSF and aperture fluxes on the same isolated target stars, with and without a held-out pointing/background correction. [LMC readiness report](docs/LMC_TRANSIT_READINESS.md)
+
+```sh
+mkdir -p tmp/lmc-transit-readiness data/simulation/lmc-transit-readiness
+export TMPDIR="$PWD/tmp"
+readiness_work="$PWD/tmp/lmc-transit-readiness"
+COPYFILE_DISABLE=1 tar --format ustar --no-xattrs -cf - \
+  Dockerfile requirements.txt src/*.py config/pilot-products.json |
+  docker build -t roman-lmc-transit-readiness -
+docker run --rm --name roman-lmc-transit-readiness \
+  --cpus=1.5 --memory=2g --memory-swap=2g --network none \
+  -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 -e TMPDIR=/scratch \
+  --mount "type=bind,source=$PWD/data,target=/data,readonly" \
+  --mount "type=bind,source=$readiness_work,target=/scratch" \
+  --mount "type=bind,source=$readiness_work,target=/output" \
+  --entrypoint python roman-lmc-transit-readiness /app/src/lmc_transit_readiness.py &&
+  cp "$readiness_work"/{lmc_readiness.json,transit_trials.csv,transit_controls.csv,progress.sqlite3,resources.csv} \
+    data/simulation/lmc-transit-readiness/
+```
+
+### Test the alternate Roman ramp-fit image
+
+Reuse the LMC extraction command above with `--ramp-ablation` after the script path and the output mount set to `$PWD/tmp/lmc-ramp-ablation`. Copy the completed files to `data/simulation/lmc-ramp-ablation/`. The run compares the primary science array and `data + dumo` on the same 24 exposures and targets, holding the centroid, PSF, DQ mask, and input uncertainty image fixed. Each arm is separately normalized on the same ensemble stars. [Calibration and cadence research](docs/LMC_TRANSIT_READINESS.md#ramp-fit-ablation)
+
+### Calculate the cadence sensitivity budget
+
+Run the `transit_cadence_budget.py` entry point offline in the same capped image. Mount `data/simulation/lmc-transit-readiness/` read-only at `/input` and the project's `tmp/roman-transit-cadence-budget/` at `/output`. Copy the completed files to `outputs/roman-transit-cadence-budget/`. The calculation uses the measured LMC control-star scatter as input and reports modeled sensitivity under explicit assumptions.
+
+### Validate centroid correction on the independent LMC patch
+
+Reuse the capped offline extraction command with `--centroid-ablation --patch 1088 512 512` and stage the output under `tmp/lmc-centroid-independent-512/`. If the original footprint has fewer than 50 eligible stars, use `--centroid-ablation --patch 1088 512 1024` and a separate output directory at `tmp/lmc-centroid-independent/`. The fallback is anchored at the same detector coordinates and stays disjoint from the development window. Preserve each attempted stage database separately.
+
+Archive the wider patch results in `data/simulation/lmc-centroid-independent/`. Run `transit_cadence_budget.py` as above with that directory mounted as `/input` and `tmp/lmc-centroid-independent-budget/` as `/output`. For the dataset selection control, run `tess_transit_control.py` offline with `data/tess-transit-control/` mounted read-only as `/control` and `tmp/tess-transit-selection/` as `/output`. Keep all three commands under the same Docker limits. [Independent patch results and dataset decision](docs/LMC_TRANSIT_READINESS.md#independent-patch-and-dataset-decision)
+
+## Benchmark dense Roman cadence for 1% transits
+
+Stage 120 contiguous WFI09/F146 visits from the late LMC block and compare native-pixel extraction, joint neighbor fitting, and common-mode correction in two disjoint detector patches. The offline run measures transit-depth noise and injection recovery with actual and decimated cadence. Follow the linked commands for capped Docker runs, resume, SQLite, and interpretation of the discovery gates. [Dense Roman transit benchmark](docs/ROMAN_DENSE_OVERNIGHT.md)
+
+## Validate the TESS transit search on independent stars
+
+Use `tess_blind_benchmark.py` to acquire the four-sector cohort, score the 300 held-out injection and unmodified pairs offline, then evaluate the release gate before searching the separate 20-star candidate sample. The report specifies the frozen injection range, vetting rules, and exact Docker commands. [Held-out TESS benchmark](docs/TESS_BLIND_BENCHMARK.md)
+
+The native-cadence follow-up uses `tess_native_transits.py` to fit event depths at two-minute cadence, calibrate the odd/even veto on the earlier sample, and validate the frozen rule on a disjoint 300-star cohort. [Native-cadence TESS validation](docs/TESS_NATIVE_TRANSITS.md)
+
+The alert-vetting follow-up uses `tess_alert_vetting.py` to locate the original five alerts in TESS target-pixel files, calibrate additional vetoes on development stars, and enforce the release gate on a fresh holdout. [Alert audit and independent vetting test](docs/TESS_ALERT_VETTING.md)
+
+The catalog-aware follow-up uses `tess_disposition.py` to match known planet and binary ephemerides, calibrate additional stellar-variability vetoes, and apply the recovery and unresolved-alert gates to another disjoint holdout. [Catalog-aware TESS vetting](docs/TESS_DISPOSITION.md)
+
+Run `tess_candidate_search.py` to search 300 further targets under the released calibration and frozen catalogs. The run archives unresolved signals, known planets, and rejected alerts separately. [Frozen 300-star candidate search](docs/TESS_CANDIDATE_SEARCH_300.md)
+
+The same runner supports a disjoint 1,000-star search with `--per-sector 250 --previous-search tess-candidate-search`. SQLite checkpoints retain per-star results in batches for restart. [Frozen 1,000-star search](docs/TESS_CANDIDATE_SEARCH_1000.md)

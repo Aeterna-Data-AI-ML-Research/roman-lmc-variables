@@ -12,6 +12,7 @@ from scipy.stats import norm
 
 from expanded_photometry import to_epoch
 from expanded_sample import stop, write_json
+from m13_cadence_probe import ORIGIN, REFERENCE, selection
 from m13_known_variables import digest
 from m13_local_psf import prepare
 from progress import progress_run
@@ -161,9 +162,14 @@ def target_trials(site, index, stamps, injected, search, floor, depths):
         normalized = flux[good]/reference
         bank = search_bank(*search, good, error)
     control, _ = detect(bank, flux[good]/reference if reference is not None else flux[good])
+    residual = flux[good]/reference-1 if reference is not None else np.empty(0)
     control.update(target_id=site['ids'][index], group=site['group'], usable_visits=int(good.sum()),
                    searched=bank is not None, templates=len(bank[0]) if bank else 0,
-                   reference_flux=reference)
+                   reference_flux=reference,
+                   relative_rms=float(np.sqrt(np.mean(residual**2))) if len(residual) >= MIN_VISITS else None,
+                   relative_mad=float(1.4826*np.median(np.abs(residual-np.median(residual))))
+                   if len(residual) >= MIN_VISITS else None,
+                   median_relative_uncertainty=float(np.median(error)) if len(residual) >= MIN_VISITS else None)
     rows = []
     for (period, duration, phase), template in zip(input_params, templates, strict=True):
         coverage = int(np.count_nonzero((template >= 0.5) & good))
@@ -226,13 +232,43 @@ def summarize(rows, controls):
                                                  for r in testable)}
 
 
+def read_verified_probe(path, record, *, spread=False):
+    if path is None:
+        return []
+    catalog = json.loads(path.read_text())
+    rows = catalog['exposures']
+    expected = {row['uid']: row['path'] for row in selection(spread)}
+    if (catalog['verified'] != len(expected) or len(rows) != len(expected)
+            or catalog['reference'] != REFERENCE or catalog['origin_xy'] != ORIGIN.tolist()
+            or {r['uid'] for r in rows} != expected.keys()
+            or any(r['path'] != expected[r['uid']]
+                   or r['detector'] != 'WFI14' or not r.get('sha256') for r in rows)):
+        raise ValueError('Expected all selected and verified WFI14 exposures')
+    record('verify_cadence_probe_inventory', 'succeeded', sha256=digest(path), spread=spread,
+           exposures=[r['uid'] for r in rows], reference=REFERENCE)
+    return rows
+
+
+def matched_control_noise(baseline, expanded):
+    metrics = ('relative_rms', 'relative_mad', 'median_relative_uncertainty', 'usable_visits')
+    old = {r['target_id']: r for r in baseline if r['searched']}
+    new = {r['target_id']: r for r in expanded if r['searched']}
+    common = sorted(old.keys() & new.keys())
+    return {'matched_control_ids': common,
+            **{label: {metric: float(np.median([rows[i][metric] for i in common])) if common else None
+                       for metric in metrics} for label, rows in (('baseline', old), ('expanded', new))}}
+
+
 def run(args, record):
     record('verify_manifest', 'succeeded', sha256=digest(args.data/'m13-f146/manifest.json'))
 
     def choose_controls(positions, frames, aligned, pairs):
         return select_isolated(positions, frames, aligned, pairs, record)
 
-    scene = prepare(args, record, select_additional_targets=choose_controls)
+    probe = read_verified_probe(args.probe_report, record)
+    spread = read_verified_probe(args.spread_report, record, spread=True)
+    extra = probe + spread
+    scene = prepare(args, record, select_additional_targets=choose_controls, additional_visits=extra)
     visits = scene['visits']
     starts = np.array([datetime.fromisoformat(row['utc']).timestamp() for row in visits])
     widths = np.array([row['effective_exposure'] for row in visits])/3600
@@ -246,12 +282,26 @@ def run(args, record):
            per_light_curve_alpha=ALPHA, fractional_floor=scene['floor'],
            minimum_visits=MIN_VISITS, minimum_in_transit=MIN_IN, minimum_out_of_transit=MIN_OUT)
     rows, controls = [], []
+    original_rows, original_controls = [], []
+    probe_ids = {row['uid'] for row in probe}
+    spread_ids = {row['uid'] for row in spread}
+    excluded_from_baseline = spread_ids if spread else probe_ids
+    baseline_label = 'denser_subset' if spread else 'original_subset'
+    original = np.array([row['uid'] not in excluded_from_baseline for row in visits])
+    original_injected = (injected[0], injected[1][:, original])
+    original_search = (search[0][:, original], search[1])
     for k, site in enumerate(sites):
         stamps = build_stamps(scene, site, record, verification_depth=max(args.depths) if k == 0 else None)
         for index in range(len(site['targets'])):
             trials, null = target_trials(site, index, stamps, injected, search, scene['floor'], args.depths)
             rows.extend(trials)
             controls.append(null)
+            if extra:
+                original_trials, original_null = target_trials(
+                    site, index, [stamp for stamp, keep in zip(stamps, original, strict=True) if keep],
+                    original_injected, original_search, scene['floor'], args.depths)
+                original_rows.extend(original_trials)
+                original_controls.append(original_null)
             by_depth = {str(depth): summarize([r for r in trials if r['depth'] == depth], [null])
                         for depth in args.depths}
             record('transit_target', 'succeeded', target_id=null['target_id'], group=site['group'],
@@ -272,6 +322,17 @@ def run(args, record):
         record('transit_depth_result', 'succeeded', depth=depth, **metrics)
     report = {'depths': args.depths, 'exposures': [row['uid'] for row in visits], 'floor': scene['floor'],
               'injected_periods_hr': PERIODS, 'durations_hr': DURATIONS, 'by_depth': depth_results}
+    if extra:
+        csv_output(args.output/f'transit_trials_{baseline_label}.csv', original_rows)
+        csv_output(args.output/f'transit_controls_{baseline_label}.csv', original_controls)
+        report['probe_exposures'] = sorted(probe_ids)
+        if spread:
+            report['spread_exposures'] = sorted(spread_ids)
+        report[baseline_label] = {str(depth): summarize(
+            [r for r in original_rows if r['depth'] == depth], original_controls) for depth in args.depths}
+        report['matched_control_noise'] = matched_control_noise(original_controls, controls)
+        record('compare_cadence_subset', 'succeeded', baseline=baseline_label,
+               metrics=report[baseline_label], noise=report['matched_control_noise'])
     if len(args.depths) == 1:
         depth = args.depths[0]
         report.update(depth=depth, **depth_results[str(depth)])
@@ -284,9 +345,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('data', 'previous', 'comparison', 'output'):
         parser.add_argument(f'--{name}', type=Path, default=Path('/')/name)
+    parser.add_argument('--probe-report', type=Path,
+                        help='Verified archive probe to add to the original twelve exposures')
+    parser.add_argument('--spread-report', type=Path,
+                        help='Verified sample across the seven other M13 visits, with --probe-report')
     parser.add_argument('--depths', type=float, nargs='+', default=[DEFAULT_DEPTH],
                         help='One or more fractional depths (0.01 is a 1%% dip)')
     args = parser.parse_args()
+    if args.spread_report is not None and args.probe_report is None:
+        parser.error('--spread-report requires --probe-report')
     if any(not 0 < depth < 1 for depth in args.depths) or len(set(args.depths)) != len(args.depths):
         parser.error('--depths must be distinct fractions strictly between zero and one')
     signal.signal(signal.SIGTERM, stop)
