@@ -176,3 +176,66 @@ The final manifest verified 83 cutouts, comprising 80 NGC 6811 calibration expos
 Two stars met the qualification criterion. The injection loop modified native pixels for 290 exposure–trial pairs. The median aperture change matched the requested flux change. None of the drawn ephemerides produced a complete event with both shoulders and the minimum in-transit overlap. Neither unmodified control triggered an alert or had a viable fitted candidate. With only two controls, the one-sided 95% false-alert upper bound is 77.6%. This field tests implementation and the effect of sparse coverage. The 80% recovery gate remains open for a densely sampled Roman field.
 
 The run used the existing `roman-visit-precision-followup` image. Acquisition and offline analysis stayed within 1.5 CPUs and 2 GiB of memory, and the archived SQLite ledger includes the excluded product and the resumed acquisition. The manifest and inputs are in `data/kepler-ngc6811/`. The verified report, per-trial and control tables, resource samples, and stage logs are in `outputs/roman-kepler-transits/`.
+
+## Fresh LMC overlap with three-event coverage
+
+The overlap uses F146 commissioning observations from program 1006 (the LMC photometric and astrometric calibration) and program 1018 (the crowded-field time series). The WFI01 patch at RA 80.385893°, Dec −69.526111° (ICRS) lies outside the WFI09 development fields. The program 1006 pointings move the patch between detectors. The coverage planner evaluates each calibration pointing individually and reads the actual Level 2 WCS header for every selected calibration exposure and representative program 1018 exposures. [LMC calibration dataset](https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets/photometric-and-astrometric-performance-datasets) · [LMC high-cadence dataset](https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets/high-cadence-time-series-datasets)
+
+Choose the visit subset using metadata only. The scheduler uses one random stream to rank small cadence grids and another stream to estimate their coverage. The header-verified plan contains 94 science exposures and four qualification exposures. In the independent timestamp check, 42 of 65,536 draws have three events with both shoulders and sufficient in-transit exposure overlap. The comparable unthinned field clock covers 356 of 65,536 draws. The estimates assume that every selected timestamp yields usable photometry. A separate native event counter reproduced the 42 covered draws. Keep the frozen search threshold, period range, and vetting. Use 20,000 fresh trial draws to measure the sparse observable slice.
+
+Use the 4.25-pixel apertures and preserve pixel masks. Isolated targets must have summed detected neighbor flux at most 5% of their own within nine pixels and formal noise at most 0.7% on the separate qualification exposures. A disjoint comparison ensemble uses the median flux of each comparison star over the verified WFI01 sequence, with at least five calibrated comparison stars required per visit. This compensates for the differing availability of clean comparison stars in the multi-detector calibration frames. The comparison ensemble receives no injected transits.
+
+Run metadata screening first, then acquire pixels only after the clock and WCS checks succeed. Reuse the Docker image and aperture file from the Kepler follow-up.
+
+```bash
+work="$PWD/tmp/roman-lmc-repeat"
+mkdir -p "$work/cutouts" "$work/run"
+limits=(--init --cpus 1.5 --memory 2g --memory-swap 2g
+  -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1)
+planner=(
+  --mount "type=bind,source=$PWD/outputs/roman-independent-transits/metadata,target=/metadata,readonly"
+  --mount "type=bind,source=$PWD/data/kepler-ngc6811/roman_siaf.xml,target=/siaf.xml,readonly"
+  --mount "type=bind,source=$work/cutouts,target=/data"
+  --mount "type=bind,source=$work/run,target=/logs"
+  --mount "type=bind,source=$PWD/src/roman_lmc_repeat_field.py,target=/app/src/roman_lmc_repeat_field.py,readonly"
+  --mount "type=bind,source=$PWD/src/kepler_overlap_cutouts.py,target=/app/src/kepler_overlap_cutouts.py,readonly"
+  --mount "type=bind,source=$PWD/src/roman_repeated_transits.py,target=/app/src/roman_repeated_transits.py,readonly")
+docker run --rm "${limits[@]}" "${planner[@]}" -e TMPDIR=/logs \
+  --entrypoint python roman-visit-precision-followup /app/src/roman_lmc_repeat_field.py
+docker run --rm "${limits[@]}" "${planner[@]}" -e TMPDIR=/logs \
+  --entrypoint python roman-visit-precision-followup /app/src/roman_lmc_repeat_field.py --acquire
+offline=(--network none -e TMPDIR=/output
+  --mount "type=bind,source=$work/cutouts,target=/data,readonly"
+  --mount "type=bind,source=$work/run,target=/output"
+  --mount "type=bind,source=$PWD/docs/roman-short-period-freeze.json,target=/freeze.json,readonly"
+  --mount "type=bind,source=$PWD/outputs/roman-repeated-transits/benchmark/frozen_calibration.json,target=/calibration.json,readonly"
+  --mount "type=bind,source=$PWD/src/roman_repeated_transits.py,target=/app/src/roman_repeated_transits.py,readonly"
+  --mount "type=bind,source=$PWD/src/kepler_native_transits.py,target=/app/src/kepler_native_transits.py,readonly")
+docker run --rm "${limits[@]}" "${offline[@]}" \
+  --entrypoint python roman-visit-precision-followup /app/src/kepler_native_transits.py --prefix lmc_repeat
+docker run --rm "${limits[@]}" "${offline[@]}" \
+  --mount "type=bind,source=$PWD/src/roman_lmc_repeat_field.py,target=/app/src/roman_lmc_repeat_field.py,readonly" \
+  --mount "type=bind,source=$PWD/src/kepler_overlap_cutouts.py,target=/app/src/kepler_overlap_cutouts.py,readonly" \
+  --mount "type=bind,source=$PWD/src/roman_repeat_mask_audit.py,target=/app/src/roman_repeat_mask_audit.py,readonly" \
+  --entrypoint python roman-visit-precision-followup /app/src/roman_repeat_mask_audit.py
+docker run --rm "${limits[@]}" "${offline[@]}" \
+  --entrypoint python roman-visit-precision-followup /app/src/kepler_native_transits.py \
+  --prefix lmc_repeat_covered --covered-ephemerides /output/lmc_repeat_mask_audit.json
+sqlite3 -readonly "$work/run/progress.sqlite3" 'PRAGMA integrity_check; SELECT job,status FROM runs;'
+```
+
+### Verified fresh LMC results
+
+All 98 selected Level 2 cutouts verified on the common patch, comprising 77 program 1018 exposures and 21 program 1006 exposures. Four program 1018 visits were reserved for target qualification. The 94 science visits span 20.96 days, and six stars met the 0.7% cut. For the 20,000 general-population injections, 7,714 trials modified at least one image and none retained three usable events after photometric masks.
+
+The separate mask audit drew 524,288 ephemerides from the frozen duration and period distribution. It confirmed three events in 365 unmasked telescope clocks and found 67 star–ephemeris pairs with three usable events across three qualified stars. The audit chose those pairs solely on timestamps, exposure lengths, and unmodified photometry masks. It supplied no periods or epochs to the blind search. Because several trials share source pixels and cadences, the 67 pairs do not count as independent stars.
+
+| Duration | General-population recovery | Recovery given three usable events |
+| --- | ---: | ---: |
+| 30–60 minutes | 0/9,963 | 0/62 |
+| 60–120 minutes | 0/10,037 | 0/5 |
+| **Total** | **0/20,000** | **0/67** |
+
+The 67 conditioned trials modified 775 native exposure stamps. The median aperture response matched the injected change. The blind search matched none of their ephemerides. When supplied the exact injected ephemeris, only two trials crossed the frozen detection-score threshold. The test therefore found weak single-event information even where the three-event coverage rule was met. Six unique unmodified controls gave zero alerts and zero viable fitted candidates. Their one-sided 95% upper alert bound is 39.3%. Both controls tables describe the same stars and contribute a single denominator.
+
+Use `data/roman-lmc-repeat/` to reproduce both offline runs. Both reports and trial tables reproduced byte for byte under the original Docker limits. The clock checks, manifest, reports, trial tables, unmodified controls, qualified-star fluxes, and checked SQLite ledger are archived under `outputs/roman-lmc-repeat/`.

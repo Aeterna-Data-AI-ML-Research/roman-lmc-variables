@@ -17,7 +17,8 @@ from expanded_sample import write_json
 from progress import progress_run
 from real_photometry import resource_log, sources
 from roman_dense_photometry import median_epsf, psf_samples
-from roman_repeated_transits import DEPTH, DURATIONS, SHORT_PERIOD, matched, overlap, permitted, search, sha
+from roman_repeated_transits import (DEPTH, DURATIONS, EXPOSURE, SHORT_PERIOD, combine, fit_events, matched,
+                                    overlap, permitted, search, sha)
 from roman_visit_precision import aperture, differential
 from validate_source import csv_output
 
@@ -48,16 +49,60 @@ def frame_at(data, row):
     return (np.where(mask, 0., image - sky), error, dq, mask, float(scatter)), wcs
 
 
-def census(data, row):
+def census(data, row, *, neighbor_flux_limit=None, isolation_radius=12.):
     frame, wcs = frame_at(data, row)
     catalog, xy = sources(frame[0], frame[3], frame[4])
-    nearest = cKDTree(xy).query(xy, k=2)[0][:, 1]
     radius = np.linalg.norm(xy - np.array(frame[0].shape[::-1]) / 2, axis=1)
     brightness = np.asarray(catalog['flux'])
-    keep = np.flatnonzero((nearest > 12.) & (radius < 248.) & np.isfinite(brightness) & (brightness > 0.))
+    tree = cKDTree(xy)
+    if neighbor_flux_limit is None:
+        isolated = tree.query(xy, k=2)[0][:, 1] > isolation_radius
+    else:
+        # The LMC precision benchmark estimates isolation from summed neighbor
+        # brightness so that a faint detection does not exclude a bright star.
+        safe_flux = np.maximum(np.nan_to_num(brightness, nan=0., posinf=0., neginf=0.), 0.)
+        neighbors = tree.query_ball_point(xy, isolation_radius)
+        nearby_flux = np.array([safe_flux[group].sum() for group in neighbors]) - safe_flux
+        isolated = nearby_flux <= neighbor_flux_limit * safe_flux
+    keep = np.flatnonzero(isolated & (radius < 248.) & np.isfinite(brightness) & (brightness > 0.))
     keep = keep[np.argsort(-brightness[keep])][:260]
     sky = wcs(*(xy[keep] + row['bounds']).T)
     return np.array(sky), len(catalog)
+
+
+def source_cohorts(data, reference, prefix):
+    if prefix == 'kepler':
+        sky, detected = census(data, reference)
+        stars = np.arange(sky.shape[1])
+        return sky, detected, stars[::4], stars[1::4], np.sort(np.r_[stars[2::4], stars[3::4]])
+
+    # Keep the crowded-field aperture contamination limit for targets. A
+    # separate, larger ensemble supplies per-visit throughput even if fewer
+    # bright isolated targets have clean pixels on a given detector.
+    isolated, detected = census(data, reference, neighbor_flux_limit=.05, isolation_radius=9.)
+    comparison, _ = census(data, reference, neighbor_flux_limit=.65, isolation_radius=6.)
+    standalone = {tuple(position) for position in isolated.T}
+    separate = np.array([tuple(position) not in standalone for position in comparison.T])
+    comparison = comparison[:, separate][:, :200]
+    stars = np.arange(isolated.shape[1])
+    train = stars[::4]
+    targets = stars[~np.isin(stars, train)]
+    ensemble = np.arange(len(stars), len(stars) + comparison.shape[1])
+    return np.column_stack((isolated, comparison)), detected, train, ensemble, targets
+
+
+def lmc_differential(raw, ensemble, references):
+    values, errors, _ = np.moveaxis(raw, -1, 0)
+    stars = values[:, ensemble]
+    reference = stars[references]
+    use = np.isfinite(reference).sum(axis=0) >= max(4, len(references) // 8)
+    if use.sum() < 5:
+        return np.full_like(values, np.nan), np.full_like(errors, np.nan)
+    normalized = stars[:, use] / np.nanmedian(reference[:, use], axis=0)
+    usable = np.isfinite(normalized).sum(axis=1) >= 5
+    scale = np.full(len(values), np.nan)
+    scale[usable] = np.nanmedian(normalized[usable], axis=1)
+    return values / scale[:, None], errors / scale[:, None]
 
 
 def registered_centers(frame, wcs, row, sky):
@@ -173,8 +218,24 @@ def stats(rows):
                 trials_with_native_injection=sum(row['pixel_injections'] > 0 for row in rows))
 
 
-def evaluate(data, output, freeze_path, calibration_path, record):
+def scheduled_trials(chosen, total, seed, covered=None):
+    if covered is not None:
+        for star, entries in covered['viable_ephemerides'].items():
+            for value in entries:
+                yield int(star), value['p'], value['epoch'], value['duration']
+        return
+    if not chosen:
+        return
+    rng = np.random.default_rng(seed)
+    for i in range(total):
+        period = float(np.exp(rng.uniform(*np.log(SHORT_PERIOD))))
+        duration = float(np.exp(rng.uniform(*np.log(DURATIONS[[0, -1]]))))
+        yield chosen[i % len(chosen)], period, float(rng.uniform(0., period)), duration
+
+
+def evaluate(data, output, freeze_path, calibration_path, record, prefix='kepler', coverage_path=None):
     freeze = json.loads(freeze_path.read_text())
+    is_lmc = prefix != 'kepler'
     calibration = json.loads(calibration_path.read_text())
     search_path = Path(__file__).with_name('roman_repeated_transits.py')
     threshold = freeze['score_threshold']
@@ -184,31 +245,42 @@ def evaluate(data, output, freeze_path, calibration_path, record):
     manifest_path = data / 'manifest.json'
     manifest = json.loads(manifest_path.read_text())
     rows = manifest['verified']
-    if not manifest['complete'] or {row['dataset'] for row in rows} != {'E', 'N'}:
-        raise ValueError('Need a completed manifest with verified cutouts from both sky programs')
+    labels = set(manifest.get('dataset_labels', ('E', 'N')))
+    if not manifest['complete'] or {row['dataset'] for row in rows} != labels:
+        raise ValueError('Need a completed manifest with verified cutouts from all selected programs')
     for row in rows:
         if sha(data / row['product']) != row['cutout_sha256']:
             raise ValueError(f"Corrupt science cutout {row['product']}")
     record('verify_frozen_overlap_inputs', 'succeeded', freeze_sha256=sha(freeze_path),
            manifest_sha256=sha(manifest_path), products=len(rows), unavailable=len(manifest['failed']))
-    counts = Counter(row['visit'] for row in rows if row['dataset'] == 'N')
-    reference = next(row for row in reversed(rows) if row['dataset'] == 'N' and counts[row['visit']] >= 3)
-    qualification = np.array([i for i, row in enumerate(rows) if row['visit'] == reference['visit']])
+    qualification_visits = manifest.get('qualification_visits')
+    if qualification_visits is None:
+        counts = Counter(row['visit'] for row in rows if row['dataset'] == 'N')
+        reference = next(row for row in reversed(rows) if row['dataset'] == 'N' and counts[row['visit']] >= 3)
+        qualification_visits = [reference['visit']]
+    qualification = np.flatnonzero([row['visit'] in qualification_visits for row in rows])
+    if len(qualification) < 3:
+        raise ValueError('Need at least three verified exposures for independent star qualification')
+    reference = rows[qualification[-1]]
     science = np.flatnonzero(~np.isin(np.arange(len(rows)), qualification))
-    sky, detected = census(data, reference)
-    stars = np.arange(sky.shape[1])
-    trainers, ensemble, targets = (stars[::4], stars[1::4], np.sort(np.r_[stars[2::4], stars[3::4]]))
+    sky, detected, trainers, ensemble, targets = source_cohorts(data, reference, prefix)
     if len(ensemble) < 5 or not len(targets):
         raise ValueError('Too few independent stars for calibration and qualification')
     record('define_disjoint_source_sets', 'succeeded', reference=reference['product'], detected=detected,
-           isolated=len(stars), training=len(trainers), ensemble=len(ensemble), targets=len(targets),
+           catalog_sources=sky.shape[1], training=len(trainers), ensemble=len(ensemble), targets=len(targets),
            qualification_products=[rows[i]['product'] for i in qualification])
     geometry, psfs = train_profiles(data, rows, sky, trainers, record)
     raw, stamps = photometry(data, rows, sky, geometry, psfs, set(targets), record)
-    # A single qualification visit has four exposures, which supports a
-    # reference median but leaves too few points to estimate ensemble weights.
-    flux, sigma, _ = differential(raw, ensemble, qualification, False)
-    q_flux, q_sigma = flux[qualification], sigma[qualification]
+    if is_lmc:
+        # Use only disjoint comparison stars to measure throughput over the
+        # same detector's long sequence. Target qualification stays separate.
+        references = np.flatnonzero([row['dataset'] == 'M' for row in rows])
+        flux, sigma = lmc_differential(raw, ensemble, references)
+        # Relative formal uncertainty is invariant to throughput normalization.
+        q_flux, q_sigma = raw[qualification, :, 0], raw[qualification, :, 1]
+    else:
+        flux, sigma, _ = differential(raw, ensemble, qualification, False)
+        q_flux, q_sigma = flux[qualification], sigma[qualification]
     qualified = []
     minimum = max(2, np.ceil(.7 * len(qualification)))
     for j in targets:
@@ -228,8 +300,16 @@ def evaluate(data, output, freeze_path, calibration_path, record):
                         for window in windows)
     record('measure_overlap_window', 'succeeded', science_exposures=len(science),
            visits_per_window=[len(window) for window in windows], usable_event_upper_bound=event_ceiling)
-    record('freeze_trial_population', 'succeeded', qualified=[int(j) for j in qualified], trials=TRIALS,
-           seed=SEED, max_injection_stars=MAX_INJECTION_STARS)
+    covered_input = json.loads(coverage_path.read_text()) if coverage_path else None
+    trial_count = manifest.get('trials', TRIALS)
+    trial_seed = 10181006 if is_lmc else SEED
+    if covered_input is not None:
+        if (covered_input['manifest_sha256'] != sha(manifest_path)
+                or covered_input['qualified_fluxes_sha256'] != sha(output/'lmc_repeat_qualified_fluxes.csv')):
+            raise ValueError('Coverage ephemerides do not match the original native measurements')
+        trial_count = sum(map(len, covered_input['viable_ephemerides'].values()))
+    record('freeze_trial_population', 'succeeded', qualified=[int(j) for j in qualified], trials=trial_count,
+           seed=trial_seed, max_injection_stars=MAX_INJECTION_STARS)
     usable = {}
     for j in qualified:
         good = (np.isfinite(flux[science, j]) & (flux[science, j] > 0) & np.isfinite(sigma[science, j])
@@ -243,12 +323,11 @@ def evaluate(data, output, freeze_path, calibration_path, record):
             controls.append(dict(star=int(j), ra=float(sky[0, j]), dec=float(sky[1, j]), visits=len(index),
                                  alert=permitted(result, threshold), **result))
     chosen = qualified[:MAX_INJECTION_STARS]
-    rng = np.random.default_rng(SEED)
-    for trial in range(TRIALS if chosen else 0):
-        j = chosen[trial % len(chosen)]
-        period = float(np.exp(rng.uniform(*np.log(SHORT_PERIOD))))
-        duration = float(np.exp(rng.uniform(*np.log(DURATIONS[[0, -1]]))))
-        epoch = float(rng.uniform(0., period))
+    if covered_input is not None:
+        chosen = [j for j in qualified if covered_input['viable_ephemerides'].get(str(j))]
+    for trial, (j, period, epoch, duration) in enumerate(scheduled_trials(chosen, trial_count, trial_seed, covered_input)):
+        if covered_input is not None and j not in chosen:
+            raise ValueError('Coverage ephemeris does not belong to a qualified source')
         index, baseline = usable.get(j, (np.empty(0, dtype=int), 1.))
         t = times[index]
         observed = flux[index, j].copy()
@@ -274,23 +353,40 @@ def evaluate(data, output, freeze_path, calibration_path, record):
         result = (search(t[finite], observed[finite] / baseline, sigma[index[finite], j] / baseline,
                          period_range=SHORT_PERIOD) if covered else None)
         recovered = bool(result and permitted(result, threshold) and matched(t[finite], (period, epoch, duration), result))
-        trials.append(dict(trial=trial, star=int(j), period_days=period, duration_hours=duration * 24, epoch_days=epoch,
-                           pixel_injections=injections, usable_events=events, usable=covered, recovered=recovered,
-                           score=result['snr'] if result else None))
-        if (trial + 1) % 25 == 0:
+        row = dict(trial=trial, star=int(j), period_days=period, duration_hours=duration * 24, epoch_days=epoch,
+                   pixel_injections=injections, usable_events=events, usable=covered, recovered=recovered,
+                   score=result['snr'] if result else None)
+        if covered_input is not None:
+            _, depth, error = fit_events(t[finite], observed[finite] / baseline,
+                                        sigma[index[finite], j] / baseline, period, epoch, duration, EXPOSURE)
+            exact = combine(depth, error) if len(depth) >= 3 else None
+            row.update(ephemeris_matched=bool(result and matched(t[finite], (period, epoch, duration), result)),
+                       exact_ephemeris_score=exact[0] / exact[1] if exact else None)
+        trials.append(row)
+        if (trial + 1) % (25 if trial_count <= 400 else 200) == 0 or trial + 1 == trial_count:
             record('score_native_injections', 'succeeded', trials=trial + 1)
 
     if trials:
-        csv_output(output / 'kepler_injected_trials.csv', trials)
+        csv_output(output / f'{prefix}_injected_trials.csv', trials)
     if controls:
-        csv_output(output / 'kepler_controls.csv', controls)
+        csv_output(output / f'{prefix}_controls.csv', controls)
+    if prefix == 'lmc_repeat' and qualified:
+        qualification_set = set(qualification)
+        csv_output(output / f'{prefix}_qualified_fluxes.csv', [
+            dict(star=int(j), visit=row['visit'], detector=row['detector'], utc=row['utc'],
+                 exposure_seconds=row['exposure_seconds'], qualification=i in qualification_set,
+                 native_flux=float(raw[i, j, 0]) if np.isfinite(raw[i, j, 0]) else None,
+                 calibrated_flux=float(flux[i, j]) if np.isfinite(flux[i, j]) else None,
+                 calibrated_error=float(sigma[i, j]) if np.isfinite(sigma[i, j]) else None)
+            for j in qualified for i, row in enumerate(rows)
+        ])
     alerts = sum(row['alert'] for row in controls)
     control_count = len(controls)
     summary = {
         'sky_deg': manifest['sky_deg'], 'freeze_sha256': sha(freeze_path),
         'manifest_sha256': sha(manifest_path), 'verified_cutouts': len(rows),
         'unavailable_products': manifest['failed'], 'qualification_exposures': len(qualification),
-        'verification_by_program': {label: sum(row['dataset'] == label for row in rows) for label in ('E', 'N')},
+        'verification_by_program': {label: sum(row['dataset'] == label for row in rows) for label in sorted(labels)},
         'analysis_exposures': len(science), 'qualified_stars': len(qualified), 'injection_stars': len(chosen),
         'science_exposures_per_time_window': [len(window) for window in windows],
         'usable_event_upper_bound': event_ceiling,
@@ -305,8 +401,15 @@ def evaluate(data, output, freeze_path, calibration_path, record):
                                else (1. if control_count else None)),
         'control_alert_stars': [row for row in controls if row['alert']],
     }
-    write_json(output / 'kepler_native_transit_report.json', summary)
-    record('publish_kepler_recovery', 'succeeded', **summary)
+    if covered_input is not None:
+        summary.update(conditioned_on_usable_coverage=True, audit_draws=covered_input['draws'],
+                       audit_sha256=sha(coverage_path),
+                       ephemeris_matches=sum(row['ephemeris_matched'] for row in trials),
+                       above_threshold_with_exact_ephemeris=sum(
+                           row['exact_ephemeris_score'] is not None and row['exact_ephemeris_score'] >= threshold
+                           for row in trials))
+    write_json(output / f'{prefix}_native_transit_report.json', summary)
+    record(f'publish_{prefix}_recovery', 'succeeded', **summary)
 
 
 def main():
@@ -315,10 +418,15 @@ def main():
     parser.add_argument('--output', type=Path, default=Path('/output'))
     parser.add_argument('--freeze', type=Path, default=Path('/freeze.json'))
     parser.add_argument('--calibration', type=Path, default=Path('/calibration.json'))
+    parser.add_argument('--prefix', choices=('kepler', 'lmc_repeat', 'lmc_repeat_covered'), default='kepler')
+    parser.add_argument('--covered-ephemerides', type=Path)
     args = parser.parse_args()
-    with progress_run(args.output / 'progress.sqlite3', 'kepler_native_transits') as record:
-        with resource_log(args.output / 'analysis_resources.csv', working_set_guard=True) as metrics:
-            evaluate(args.data, args.output, args.freeze, args.calibration, record)
+    if (args.prefix == 'lmc_repeat_covered') != (args.covered_ephemerides is not None):
+        parser.error('the coverage-conditioned test requires both its output prefix and --covered-ephemerides')
+    with progress_run(args.output / 'progress.sqlite3', f'{args.prefix}_native_transits') as record:
+        resources_name = 'covered_analysis_resources.csv' if args.covered_ephemerides else 'analysis_resources.csv'
+        with resource_log(args.output / resources_name, working_set_guard=True) as metrics:
+            evaluate(args.data, args.output, args.freeze, args.calibration, record, args.prefix, args.covered_ephemerides)
         record('resource_monitor', 'succeeded', **metrics)
 
 

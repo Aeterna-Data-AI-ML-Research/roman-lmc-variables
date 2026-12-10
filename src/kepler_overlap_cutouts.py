@@ -111,11 +111,11 @@ def apertures(path):
     return result
 
 
-def nominal_margins(row, detectors, grid):
+def nominal_margins(row, detectors, grid, *, sky_origin=SKY_ORIGIN, sky_scale=SKY_SCALE):
     angle = np.deg2rad(float(row['pa_v3']))
     rotation = np.array([[np.cos(angle), -np.sin(angle)], [np.sin(angle), np.cos(angle)]])
     ra_dec = np.array([float(row['wfi_cen_ra']), float(row['wfi_cen_dec'])])
-    offset = (ra_dec - SKY_ORIGIN) * SKY_SCALE
+    offset = (ra_dec - sky_origin) * sky_scale
     margins = []
     for corners in detectors.values():
         polygon = corners @ rotation + offset
@@ -246,10 +246,10 @@ def retain(row, sky, output):
             time.sleep(2 ** attempt)
 
 
-def acquire(selection, output, record):
+def acquire(selection, output, record, *, workers_count=2):
     rows = selection['requested']
     verified, failed = [], []
-    with ThreadPoolExecutor(max_workers=2) as workers:
+    with ThreadPoolExecutor(max_workers=workers_count) as workers:
         for start in range(0, len(rows), 6):
             pending = {workers.submit(retain, row, selection['sky_deg'], output): row
                        for row in rows[start:start + 6]}
@@ -267,8 +267,9 @@ def acquire(selection, output, record):
             write_json(output / 'manifest.json', dict(selection, verified=sorted(verified, key=lambda r: r['utc']),
                                                       failed=failed, complete=start + 6 >= len(rows)))
             print(f'{len(verified)} verified, {len(failed)} unavailable, {len(rows)} planned', flush=True)
-    if {r['dataset'] for r in verified} != {'E', 'N'}:
-        raise RuntimeError('No verified science overlap from both public programs')
+    expected = set(selection.get('dataset_labels', ('E', 'N')))
+    if {r['dataset'] for r in verified} != expected:
+        raise RuntimeError('The verified cutouts do not cover all selected programs')
 
 
 def main():
