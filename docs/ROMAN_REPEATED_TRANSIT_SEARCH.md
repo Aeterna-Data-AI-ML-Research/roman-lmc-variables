@@ -56,3 +56,123 @@ The benchmark completed with peak working memory of 121 MiB and peak sampled CPU
 The broad holdout recovered 121 of 135 improved-precision trials at 0.8–1.5 days. A new random seed then generated 400 independent seasons per arm in that narrower search range. The existing threshold and vetoes stayed frozen. Measured selected profiles recovered 6 of 400, and the 3.3× lower-noise scenario recovered 369 of 400 (92.25%). Both arms had zero alerts among 400 noise-only controls, with a one-sided 95% upper bound of 0.746% each. The hypothetical scenario's three underlying profiles had white scatter of 0.59–0.68% per visit and assumed red amplitudes of 0–0.53%. This narrows the photometric performance target for a new independent field. The simulation used fresh noise, masks, phases, periods, and durations on the same three measured source profiles. It does not supersede the failed broad-range gate or establish the false-positive rate in a real search.
 
 Repeat with the same Docker limits and input mounts as the full benchmark, mounting its completed output read-only at `/benchmark` and separate scratch space at `/output`. Pass `--short-period-holdout /benchmark/frozen_calibration.json`. The verified SQLite log and simulation results are archived under `outputs/roman-repeated-transits/short/`.
+
+## Empirical noise from the 72-visit patch
+
+Use the frozen 4.25-pixel aperture photometry on WFI09. Select isolated stars that have adequate coverage and formal per-visit uncertainty at or below 0.7% in the first 36 visits. Estimate each star's noise and missing-visit fraction from the next 36 visits. Use the larger of the propagated error and measured adjacent-visit scatter for the white component. Assign any variance in excess of that floor to a red component with an assumed 30-minute correlation timescale. [72-visit photometry results](ROMAN_VISIT_PRECISION.md#verified-72-visit-results)
+
+Run four comparisons with the frozen isolated-star threshold. Start with all adequately measured isolated stars and a 0.8–5 day period range. Repeat with the preselected stars, narrow that sample to 0.8–1.5 days, then impose a minimum red-noise amplitude of 0.3% as a stress test. Each comparison simulates 400 paired 1% injections and noise-only controls across a 70.5-day season at 12.1-minute cadence. The assumed aperture dilution reduces 1% intrinsic depth to 0.9% before exposure integration. Simulated missing visits use each star's held-out fraction and one half-day gap. The controls share a base random seed of 80731 across comparisons.
+
+From the repository root, reuse `roman-visit-precision-followup` with the two search modules mounted read-only. Use a fresh output directory for each run.
+
+```bash
+work="$PWD/tmp/roman-empirical-transits"
+mkdir -p "$work"
+docker run --rm --network none --cpus 1.5 --memory 2g --memory-swap 2g \
+  -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 -e TMPDIR=/output \
+  --mount "type=bind,source=$PWD/outputs/roman-visit-precision/longer,target=/input,readonly" \
+  --mount "type=bind,source=$PWD/outputs/roman-repeated-transits/benchmark,target=/calibration,readonly" \
+  --mount "type=bind,source=$work,target=/output" \
+  --mount "type=bind,source=$PWD/src/roman_empirical_transit_recovery.py,target=/app/src/roman_empirical_transit_recovery.py,readonly" \
+  --mount "type=bind,source=$PWD/src/roman_repeated_transits.py,target=/app/src/roman_repeated_transits.py,readonly" \
+  --entrypoint python roman-visit-precision-followup /app/src/roman_empirical_transit_recovery.py
+sqlite3 -readonly "$work/progress.sqlite3" 'PRAGMA integrity_check; SELECT job,status FROM runs;'
+```
+
+### Verified empirical simulation results
+
+| Search | Recovered at 1% | Evaluable | Noise-only alerts |
+| --- | ---: | ---: | ---: |
+| Ten measured stars, 0.8–5 days | 132/400 (33.00%) | 400/400 | 0/400 |
+| Three preselected stars, 0.8–5 days | 267/400 (66.75%) | 400/400 | 0/400 |
+| Three preselected stars, 0.8–1.5 days | 337/400 (84.25%) | 400/400 | 0/400 |
+| Same short-period trials with a 0.3% red-noise floor | 340/400 (85.00%) | 400/400 | 0/400 |
+
+The three selected stars were 7792, 2795, and 5901. Their modeled white noise was 0.438%, 0.586%, and 0.658%, respectively. Their modeled red amplitudes were 0.069%, 0.292%, and 0.635%. The red-noise floor primarily changed 7792. Across the paired stress trials, 12 switched to recovery and 9 switched to a miss. Each comparison had a one-sided 95% simulated false-alert upper bound of 0.746%.
+
+In the nominal short-period test, 192 of 197 dips of at least one hour were recovered (97.5%), compared with 145 of 203 shorter dips (71.4%). That duration split is exploratory. It points to testing the frozen short-period search on an independent Roman field with repeated real events and measuring correlated noise and coverage over the actual baseline. Then run real-pixel 1% injections and search unmodified stars, reporting recovery by duration, brightness, and crowding. The simulated threshold crossing applies to three measured noise profiles extrapolated from hours to a season. The Roman release gate remains open.
+
+The Docker run reused `roman-visit-precision-followup` and completed offline with a peak sampled CPU use of 1.003 cores and peak container memory of 125 MiB. Artifacts under `outputs/roman-empirical-transits/` include the report, four trial tables, resource samples, and the SQLite ledger. The ledger passed its integrity check and recorded 64 scoring checkpoints and all four completed comparisons.
+
+## Independent-field coverage check
+
+The independent-field test locks the 0.8–1.5 day search, 1% intrinsic depth, 0.5–2 hour duration range, score threshold of 7.864883824453409, and requirement for at least three usable events. Sample periods and durations log-uniformly and phases uniformly. Report recovery over all scheduled injections and over the evaluable subset, with separate 30–60 and 60–120 minute bins. For false alerts, count each unmodified control star once and report catalog dispositions separately. [Frozen settings and code hashes](roman-short-period-freeze.json)
+
+The offline coverage screen sampled 65,536 periods, phases, and durations across all 18 visit lists in the public commissioning index. It assumed continuous coverage between the first and last listed F146 visit in each execution, padded the end of each window, and assumed all pointings within each field group covered the same star. It also allowed event shoulders to bridge short gaps. Those assumptions give an optimistic estimate of how often three event centers could be observed. Actual detector footprints, discrete sampling, pixel flags, and the need for in-event and bracketing measurements reduce usable coverage. [STScI commissioning index](https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets)
+
+| Field or optimistic combination | 30–60 min dips with three possible centers | 60–120 min dips with three possible centers |
+| --- | ---: | ---: |
+| Galactic Bulge commissioning | 0.00% | 0.00% |
+| M13 | 0.04% | 0.04% |
+| Euclid Deep Field North calibration | 3.17% | 3.15% |
+| NGC 6811 calibration | 17.40% | 18.23% |
+| Kepler tiling plus NGC 6811 calibration | 57.14% | 57.42% |
+| LMC plus LMC calibration | 12.00% | 12.08% |
+
+The most generous independent combination reaches 57.28% across all durations, below the 80% gate even with perfect detection at every covered phase. The coverage screen did not score any native-pixel injections or search control stars, so real recovery and false-alert rates remain unmeasured. STScI lists February 12 through April 24, 2027 as the planned first high-cadence Galactic Bulge season, subject to scheduling changes. [STScI observing schedule](https://roman-docs.stsci.edu/roman-community-defined-surveys/roman-observations-in-the-first-two-years-of-science-operations)
+
+The live MAST WFI01/F146 science-category query returned no rows. The bulk commissioning query and the commissioning query filtered to dates after December 1 timed out. The quantitative coverage result therefore applies to the published A–R commissioning index, with the live query response archived alongside those inputs.
+
+Reproduce from the repository root using the saved official visit lists under `outputs/roman-independent-transits/metadata/`. Live output stays under `tmp/`.
+
+```bash
+work="$PWD/tmp/roman-independent-transits/coverage-recheck"
+mkdir -p "$work"
+docker run --rm --network none --cpus 1.5 --memory 2g --memory-swap 2g \
+  -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 -e TMPDIR=/output \
+  --mount "type=bind,source=$PWD/outputs/roman-independent-transits/metadata,target=/metadata,readonly" \
+  --mount "type=bind,source=$work,target=/output" \
+  --mount "type=bind,source=$PWD/docs/roman-short-period-freeze.json,target=/freeze.json,readonly" \
+  --mount "type=bind,source=$PWD/outputs/roman-repeated-transits/benchmark/frozen_calibration.json,target=/calibration.json,readonly" \
+  --mount "type=bind,source=$PWD/src/roman_repeated_transits.py,target=/app/src/roman_repeated_transits.py,readonly" \
+  --mount "type=bind,source=$PWD/src/roman_repeat_coverage.py,target=/app/src/roman_repeat_coverage.py,readonly" \
+  --entrypoint python roman-visit-precision-followup /app/src/roman_repeat_coverage.py
+sqlite3 -readonly "$work/progress.sqlite3" 'PRAGMA integrity_check; SELECT job,status FROM runs;'
+```
+
+## Kepler and NGC 6811 native-pixel follow-up
+
+The follow-up runs the frozen search on overlapping pointings from Kepler tiling program 1087 and ice-characterization program 1043. It ranks sampled sky positions by the number of NGC 6811 exposures, then by the number of Kepler exposures, and uses detector-edge clearance as the tie-breaker. Nominal geometry comes from the Roman aperture file. Actual Level 2 WCS metadata must verify the 600 × 600 patch. The chosen center was RA 294.630589°, Dec +46.327289° (ICRS). The archive selection contains four tiling exposures from two visits and 80 calibration exposures from 20 visits. [Kepler commissioning observations](https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets/image-mosaics-datasets) · [NGC 6811 calibration observations](https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets/deep-imaging-and-spectroscopy-datasets)
+
+Reserve a late NGC 6811 visit for target qualification. Select isolated stars using the existing 0.7% formal precision requirement and use disjoint ePSF training, reference ensemble, and evaluation stars. Fit fixed 4.25-pixel apertures in the native detector coordinates. For each affected science exposure, subtract an exposure-integrated 1% source model from unflagged pixels and extract a new aperture measurement. Use up to 24 targets for 400 scheduled periods, phases, and durations. Keep coverage failures in the all-trial denominator. Search each qualified unmodified control once. The earlier simulated benchmark used 66 s search templates, which stay frozen. Native injections and the coverage diagnostic use each exposure's measured integration time.
+
+Reuse the existing image. Save the versioned Roman aperture file in the work directory and run acquisition before offline analysis.
+
+```bash
+work="$PWD/tmp/kepler-transits"
+mkdir -p "$work/metadata" "$work/cutouts" "$work/run"
+curl -fsSL https://raw.githubusercontent.com/spacetelescope/pysiaf/4c8706694248f2f1a480d6ea0f292b221300806e/pysiaf/prd_data/Roman/PRDOPSRSOC-016/roman_siaf.xml \
+  -o "$work/metadata/roman_siaf.xml"
+limits=(--init --cpus 1.5 --memory 2g --memory-swap 2g
+  -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1)
+docker run --rm "${limits[@]}" -e TMPDIR=/data \
+  --mount "type=bind,source=$PWD/outputs/roman-independent-transits/metadata,target=/metadata,readonly" \
+  --mount "type=bind,source=$work/metadata/roman_siaf.xml,target=/siaf.xml,readonly" \
+  --mount "type=bind,source=$work/cutouts,target=/data" \
+  --mount "type=bind,source=$work/run,target=/logs" \
+  --mount "type=bind,source=$PWD/src/kepler_overlap_cutouts.py,target=/app/src/kepler_overlap_cutouts.py,readonly" \
+  --entrypoint python roman-visit-precision-followup /app/src/kepler_overlap_cutouts.py
+docker run --rm "${limits[@]}" --network none -e TMPDIR=/output \
+  --mount "type=bind,source=$work/cutouts,target=/data,readonly" \
+  --mount "type=bind,source=$work/run,target=/output" \
+  --mount "type=bind,source=$PWD/docs/roman-short-period-freeze.json,target=/freeze.json,readonly" \
+  --mount "type=bind,source=$PWD/outputs/roman-repeated-transits/benchmark/frozen_calibration.json,target=/calibration.json,readonly" \
+  --mount "type=bind,source=$PWD/src/roman_repeated_transits.py,target=/app/src/roman_repeated_transits.py,readonly" \
+  --mount "type=bind,source=$PWD/src/kepler_native_transits.py,target=/app/src/kepler_native_transits.py,readonly" \
+  --entrypoint python roman-visit-precision-followup /app/src/kepler_native_transits.py
+sqlite3 -readonly "$work/run/progress.sqlite3" 'PRAGMA integrity_check; SELECT job,status FROM runs;'
+```
+
+### Verified Kepler overlap results
+
+The final manifest verified 83 cutouts, comprising 80 NGC 6811 calibration exposures and three Kepler tiling exposures. One tiling exposure shifted away from the patch. Its WCS and a check of alternate detector locations ruled out a usable replacement. Four NGC 6811 exposures were reserved for qualification. The remaining 79 span 59.41 days, but only two observing windows have the five exposures needed to bracket even one transit. The frozen search requires three usable events per trial.
+
+| Injected duration | Recovered / all scheduled | Recovered / usable | Trials with modified native pixels |
+| --- | ---: | ---: | ---: |
+| 30–60 minutes | 0/201 | — (0 usable) | 41 |
+| 60–120 minutes | 0/199 | — (0 usable) | 67 |
+| All durations | 0/400 | — (0 usable) | 108 |
+
+Two stars met the qualification criterion. The injection loop modified native pixels for 290 exposure–trial pairs. The median aperture change matched the requested flux change. None of the drawn ephemerides produced a complete event with both shoulders and the minimum in-transit overlap. Neither unmodified control triggered an alert or had a viable fitted candidate. With only two controls, the one-sided 95% false-alert upper bound is 77.6%. This field tests implementation and the effect of sparse coverage. The 80% recovery gate remains open for a densely sampled Roman field.
+
+The run used the existing `roman-visit-precision-followup` image. Acquisition and offline analysis stayed within 1.5 CPUs and 2 GiB of memory, and the archived SQLite ledger includes the excluded product and the resumed acquisition. The manifest and inputs are in `data/kepler-ngc6811/`. The verified report, per-trial and control tables, resource samples, and stage logs are in `outputs/roman-kepler-transits/`.

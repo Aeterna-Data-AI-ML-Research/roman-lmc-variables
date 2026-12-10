@@ -24,12 +24,11 @@ def mad(values):
     return float(1.4826 * np.median(abs(values - np.median(values))))
 
 
-def aperture(frame, center, model, radius):
-    image, error, _, mask, _ = frame
+def aperture_geometry(shape, center, radius):
     x,y = center
     ix,iy = np.rint(center).astype(int)
-    if not (11 <= ix < image.shape[1]-11 and 11 <= iy < image.shape[0]-11):
-        return np.full(3,np.nan)
+    if not (11 <= ix < shape[1]-11 and 11 <= iy < shape[0]-11):
+        return None
     region = np.s_[iy-10:iy+11,ix-10:ix+11]
     yy,xx = np.mgrid[region]
     dx,dy = xx-x,yy-y
@@ -38,7 +37,20 @@ def aperture(frame, center, model, radius):
     offsets = (np.arange(5)+.5)/5-.5
     area = (np.hypot(dx[...,None,None]+offsets[:,None],dy[...,None,None]+offsets)
             <= radius).mean(axis=(-1,-2))
+    return region,xx,yy,distance,area
+
+
+def aperture(frame, center, model, radius, *, sky_exclude=None, diagnostics=None):
+    image, error, _, mask, _ = frame
+    stamp = aperture_geometry(image.shape,center,radius)
+    if stamp is None:
+        return np.full(3,np.nan)
+    x,y = center
+    region,xx,yy,distance,area = stamp
+    dx,dy = xx-x,yy-y
     annulus = (distance >= 7) & (distance <= 10) & ~mask[region]
+    if sky_exclude is not None:
+        annulus &= ~sky_exclude
     pixels = image[region]
     if mask[region][area>0].any() or annulus.sum()<30:
         return np.full(3,np.nan)
@@ -53,6 +65,11 @@ def aperture(frame, center, model, radius):
     weights[annulus] = -(area[...,None]*design).sum(axis=(0,1)) @ sky_operator
     use = weights!=0
     flux = weights[use] @ pixels[use]
+    if diagnostics is not None:
+        active = area>0
+        gross = float(area[active] @ pixels[active])
+        diagnostics.update(gross_flux=gross, sky_subtraction=gross-float(flux),
+                           aperture_area=float(area.sum()),sky_samples=int(annulus.sum()))
     truth = np.maximum(model.evaluate(xx,yy,1.,x,y),0.)
     total = truth.sum()
     if flux<=0 or total<=0 or not np.isfinite(flux):

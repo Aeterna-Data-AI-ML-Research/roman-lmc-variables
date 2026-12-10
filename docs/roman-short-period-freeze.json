@@ -1,0 +1,23 @@
+{
+  "name": "Roman F146 short-period independent-field benchmark",
+  "frozen_on": "2026-12-10",
+  "search_source_sha256": "ddcef897def44cb277e2b6b77e4d04d263561e338588773b12cd468e32925984",
+  "calibration_sha256": "274ce87abbd90edf6b5101e36b4d8457a7467939b66e7b21624a48095d8790a3",
+  "calibration_arm": "isolated_precision",
+  "score_threshold": 7.864883824453409,
+  "filter": "F146",
+  "product_level": 2,
+  "period_days": [0.8, 1.5],
+  "injected_depth": 0.01,
+  "injected_duration_hours": [0.5, 2.0],
+  "duration_report_bins_hours": [[0.5, 1.0], [1.0, 2.0]],
+  "trial_distribution": "Log-uniform period and duration, uniform phase. Keep every scheduled injection in the overall denominator.",
+  "minimum_usable_events": 3,
+  "coverage_rule": "Each event needs two points on each shoulder within 1.5 durations of center and at least 0.75 in-transit visits weighted by exposure overlap.",
+  "recovery_rule": "Require the frozen score and physical vetting, period error below 1% and at least 80% of input event centers within half an injected duration.",
+  "physical_veto": "Veto a secondary or odd-even depth difference at four sigma when it reaches 25% of the primary depth.",
+  "selection": "Independent sky footprint, isolated targets, formal uncertainty at most 0.7% from separate qualification data.",
+  "release_recovery_minimum": 0.8,
+  "release_false_alert_upper_95_maximum": 0.01,
+  "false_alert_denominator": "Search one unmodified light curve per independent control star. Report raw alerts, catalog dispositions and the one-sided 95% upper bound separately."
+}

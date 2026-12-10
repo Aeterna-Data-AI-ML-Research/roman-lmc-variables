@@ -49,6 +49,7 @@ class Profile:
     white: float
     red: float
     throughput: float
+    missing_fraction: float | None = None
 
 
 def sha(path):
@@ -94,7 +95,10 @@ def simulate(profile, rng, gain, binary=False, *, period_range=PERIOD):
     noise = rng.normal(0, white, len(t)) + lfilter([1.], [1., -RED_PHI], innovations,
                                                  zi=[rng.normal(0, red * RED_PHI)])[0]
     # These are scenarios, since the commissioning sequence is not a full season.
-    keep = rng.random(len(t)) >= (.08 if profile.kind == 'isolated' else .35)
+    missing = profile.missing_fraction
+    if missing is None:
+        missing = .08 if profile.kind == 'isolated' else .35
+    keep = rng.random(len(t)) >= missing
     gap = rng.uniform(5, SEASON - 6)
     keep &= (t < gap) | (t > gap + .5)
     t, y = t[keep], 1 + noise[keep]
@@ -209,10 +213,11 @@ def trial_model(pool, arm):
     return eligible, NOISE_GAIN if arm == 'precision_improved' else 1.
 
 
-def run_trials(pool, arm, cohort, size, record, binary=False, *, period_range=PERIOD):
+def run_trials(pool, arm, cohort, size, record, binary=False, *, period_range=PERIOD, seed=None):
     eligible, gain = trial_model(pool,arm)
     output = []
-    seed = SHORT_SEED if cohort == 'short_holdout' else SEEDS[cohort]
+    if seed is None:
+        seed = SHORT_SEED if cohort == 'short_holdout' else SEEDS[cohort]
     for i in range(size):
         rng = np.random.default_rng(np.random.SeedSequence([seed, i]))
         profile = eligible[int(rng.integers(len(eligible)))]

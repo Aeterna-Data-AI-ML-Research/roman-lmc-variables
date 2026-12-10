@@ -74,3 +74,27 @@ The extended sequence spans 2.48 hours. On the 36 previously unused visits, the 
 Only star 7792 sustained both measures below 0.7% on the combined evaluation span with either the baseline or frozen aperture. The fixed aperture reduced the residual in the original suspect visit for star 2795 from +1.93% to +1.29%. The baseline comparison ensemble had a median residual near zero after normalization but 1.80% MAD that visit. The evidence identifies a differential excursion and slower offsets, with no single detector or stellar cause established.
 
 All 72 Level 2 checksums match the parent sequence. All three follow-up SQLite databases passed integrity and completion checks. The validation ran offline at the same limits and peaked at 334 MiB working memory and 0.97 sampled CPU cores. The visit-level diagnosis, frozen method, held-out light-curve statistics, and ledgers are in `outputs/roman-visit-precision/longer/`.
+
+## Bright-visit pointing, background, and detector audit
+
+Recheck the same 72 checksum-locked cutouts with the original target IDs. Compare the bright visit's image registration residual, source centroid offset, subpixel position, fitted local sky, raw aperture flux, comparison-ensemble throughput, and pixel DQ footprint against the other visits. Record DQ flags separately in the fractional source aperture and the sky annulus. The cutouts support exposure-level astrometry and Level 2 DQ checks. They cannot establish intra-exposure pointing or exclude detector effects absent from the DQ array. [Roman WFI data quality](https://roman-docs.stsci.edu/data-handbook/wfi-data-levels-and-products/data-quality-information) · [WFI exposure-level calibration issues](https://roman-docs.stsci.edu/roman-news-hub/known-issues/known-issues-for-wfi-exposure-level-data-products)
+
+Compare the frozen 4.25-pixel aperture with a training-only pointing correction, alternate sky fits, and their combination. The pointing correction uses subpixel phase and the tracked-to-fixed centroid offset. The sky tests separately exclude sky pixels within 2.5 pixels of cataloged neighbors, exclude sky pixels adjoining a DQ-flagged pixel, and apply both exclusions. Source-aperture DQ requirements stay fixed. All fits retain the suspect visit when usable. Neither its flux nor the appended visits enter the nuisance fits. Compare both adjacent-visit scatter and RMS against 0.7% using the existing coverage rule. This is a retrospective test on the same field and previous exposures.
+
+Build the updated image and run `/app/src/roman_precision_visit_audit.py --frozen /tuning/precision_followup_frozen.json` with the same capped, offline container settings as the longer-sequence test. Mount the 72 cutouts at `/data`, the archived tuning directory at `/tuning`, and the original archive at `/archive`, all read-only. Stage outputs in `tmp/roman-visit-precision/visit-audit-factors/`.
+
+### Verified audit results
+
+The bright visit's astrometric registration residual was 0.050 pixels, versus a 72-visit median of 0.063 pixels. The patch background was 1.65995 in the calibrated pixel units, nearly equal to the median of 1.65971. The fitted local sky was moderately lower than usual, about 1.5 scaled MADs below its median. Neither the tracked aperture nor the fixed aperture contained DQ-flagged pixels, and their sky rings had no directly flagged pixels. One nearby pixel outside these footprints carried `DO_NOT_USE|TELEGRAPH`. Guarding its surroundings and neighboring sources changed the target's extracted flux at that visit by only 0.0065%, so the shift in the normalized residual is not evidence that the on-target sky fit caused the bright visit. Removing the measured pointing dependence changed the frozen-aperture excess from +1.29% to +1.19%. Neighbor masking reduced it to +0.84% after comparison-star calibration. These checks do not establish a pointing, background, or flagged-pixel cause.
+
+| Method | Stars meeting 0.7% on 36 appended visits | Stars meeting 0.7% across the combined evaluation |
+| --- | ---: | ---: |
+| Earlier tracked 3.5 px | 2 | 1 |
+| Frozen fixed 4.25 px | 2 | 1 |
+| Pointing correction only | 1 | 1 |
+| Neighbor mask in sky annulus | 2 | 1 |
+| DQ margin mask in sky annulus | 2 | 1 |
+| Both sky masks | 1 | 1 |
+| Both sky masks with pointing correction | 0 | 0 |
+
+Counts use both adjacent-visit scatter and RMS. The frozen fixed aperture and each correction had adequate coverage for ten of the twelve selected stars on those evaluation segments. The earlier tracked version covered eleven. The isolated pointing correction improved the combined paired median from 1.33% to 1.19%, while the number of sustained target stars stayed at one. The audit retained the suspect visit when usable, measured all 72 verified cutouts under the original offline limits, and passed SQLite integrity checks. Reports, per-visit audits, and the ledger are archived in `outputs/roman-visit-precision/visit-audit/`.

@@ -43,5 +43,6 @@
 !src/roman_repeated_transits.py
 !src/roman_visit_precision.py
 !src/roman_precision_followup.py
+!src/roman_precision_visit_audit.py
 !config/
 !config/pilot-products.json

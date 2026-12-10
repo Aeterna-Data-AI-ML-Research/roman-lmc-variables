@@ -42,4 +42,5 @@ COPY src/transit_cadence_budget.py ./src/
 COPY src/roman_repeated_transits.py ./src/
 COPY src/roman_visit_precision.py ./src/
 COPY src/roman_precision_followup.py ./src/
+COPY src/roman_precision_visit_audit.py ./src/
 ENTRYPOINT ["python", "/app/src/roman_pilot.py"]
