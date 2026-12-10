@@ -34,7 +34,7 @@ PERIOD_DAYS = (.8, .9, 1., 1.5, 2., 3., 5.)
 
 
 def load_patch(path, name):
-    with asdf.open(path, lazy_load=False) as cutout:
+    with asdf.open(path, lazy_load=True) as cutout:
         patch = cutout['patches'][name]
         values = np.array(patch['data'], dtype=float)
         error = np.array(patch['err'], dtype=float)
@@ -70,13 +70,13 @@ def inventory(data, record, preview):
     return rows, (epochs-epochs[0])/3600 + np.array([r['exposure_seconds'] for r in rows])/7200
 
 
-def reference_catalog(archive, ref, name, record):
+def reference_catalog(archive, ref, name, record, *, patch_origin=None):
     old = existing_products(archive)
     late = sorted([r for r in old.values() if r['block'] == 2], key=lambda r:r['utc'])
     reference_row = late[len(late)//2]
     with datamodels.open(archive/reference_row['path']) as model:
         wcs = model.meta.wcs
-        origin = np.array(PATCHES[name])
+        origin = np.array(PATCHES[name] if patch_origin is None else patch_origin)
         bounds = lmc.common_bounds(origin, ref, [wcs], [{'shape': list(model.data.shape)}])[0]
         frame, _ = lmc.native_frame(model, bounds)
     catalog, detection = sources(frame[0], frame[3], frame[4])
@@ -226,8 +226,8 @@ def extract(data, rows, ref, name, positions, ids, neighbors, pooled, local, tru
         frame, wcs, bounds, sky = load_patch(data/row['cutout'], name)
         centers, catalogue, shift, matches, residual = geometry(frame,bounds,ref,wcs,positions,ids)
         for k,xy in enumerate(centers):
-            flux[0,j,k] = fit_rate(frame,xy,(),pooled,truth,j)
             flux[1,j,k] = fit_rate(frame,xy,(),local,truth,j)
+            flux[0,j,k] = flux[1,j,k] if pooled is local else fit_rate(frame,xy,(),pooled,truth,j)
             flux[2,j,k] = fit_rate(frame,xy,catalogue[neighbors[k]],local,truth,j) if neighbors[k] else flux[1,j,k]
         telemetry.append([shift[0],shift[1],sky,float(frame[3].mean())])
         record('extract_dense_native_flux', 'succeeded', patch=name, visit=row['visit'],
@@ -264,15 +264,15 @@ def calibrated(raw, groups, telemetry):
     return outputs
 
 
-def windows(hours, good, cadence, durations=DURATIONS):
+def windows(hours, good, cadence, durations=DURATIONS, *, baseline_width=1., minimum_in_transit=3):
     centers, widths, weights = [], [], []
     for duration in durations:
         for center in hours[::2]:
             delta = hours-center
             inside = (np.abs(delta) <= duration/2) & good
-            left = (delta < -duration/2) & (delta >= -duration) & good
-            right = (delta > duration/2) & (delta <= duration) & good
-            if (inside.sum() < max(3,.65*duration/cadence)
+            left = (delta < -duration/2) & (delta >= -baseline_width*duration) & good
+            right = (delta > duration/2) & (delta <= baseline_width*duration) & good
+            if (inside.sum() < max(minimum_in_transit,.65*duration/cadence)
                     or min(left.sum(),right.sum()) < max(2,.65*duration/(2*cadence))):
                 continue
             centers.append(center)
@@ -281,7 +281,7 @@ def windows(hours, good, cadence, durations=DURATIONS):
     return np.asarray(centers),np.asarray(widths),np.asarray(weights).reshape((-1,len(hours)))
 
 
-def series(hours, flux, error, cadence):
+def series(hours, flux, error, cadence, **window_options):
     good = np.isfinite(flux) & np.isfinite(error) & (flux > 0) & (error > 0)
     if good.sum() < 8:
         return None
@@ -292,7 +292,7 @@ def series(hours, flux, error, cadence):
     values = np.diff(curve[idx])[pair]
     white = (1.4826*np.median(np.abs(values-np.median(values)))/np.sqrt(2) if len(values) else 0.)
     sigma = np.where(good, np.maximum(error/ref, max(white,1e-6)), 0.)
-    centers, durations, weights = windows(hours,good,cadence)
+    centers, durations, weights = windows(hours,good,cadence,**window_options)
     if not len(weights):
         return None
     formal = np.sqrt(weights**2 @ sigma**2)
@@ -361,8 +361,8 @@ def commissioning_coverage(index):
                                 'three_event_coverage':[row for row in fine if row['three_events_fraction']>0]}}
 
 
-def injection_plan(hours, cadence):
-    centers, durations, _ = windows(hours, np.ones(len(hours), dtype=bool), cadence)
+def injection_plan(hours, cadence, **window_options):
+    centers, durations, _ = windows(hours, np.ones(len(hours), dtype=bool), cadence, **window_options)
     plan = []
     for duration in DURATIONS:
         available = centers[durations == duration]
@@ -371,12 +371,13 @@ def injection_plan(hours, cadence):
     return plan
 
 
-def assess(hours,widths,arrays,groups,ids,n_isolated,baseline_rates,cadence_label):
+def assess(hours,widths,arrays,groups,ids,n_isolated,baseline_rates,cadence_label,*,plan=None,**window_options):
     flux,error,response,operators = arrays
     cadence = float(np.median(np.diff(hours)))
-    all_series = [series(hours,flux[:,i],error[:,i],cadence) for i in range(flux.shape[1])]
+    all_series = [series(hours,flux[:,i],error[:,i],cadence,**window_options) for i in range(flux.shape[1])]
     factors = correction_factors(all_series,groups[3])
-    plan = injection_plan(hours, cadence)
+    if plan is None:
+        plan = injection_plan(hours, cadence, **window_options)
     trials, controls, depths = [], [], []
     for i in groups[-1]:
         item = all_series[i]
@@ -514,8 +515,8 @@ def analyze(data, archive, output, record, preview):
     conclusion = {'decision':'commissioning_validation_only','candidate_search':False,
                   'blind_1pct_recovery_gate': recovered['recovered']/max(1,recovered['scheduled'])>=.8,
                   'alert_bound_gate': metric['alert_upper_95']<.01,
-                  'repeated_transit_gate': span>=2*24*.8,
-                  'reason':'The selected commissioning block cannot demonstrate three events in the 0.8–5 day range'}
+                  'repeated_transit_gate':False,
+                  'reason':'This single-event benchmark does not validate repeated transit recovery in the 0.8–5 day range'}
     report = {'input':'120 real Roman WFI09/F146 Level 2 exposures' if preview is None else 'offline workflow preview',
               'visits':len(rows),'span_hours':span,'first_visit':rows[0]['visit'],'last_visit':rows[-1]['visit'],
               'median_gap_minutes':float(np.median(np.diff(hours))*60),
@@ -527,6 +528,40 @@ def analyze(data, archive, output, record, preview):
     record('record_roman_discovery_gate','succeeded',**conclusion)
 
 
+def survey_window_ablation(data, archive, output, record):
+    """Change only the box-search coverage rule on real decimated light curves."""
+    rows, hours = inventory(data, record, None)
+    old = existing_products(archive)
+    with datamodels.open(archive/old[REFERENCE_VISIT]['path']) as model:
+        ref = model.meta.wcs
+    name = 'holdout'
+    positions, ids, neighbors, groups, n_isolated, _ = reference_catalog(archive,ref,name,record)
+    local, truth = independent_psfs(data,rows,ref,name,positions,ids,groups,record)
+    raw, telemetry = extract(data,rows,ref,name,positions,ids,neighbors,local,local,truth,record)
+    calibrated_set = calibrated(raw,groups,telemetry)
+    rates = np.nanmedian(calibrated_set[1][0],axis=0)
+    take = np.arange(0,len(rows),6)
+    clock = hours[take]
+    exposure = np.array([rows[i]['exposure_seconds'] for i in take])/3600
+    flux, errors, response, _ = calibrated_set[2]
+    wider = {'baseline_width':1.5, 'minimum_in_transit':2}
+    plan = injection_plan(clock, np.median(np.diff(clock)), **wider)
+    results = {}
+    for label, options in (('commissioning', {}), ('wider_baseline', wider)):
+        stats, trials, controls, noise = assess(clock,exposure,(flux[take],errors[take],response[take],None),
+                                              groups,ids,n_isolated,rates,'decimated',plan=plan,**options)
+        for suffix, values in (('trials',trials),('controls',controls),('noise',noise)):
+            if values:
+                csv_output(output/f'{label}_{suffix}.csv',values)
+        results[label] = stats
+        record('compare_survey_windows','succeeded',rule=label,**stats)
+    write_json(output/'roman_survey_window_ablation.json', {
+        'exploratory_same_holdout':True, 'real_visits':len(rows), 'decimated_visits':len(take),
+        'duration_hr_phase_count':{str(d):sum(duration == d for _,duration in plan) for d in DURATIONS},
+        'results':results,
+    })
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--data',type=Path,default=Path('/data'))
@@ -534,12 +569,15 @@ def main():
     parser.add_argument('--output',type=Path,default=Path('/output'))
     parser.add_argument('--visit-index',type=Path)
     parser.add_argument('--coverage-only',action='store_true')
+    parser.add_argument('--survey-window-ablation',action='store_true')
     parser.add_argument('--preview',type=int)
     args=parser.parse_args()
     if args.preview is not None and not 12 <= args.preview < COUNT:
         parser.error('Preview requires between 12 and 119 completed cutouts')
     if args.coverage_only and args.visit_index is None:
         parser.error('--coverage-only requires --visit-index')
+    if args.survey_window_ablation and (args.preview is not None or args.coverage_only):
+        parser.error('--survey-window-ablation needs the locked full sequence')
     signal.signal(signal.SIGTERM,stop)
     with progress_run(args.output/'progress.sqlite3','roman_dense_photometry') as record:
         with resource_log(args.output/'resources.csv',working_set_guard=True) as metrics:
@@ -548,7 +586,9 @@ def main():
                 write_json(args.output/'commissioning_repeated_coverage.json', coverage)
                 record('assess_commissioning_repeated_coverage','succeeded',visits=coverage['visits'],
                        index_sha256=coverage['index_sha256'])
-            if not args.coverage_only:
+            if args.survey_window_ablation:
+                survey_window_ablation(args.data,args.archive,args.output,record)
+            elif not args.coverage_only:
                 analyze(args.data,args.archive,args.output,record,args.preview)
         record('resource_monitor','succeeded',**metrics)
 

@@ -90,3 +90,61 @@ For a failed archive retrieval, inspect the newest SQLite run and `docker logs`.
 On December 10, 2026, acquisition resumed after the earlier container exhausted its retries on visit `0101802001001001103`. The downloader now checksums and reads each download through the same open scratch-file handle. The first retry reached ASDF serialization, which rejected the temporary-file wrapper. The `roman-dense-acquisition-v4` retry passes a supported file object to ASDF and publishes the cutout atomically. A fresh offline container verified the test cutout and its checksum. The science selection and output directories stayed the same.
 
 The corrected retry verified visit `0101802001001001103` and progressed to 45 of 120 visits in SQLite. The saved cutout for that visit matched the recorded SHA-256 independently on the host.
+
+Acquisition later completed all 120 visits and passed SQLite integrity checks. An offline `--preview 104` run began while the final downloads continued, with a separate scratch output directory at `tmp/roman-dense-overnight/preview-104/`. When using this workflow, pass the preview container name as the supervisor’s second argument so the full analysis starts after acquisition succeeds and the preview exits. Both analyses use the original Docker limits and read-only science mounts.
+
+The 104-visit preview selected joint local photometry with common-mode correction on the development patch. Its independent patch recovered zero of 148 evaluable 1% injections out of 720 scheduled. It recovered 1, 48, 135, and 147 of 148 evaluable dips at 2%, 5%, 10%, and 20%. No unmodified light curve triggered among 25 searched controls, giving a one-sided 95% upper alert-rate bound of 11.29%. The preview archive is `outputs/roman-dense-overnight/preview-104/`.
+
+### Verified 120-visit results
+
+The offline run verified all 120 cutout hashes against the manifest, processed both patches, and completed at 11:09 on December 10, 2026 Israel time. The development patch selected local joint PSF photometry for the held-out evaluation. There were 864 scheduled trials at each depth and 206 passed the coverage rule. The same 35 unmodified control stars were searched once, yielding one alert and a one-sided 95% upper bound of 12.85%. The repeat-coverage, 1% sensitivity, and false-alert gates all failed.
+
+| Injected depth | Recovered | Of 206 evaluable | Of 864 scheduled |
+| --- | ---: | ---: | ---: |
+| 1% | 1 | 0.49% | 0.12% |
+| 2% | 34 | 16.5% | 3.94% |
+| 5% | 146 | 70.9% | 16.9% |
+| 10% | 196 | 95.1% | 22.7% |
+| 20% | 206 | 100% | 23.8% |
+
+Coverage was 170 of 216 scheduled trials for isolated stars and 36 of 648 for blends. The main comparison on isolated stars reduced median one-hour depth scatter from 1.22% with the transferred pooled PSF to 0.59% with local joint fitting. Decimating the joint-fit light curves to 11.91 minutes raised the scatter to 1.69%. Common-mode correction recovered five 1% trials on the same holdout, with zero control alerts. Treat that arm as exploratory since the development patch selected the uncorrected joint fit.
+
+Acquisition and analysis databases passed integrity checks. The analysis peaked at 349 MiB working memory and 0.97 CPU cores. The full report, per-trial tables, and SQLite logs are in `outputs/roman-dense-overnight/`.
+
+## Prepare a repeated-transit search for the Bulge survey
+
+The follow-up includes a blind joint search on simulated seasons and real cadence-matched reference controls. [Repeated-transit search benchmark](ROMAN_REPEATED_TRANSIT_SEARCH.md)
+
+Use the 120-visit LMC dataset to validate photometry, injection response, and coverage accounting. Use the Galactic Bulge survey for a periodic search once an independent light-curve sample contains repeated events. The planned high-cadence season includes about 70.5 days of F146 observations with nominal visits every 12.1 minutes. Retrieve the actual timestamps and exposure quality to simulate the survey window before evaluating recovery. [STScI survey implementation](https://roman-docs.stsci.edu/roman-community-defined-surveys/galactic-bulge-time-domain-survey)
+
+1. Build a weighted phase-folded search that combines event statistics at a common period and epoch. Fit time-integrated transit shapes and jointly marginalize the local baseline. Allow undersampled events to contribute to the combined statistic without requiring each one to trigger independently. Use time shifts or block-resampled controls to calibrate the false-alert threshold after the period and duration search. [Wilson et al. transit detection model](https://arxiv.org/html/2305.16204v2)
+2. Start the first survey release on low-crowding stars selected by out-of-transit precision and dilution. Compare the custom extraction with unaveraged MSOS light curves when available. For blends, log which DQ flags, neighbor fits, and missing baselines remove each epoch. Test new masks and fit rules on development stars, then evaluate magnitude- and crowding-stratified injections on independent fields. Keep failed-coverage trials in the completeness denominator. [MSOS photometry catalogs](https://roman-docs.ipac.caltech.edu/data-handbook/roman-wfi-data-pipelines/galactic-bulge-survey-pipelines/msos-photometry-pipelines) · [WFI calibration issues](https://roman-docs.stsci.edu/roman-news-hub/known-issues/known-issues-for-wfi-exposure-level-data-products)
+3. Freeze the candidate search before opening the independent field. Require at least 80% blind recovery for the declared 1% search population and a one-sided 95% false-alert bound below 1%. Verify known transiting systems that overlap the survey footprint. Use cataloged binaries, difference-stamp centroid localization, odd/even depths, and secondary eclipses as rejection controls. Use independent color or follow-up photometry to validate a new candidate when feasible. [OGLE Bulge comparison sample](https://arxiv.org/abs/2311.07647) · [Crowded-field false-positive discrimination](https://arxiv.org/abs/2306.10210)
+
+The `transit_cadence_budget.py --dense` mode consumes the frozen benchmark JSON and trial CSVs. It computes idealized seasonal phase coverage and projects repeats from each star’s median measured 1% signal-to-noise gain, using an 8-sigma planning scenario and independent or weakly correlated errors. This is a fixed-ephemeris projection conditional on stars with evaluable windows. It does not establish a blind threshold, estimate a Galactic Bulge yield, or validate actual repeated transits.
+
+At 11.91-minute decimated cadence, the median projected requirement among 11 isolated stars was 390 complete one-hour events for 80% power under independent Gaussian event noise. The corresponding native-cadence estimate was 55 events. A gap-free 70.5-day season can cover about 35 repeats for a two-day period. Holding the event model and threshold fixed, reaching the median projection in those 35 events needs about 3.3 times the measured median per-event signal-to-noise at decimated cadence. None of the 11 stars reached the one-hour sensitivity target at 70 repeats in the independent-noise scenario. The calculation is local to the tested LMC sample. The results are archived in `outputs/roman-dense-overnight/survey-projection/`.
+
+The ideal survey window admitted a median of zero 30-minute events under the commissioning rule. For a two-day period, the wider baseline and two-sample minimum admitted a median of 35 events per season. For a five-day period it admitted a median of 14. These are cadence calculations with no gaps or pixel losses.
+
+The exploratory `roman_dense_photometry.py --survey-window-ablation` mode compares the original rule with a wider out-of-transit baseline and a two-sample in-transit minimum. Both searches use the same 20 decimated exposures, fitted photometry, injection positions, and threshold. This tests whether the proposed scheduling gain survives the real masks and noise. Reusing the existing holdout for this diagnostic means a candidate-release comparison still needs an independent field.
+
+On 672 scheduled trials per depth, the wider rule raised evaluable coverage from 91 to 184, including 64 additional 30-minute trials, and increased searched controls from 22 to 29. Neither arm recovered a 1% dip or raised an unmodified alert. Across the 91 trials shared by both arms, 10% recovery fell from 56 to 42 with the wider rule. Across all scheduled trials, 10% recovery rose from 56 to 71 because the new rule evaluated additional phases. Keep the original rule as the commissioning reference. For the survey, test a periodic likelihood that accounts for uncertainty in the out-of-transit baseline and weights each event by its information. The exploratory output and verified SQLite stages are in `outputs/roman-dense-overnight/survey-window-ablation/`.
+
+After rebuilding the image and archiving the 120-visit benchmark, run both follow-ups from the repository root.
+
+```bash
+work="$PWD/tmp/roman-dense-overnight"
+mkdir -p "$work/survey-budget-final" "$work/survey-window-ablation"
+limits=(--network none --cpus 1.5 --memory 2g --memory-swap 2g
+  -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 -e TMPDIR=/output)
+docker run --rm "${limits[@]}" \
+  --mount "type=bind,source=$PWD/outputs/roman-dense-overnight,target=/input,readonly" \
+  --mount "type=bind,source=$work/survey-budget-final,target=/output" \
+  --entrypoint python roman-dense-analysis /app/src/transit_cadence_budget.py --dense
+docker run --rm "${limits[@]}" \
+  --mount "type=bind,source=$PWD/data,target=/archive,readonly" \
+  --mount "type=bind,source=$PWD/data/roman-dense-lmc,target=/data,readonly" \
+  --mount "type=bind,source=$work/survey-window-ablation,target=/output" \
+  --entrypoint python roman-dense-analysis /app/src/roman_dense_photometry.py --survey-window-ablation
+```

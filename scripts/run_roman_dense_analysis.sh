@@ -3,6 +3,7 @@
 set -euo pipefail
 
 acquisition="${1:-roman-dense-acquisition-v2}"
+preview="${2:-}"
 work="$PWD/tmp/roman-dense-overnight"
 frames="$PWD/data/roman-dense-lmc"
 results="$PWD/outputs/roman-dense-overnight"
@@ -11,13 +12,13 @@ export COPYFILE_DISABLE=1
 mkdir -p "$work/analysis" "$results"
 
 while :; do
-  if ! status="$(docker inspect --format '{{.State.Status}}' "$acquisition")"; then
+  if ! status="$(docker container inspect --format '{{.State.Status}}' "$acquisition")"; then
     printf 'Docker status temporarily unavailable at %s UTC\n' "$(date -u '+%Y-%m-%d %H:%M:%S')"
     sleep 30
     continue
   fi
   if [[ "$status" == exited || "$status" == dead ]]; then
-    if code="$(docker inspect --format '{{.State.ExitCode}}' "$acquisition")"; then
+    if code="$(docker container inspect --format '{{.State.ExitCode}}' "$acquisition")"; then
       if [[ "$code" != 0 ]]; then
         printf 'Roman acquisition exited with code %s\n' "$code" >&2
         exit "$code"
@@ -28,11 +29,20 @@ while :; do
   sleep 15
 done
 
+if [[ -n "$preview" ]]; then
+  while :; do
+    if state="$(docker container inspect --format '{{.State.Status}}' "$preview")"; then
+      [[ "$state" == exited || "$state" == dead ]] && break
+    fi
+    sleep 15
+  done
+fi
+
 printf 'Starting offline dense Roman analysis at %s UTC\n' "$(date -u '+%Y-%m-%d %H:%M:%S')"
 limits=(--cpus=1.5 --memory=2g --memory-swap=2g -e OMP_NUM_THREADS=1
   -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 -e TMPDIR=/output)
 analysis=roman-dense-analysis
-while ! docker inspect "$analysis" >/dev/null 2>&1; do
+while ! docker container inspect "$analysis" >/dev/null 2>&1; do
   if docker run -d --restart on-failure:2 --name "$analysis" "${limits[@]}" --network none \
       --mount "type=bind,source=$PWD/data,target=/archive,readonly" \
       --mount "type=bind,source=$frames,target=/data,readonly" \
@@ -44,7 +54,7 @@ while ! docker inspect "$analysis" >/dev/null 2>&1; do
 done
 
 while :; do
-  if state="$(docker inspect --format '{{.State.Status}} {{.State.ExitCode}}' "$analysis")"; then
+  if state="$(docker container inspect --format '{{.State.Status}} {{.State.ExitCode}}' "$analysis")"; then
     read -r status code <<< "$state"
     if [[ "$status" == exited || "$status" == dead ]]; then
       docker logs --tail 30 "$analysis" || true

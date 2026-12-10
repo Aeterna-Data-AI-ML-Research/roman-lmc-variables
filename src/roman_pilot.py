@@ -3,7 +3,6 @@
 import argparse
 import hashlib
 import json
-import shutil
 import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -75,11 +74,17 @@ def copy_product(url, staged):
 def stream_product(url, output):
     try:
         with urlopen(url, timeout=50) as response:
+            advertised_bytes = response.getheader('Content-Length')
             header = response.read(5)
             if header != b'#ASDF':
                 raise ValueError('Download response does not start with an ASDF header')
             output.write(header)
-            shutil.copyfileobj(response, output)
+            received_bytes = len(header)
+            while chunk := response.read(1024 * 1024):
+                output.write(chunk)
+                received_bytes += len(chunk)
+            if advertised_bytes is not None and received_bytes != int(advertised_bytes):
+                raise OSError(f'Incomplete ASDF transfer: received {received_bytes} of {advertised_bytes} bytes')
     except HTTPError as exc:
         host = urlsplit(exc.url).hostname
         with exc:

@@ -39,4 +39,7 @@ COPY src/tess_alert_vetting.py ./src/
 COPY src/tess_disposition.py ./src/
 COPY src/tess_candidate_search.py ./src/
 COPY src/transit_cadence_budget.py ./src/
+COPY src/roman_repeated_transits.py ./src/
+COPY src/roman_visit_precision.py ./src/
+COPY src/roman_precision_followup.py ./src/
 ENTRYPOINT ["python", "/app/src/roman_pilot.py"]

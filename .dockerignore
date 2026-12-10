@@ -40,5 +40,8 @@
 !src/tess_disposition.py
 !src/tess_candidate_search.py
 !src/transit_cadence_budget.py
+!src/roman_repeated_transits.py
+!src/roman_visit_precision.py
+!src/roman_precision_followup.py
 !config/
 !config/pilot-products.json
