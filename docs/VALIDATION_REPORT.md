@@ -66,7 +66,7 @@ The table counts detections assigned only to the injected star. Three pairs were
 
 ## Reproducibility and logs
 
-The [README](../README.md#validate-the-33-visit-candidate) gives the commands. Both validation scripts ran in Docker with 1.5 CPU cores, 2 GiB RAM and swap disabled. The pixel model and injection run used `--network none`, with the real inputs and archived photometry mounted read-only. The rebuilt image also passed the original `--verify-only` check offline for all three pilot files. The first pixel-validation attempt failed while encoding NumPy source IDs as JSON for a SQLite checkpoint. Converting the IDs to Python integers fixed the failure. The run history preserves that attempt.
+The [README](PROJECT_GUIDE.md#validate-the-33-visit-candidate) gives the commands. Both validation scripts ran in Docker with 1.5 CPU cores, 2 GiB RAM and swap disabled. The pixel model and injection run used `--network none`, with the real inputs and archived photometry mounted read-only. The rebuilt image also passed the original `--verify-only` check offline for all three pilot files. The first pixel-validation attempt failed while encoding NumPy source IDs as JSON for a SQLite checkpoint. Converting the IDs to Python integers fixed the failure. The run history preserves that attempt.
 
 All 33 exposure files passed the manifest SHA-256 check. Both validation SQLite databases passed `PRAGMA integrity_check`. Real validation run 4 logged all 33 visits and four pixel hypotheses. Its 480 resource samples showed a peak of 1.00 CPU cores, 441 MiB of working memory, and 1,264 MiB including inactive cache. Simulation run 2 logged all seven blend sites and 1,008 trials.
 

@@ -51,7 +51,7 @@ The initial plus-or-minus four-pixel search placed its strongest component at th
 
 ## Reproduction
 
-The [README](../README.md#diagnose-the-12721252-blend) gives the Docker command. It uses 1.5 cores, 2 GiB of memory, no swap, one numerical thread, and networking disabled. The 45 images and archived fits are mounted read-only.
+The [README](PROJECT_GUIDE.md#diagnose-the-12721252-blend) gives the Docker command. It uses 1.5 cores, 2 GiB of memory, no swap, one numerical thread, and networking disabled. The 45 images and archived fits are mounted read-only.
 
 The new outputs are under `outputs/lmc-blend-diagnostics/`. The residual-search grids and per-epoch pair measurements are CSV files. The summary JSON records frozen parameters and model comparisons. A second offline run of the script with `--review-only` writes `neighbor_veto_review.json` from the saved pair measurements and logs the original blend-veto checks.
 

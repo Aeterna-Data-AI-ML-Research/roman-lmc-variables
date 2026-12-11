@@ -4,7 +4,7 @@
 
 **Proposed author and dataset creator** Moran Zavdi.
 
-The [RNAAS draft](RNAAS_LMC_SOURCE_1272_DRAFT.md) presents the result as a localized candidate variable in Roman commissioning images. The available catalog search and detector fits leave its astrophysical class and period open. The manuscript includes the Roman and catalogue acknowledgments and an AI-use disclosure for author review. The AAS requires authors to verify assisted text and results and disclose the tool and its uses. The submission portal requires an author account, affiliation and correspondence details, and an author-reviewed manuscript. [AAS preparation](https://journals.aas.org/research-note-preparation-guidelines) · [AAS disclosure policy](https://journals.aas.org/author-llm-guidelines) · [Submission portal](https://journals.aas.org/submission/)
+The [RNAAS draft](RNAAS_DRAFT.md) presents the result as a localized candidate variable in Roman commissioning images. The available catalog search and detector fits leave its astrophysical class and period open. The manuscript includes the Roman and catalogue acknowledgments and an AI-use disclosure for author review. The AAS requires authors to verify assisted text and results and disclose the tool and its uses. The submission portal requires an author account, affiliation and correspondence details, and an author-reviewed manuscript. [AAS preparation](https://journals.aas.org/research-note-preparation-guidelines) · [AAS disclosure policy](https://journals.aas.org/author-llm-guidelines) · [Submission portal](https://journals.aas.org/submission/)
 
 ## Recreate the data supplement
 
@@ -28,7 +28,7 @@ The export checks the 45 parent SHA-256 digests. It writes native pixels, uncert
 
 Use the verified dataset ZIP and the separate Zenodo metadata draft in `outputs/roman-1272-release/`. The requested dataset license is CC BY 4.0. In an authenticated Zenodo draft, upload the ZIP, verify creator and license metadata, and reserve the record DOI. Cite that DOI in the manuscript. When the author has completed review, the dataset may be published and the paper submitted to RNAAS. The AAS Zenodo community accepts related datasets once a submission identifier or published article DOI is available. [Zenodo deposit workflow](https://help.zenodo.org/docs/deposit/create-new-upload/) · [DOI reservation](https://help.zenodo.org/docs/deposit/describe-records/reserve-doi/) · [AAS community policy](https://zenodo.org/communities/aas/curation-policy)
 
-The [Nexus technical justification](ROMAN_NEXUS_ALLOCATION_DRAFT.md) gives pilot sizing, verification and scaling criteria. Use the signed-in team account to confirm the team balance and working storage or to submit a new team request. [MyST team management](https://roman-docs.stsci.edu/data-handbook/roman-research-nexus/accounts-and-credit-allocations)
+The [Nexus technical justification](../../../ROMAN_NEXUS_ALLOCATION_DRAFT.md) gives pilot sizing, verification and scaling criteria. Use the signed-in team account to confirm the team balance and working storage or to submit a new team request. [MyST team management](https://roman-docs.stsci.edu/data-handbook/roman-research-nexus/accounts-and-credit-allocations)
 
 ## Manual submission register
 

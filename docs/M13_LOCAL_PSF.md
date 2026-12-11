@@ -32,6 +32,6 @@ The transferred fit reproduces the previous outer-patch residuals and quality co
 
 ## Reproduction
 
-Use the [offline Docker command](../README.md#train-the-focus-aware-psf-on-the-outer-m13-patch) with the existing 1.5-core and 2 GiB limits. The input mounts are read-only. The main SQLite history and paired held-out scores are in `outputs/m13-local-psf/`. The paired recovery tables and their two SQLite logs are in `data/simulation/m13-local-psf/`.
+Use the [offline Docker command](PROJECT_GUIDE.md#train-the-focus-aware-psf-on-the-outer-m13-patch) with the existing 1.5-core and 2 GiB limits. The input mounts are read-only. The main SQLite history and paired held-out scores are in `outputs/m13-local-psf/`. The paired recovery tables and their two SQLite logs are in `data/simulation/m13-local-psf/`.
 
 The real log records all 12 exposure reads and 24 fits. Both simulation logs record 2,880 trials. All three SQLite databases passed integrity checks. The run peaked at 1.00 CPU core and 447 MiB working memory.

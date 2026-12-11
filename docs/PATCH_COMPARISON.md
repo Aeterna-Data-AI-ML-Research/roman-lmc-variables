@@ -41,7 +41,7 @@ The complete quiet-and-eligible subset consists of 11 matched pairs. At 30% ampl
 
 ## Reproduction
 
-Use the [offline Docker command](../README.md#compare-a-disjoint-wfi09-patch). It uses 1.5 cores, 2 GiB memory, no swap, and one numerical thread. No new exposures are required. The real data and simulation outputs have separate mounts and databases.
+Use the [offline Docker command](PROJECT_GUIDE.md#compare-a-disjoint-wfi09-patch). It uses 1.5 cores, 2 GiB memory, no swap, and one numerical thread. No new exposures are required. The real data and simulation outputs have separate mounts and databases.
 
 Real run 2 logged all 45 visits, and the two simulation runs logged 24 sites and 3,456 trials each. All three SQLite databases passed integrity checks. Peak CPU usage was 1.00 core and peak working memory was 521 MiB. The first attempt stopped when a local stamp had no usable core pixels to score. Run 2 treated those measurements as missing and recorded missing-stamp counts by visit.
 

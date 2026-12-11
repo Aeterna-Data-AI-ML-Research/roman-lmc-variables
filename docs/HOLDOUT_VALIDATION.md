@@ -42,7 +42,7 @@ Allowing only 1272 to vary reduced prediction error by 8.1% and 2.4% compared wi
 
 ## Reproduction
 
-Use the [capped Docker commands](../README.md#test-source-1272-on-unused-visits). Download and analysis share `outputs/lmc-holdout/progress.sqlite3`. The analysis container reads the data and original photometry with read-only mounts and no networking. It verifies all 12 checksums before fitting. The original 33-visit data and results stay in their original directories.
+Use the [capped Docker commands](PROJECT_GUIDE.md#test-source-1272-on-unused-visits). Download and analysis share `outputs/lmc-holdout/progress.sqlite3`. The analysis container reads the data and original photometry with read-only mounts and no networking. It verifies all 12 checksums before fitting. The original 33-visit data and results stay in their original directories.
 
 SQLite recorded 12 verified downloads and 12 successful offline joint fits and passed its integrity check. The fit produced 24 pair measurements and 240 held-out score records. Peak CPU usage was 1.01 cores in the downloader and 1.00 core in the fit. Peak working memory was 504 MiB and 404 MiB, respectively. The fit approached the 2 GiB limit including reclaimable cache.
 

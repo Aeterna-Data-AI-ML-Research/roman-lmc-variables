@@ -23,9 +23,9 @@ A 2-arcsec positional match found no entry in the queried OGLE-IV class catalogs
 
 ## Exploratory multiband follow-up
 
-Dataset Q program 1006 covers this scene in eight filters. I fit source 1272 and neighbor 1252 simultaneously in one verified native-pixel cutout per filter. In the F213 exposure on November 9, 2026 at 13:07:43 UTC, the target measured 1.60 ± 0.31 μJy (AB 23.39 ± 0.21), with reduced χ² of 2.86. The uncertainty includes propagated pixel errors, fit residuals, the change between two disjoint local PSF training groups, and the delivered flux conversion uncertainty. The other seven bands exceed the provisional scene residual threshold in both tested dithers. A multiband color or classification requires better scene fits and an assessment of non-simultaneous variability. [Dataset Q follow-up](ROMAN_LMC_ACTIVE_DISCOVERY_RUN.md#source-1272-in-dataset-q)
+Dataset Q program 1006 covers this scene in eight filters. I fit source 1272 and neighbor 1252 simultaneously in one verified native-pixel cutout per filter. In the F213 exposure on November 9, 2026 at 13:07:43 UTC, the target measured 1.60 ± 0.31 μJy (AB 23.39 ± 0.21), with reduced χ² of 2.86. The uncertainty includes propagated pixel errors, fit residuals, the change between two disjoint local PSF training groups, and the delivered flux conversion uncertainty. The other seven bands exceed the provisional scene residual threshold in both tested dithers. A multiband color or classification requires better scene fits and an assessment of non-simultaneous variability. [Dataset Q follow-up](../../../ROMAN_LMC_ACTIVE_DISCOVERY_RUN.md#source-1272-in-dataset-q)
 
-A subsequent neighbor-subtracted 3-pixel aperture analysis using a held-out PSF-core uncertainty floor measured F087, F106, F129, F146, F158, and F184 above 3σ. F213 fell below 3σ in the aperture analysis at 1.27 ± 0.43 μJy. The preliminary F106−F158 color is −0.27 ± 0.46 AB mag from observations separated by approximately 8.6 hours. The color uncertainty excludes intrinsic variability between the observations, and the classification remains open. [Aperture follow-up](ROMAN_LMC_OFFLINE_REFINEMENT.md#source-1272-colors)
+A subsequent neighbor-subtracted 3-pixel aperture analysis using a held-out PSF-core uncertainty floor measured F087, F106, F129, F146, F158, and F184 above 3σ. F213 fell below 3σ in the aperture analysis at 1.27 ± 0.43 μJy. The preliminary F106−F158 color is −0.27 ± 0.46 AB mag from observations separated by approximately 8.6 hours. The color uncertainty excludes intrinsic variability between the observations, and the classification remains open. [Aperture follow-up](../../../ROMAN_LMC_OFFLINE_REFINEMENT.md#source-1272-colors)
 
 ## Data and references
 
@@ -42,7 +42,7 @@ OpenAI Codex assisted with analysis code, preparation of the data supplement, an
 - [Gaia DR3 variability tables](https://vizier.cds.unistra.fr/local//viz-bin/VizieR-3?-source=I%2F358)
 - [MACHO variable-star catalog](https://cdsarc.cds.unistra.fr/viz-bin/cat/II/247)
 - [Kim et al. 2014, EROS-2 periodic variables](https://arxiv.org/abs/1403.6131)
-- [Initial crowded-field validation](VALIDATION_REPORT.md)
-- [Unused-visit test](HOLDOUT_VALIDATION.md)
-- [Neighbor and residual analysis](BLEND_DIAGNOSIS.md)
+- [Initial crowded-field validation](../../../VALIDATION_REPORT.md)
+- [Unused-visit test](../../../HOLDOUT_VALIDATION.md)
+- [Neighbor and residual analysis](../../../BLEND_DIAGNOSIS.md)
 - [Reproduction repository](https://github.com/Aeterna-Data-AI-ML-Research/roman-lmc-variables)

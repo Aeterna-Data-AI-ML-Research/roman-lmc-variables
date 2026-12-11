@@ -11,7 +11,7 @@ bash scripts/run_roman_lmc_discovery.sh offline all
 sqlite3 -readonly outputs/roman-lmc-discovery/offline-refinement/progress.sqlite3 'PRAGMA integrity_check;'
 ```
 
-Run individual stages with `offline independent`, `offline independent-early`, `offline colors`, `offline differences`, `offline rerank`, or `offline archive`. Working data and the live ledger are under `tmp/roman-lmc-discovery/offline-refinement/`. The archived queue and original results are mounted read-only. The new reports, tables, pixel stamps, and SQLite snapshot are under `outputs/roman-lmc-discovery/offline-refinement/`.
+Run the color, localization, and ranking stages with `offline colors`, `offline differences`, `offline rerank`, and `offline archive`. Working data and the live ledger are under `tmp/roman-lmc-discovery/offline-refinement/`. The archived queue and original results are mounted read-only. The reports, tables, pixel stamps, and SQLite snapshot are under `outputs/roman-lmc-discovery/offline-refinement/`. The historical fixed-period commands `offline independent` and `offline independent-early` are documented at commit `5f6f458`. The current `offline independent` command runs both blocks with the [59-lead aperture verifier](ROMAN_LMC_INDEPENDENT_CONFIRMATION.md) and archives the new results separately.
 
 The archived SQLite ledger passed `PRAGMA integrity_check`, and SHA-256 read-back verified 151 artifacts. Use `difference_localizations.csv` for the 79 localization decisions, `pointing_review_queue.csv` for the capped corrected queue, and `q1272_aperture_exposures.csv` for the per-exposure color inputs and quality flags.
 

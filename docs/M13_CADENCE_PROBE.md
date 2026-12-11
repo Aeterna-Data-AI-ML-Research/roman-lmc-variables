@@ -6,7 +6,7 @@ The earlier transit benchmark subsampled 12 exposures across the November 4–5 
 
 The cadence probe selects every seventh exposure from 0004 through 0081 in WFI14/F146 visit `0105502001001012001`. It verifies the observation metadata, file checksum, and full footprint of the original outer M13 patch at reference pixels `(3104, 224)`. The original manifest and ASDF products are read-only. The new single-visit sample addresses sampling on transit timescales. Exposure duration and telescope focus still bound the per-frame precision.
 
-Use the [Docker commands](../README.md#verify-denser-m13-archive-coverage). Probe products are in `data/m13-cadence-probe/`. The verified inventory and SQLite events are under `outputs/m13-cadence-probe/`.
+Use the [Docker commands](PROJECT_GUIDE.md#verify-denser-m13-archive-coverage). Probe products are in `data/m13-cadence-probe/`. The verified inventory and SQLite events are under `outputs/m13-cadence-probe/`.
 
 ## Verified probe
 

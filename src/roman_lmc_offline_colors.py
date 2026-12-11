@@ -44,10 +44,13 @@ def core_floor(frame, xy, model, held_out):
     return float(np.quantile(ratios,.68)),len(ratios)
 
 
-def corrected_aperture(frame, centers, model):
+def corrected_aperture(frame, centers, model, *, refit_center=True):
     # Locate the scene once, then treat the centers as fixed for error propagation.
-    _,_,chi2,shift,_ = fit_scene(frame,centers,model)
-    centers = centers+shift
+    if refit_center:
+        _,_,chi2,shift,_ = fit_scene(frame,centers,model)
+        centers = centers+shift
+    else:
+        shift = (0., 0.)
     operator = aperture_weights(frame,centers[0],3.,allow_masked_wings=True)
     if operator is None:
         geometry=aperture_geometry(frame[0].shape,centers[0],3.)
@@ -80,6 +83,8 @@ def corrected_aperture(frame, centers, model):
     if throughput<.3 or max(abs(np.array(shift)))>=1.08:
         raise ValueError('Aperture response or astrometric bound failed')
     residual = image[mask]-basis[mask]@coefficients
+    if not refit_center:
+        chi2 = np.sum((residual/e)**2)/max(1, len(e)-design.shape[1])
     inside = (np.hypot(dx,dy)<=3.)[mask]
     local = np.sqrt(np.mean((residual[inside]/e[inside])**2))
     formal = float(np.linalg.norm(corrected_weights*e)/throughput)

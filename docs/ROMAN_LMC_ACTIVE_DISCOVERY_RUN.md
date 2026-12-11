@@ -12,7 +12,7 @@ sqlite3 -readonly tmp/roman-lmc-discovery/progress.sqlite3 \
   'PRAGMA integrity_check; SELECT job,status FROM runs ORDER BY id;'
 ```
 
-The `all` command screens and acquires source 1272’s Dataset Q cutouts, fits the scene, and qualifies WFI01 photometry. It then searches and vets the archived Dataset M patches and verifies the exported artifacts. Add `--include-fresh` to acquire, fit, and search the extra 48-visit patch. Stages also run independently. For a second dither in bands requiring review, run `q-retry` followed by `sed`. For an interrupted independent acquisition, resume with `fresh-acquire`, then run `fresh-pixels` and the `search`, `catalogs`, and `vet` stages with `--include-fresh`. The independent acquisition resumes from SQLite digests. [Existing archive recovery method](../README.md#archive-troubleshooting)
+The `all` command screens and acquires source 1272’s Dataset Q cutouts, fits the scene, and qualifies WFI01 photometry. It then searches and vets the archived Dataset M patches and verifies the exported artifacts. Add `--include-fresh` to acquire, fit, and search the extra 48-visit patch. Stages also run independently. For a second dither in bands requiring review, run `q-retry` followed by `sed`. For an interrupted independent acquisition, resume with `fresh-acquire`, then run `fresh-pixels` and the `search`, `catalogs`, and `vet` stages with `--include-fresh`. The independent acquisition resumes from SQLite digests. [Existing archive recovery method](PROJECT_GUIDE.md#archive-troubleshooting)
 
 By default, the launcher reuses the official visit CSVs in `tmp/roman-independent-transits/metadata/` and the pinned `data/kepler-ngc6811/roman_siaf.xml`. Set `ROMAN_VISIT_LIST_DIR` and `ROMAN_SIAF_XML` to their actual paths if replaying from another checkout. Use `visits_M.csv` and `visits_Q.csv` linked by the STScI dataset overview. No new Python packages are required. [STScI commissioning visit lists](https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets) · [Pinned aperture geometry and download](ROMAN_REPEATED_TRANSIT_SEARCH.md#kepler-and-ngc-6811-native-pixel-follow-up)
 
@@ -33,7 +33,7 @@ An initial discrete median ePSF required more clean stamps than the individual c
 | F184 | — | 6.08 | Scene residual above cutoff |
 | F213 | **1.60 ± 0.31** | **2.86** | Measured at AB **23.39 ± 0.21** |
 
-The reports retain the exploratory flux estimates for all fitted bands. Only F213 cleared the scene residual cutoff of 5 and the 3σ flux criterion. No color pair passed. The [RNAAS draft](RNAAS_LMC_SOURCE_1272_DRAFT.md#exploratory-multiband-follow-up) includes the F213 result and keeps the source unclassified. Publication and DOI deposit remain manual, with actual receipts recorded through the [SQLite register](ROMAN_1272_RELEASE.md#manual-submission-register).
+The reports retain the exploratory flux estimates for all fitted bands. Only F213 cleared the scene residual cutoff of 5 and the 3σ flux criterion. No color pair passed. The [RNAAS draft](discoveries/variable-stars/lmc-1272/RNAAS_DRAFT.md#exploratory-multiband-follow-up) includes the F213 result and keeps the source unclassified. Publication and DOI deposit remain manual, with actual receipts recorded through the [SQLite register](discoveries/variable-stars/lmc-1272/RELEASE.md#manual-submission-register).
 
 ### Dataset M extraction and evaluation
 

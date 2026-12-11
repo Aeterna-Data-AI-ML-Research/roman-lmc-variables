@@ -1,0 +1,61 @@
+# Roman LMC discovery graphics
+
+Roman WFI commissioning data, 11 December 2026. All finder, difference, and color panels use calibrated pixels.
+
+## Location map
+
+![ICRS footprint map and full WFI09 discovery exposure](files/fig1_lmc_sky_and_detector_locations.png)
+
+[Vector PDF](files/fig1_lmc_sky_and_detector_locations.pdf)
+
+Panel A uses the ICRS detector outlines for the three representative Dataset M pointings and the exact Dataset Q products displayed. Panel B shows the full 4088 × 4088 calibrated F146 science plane of visit `0101802001001001001` on WFI09. Axes are zero-indexed detector pixels with centers at integer coordinates. The absolute astrometric calibration remains that of the archived WCS.
+
+## Finder, difference images, and photometry
+
+![Three-source finder, Dataset Q color, difference signal-to-noise, and photometry matrix](files/fig2_discovery_closeups_and_deblending.png)
+
+[Vector PDF](files/fig2_discovery_closeups_and_deblending.pdf)
+
+Finder images combine the nearest clean native pixels on a 51 × 51 reference detector grid using an inverse-variance weighted median. The gray finder borders mark areas beyond the cached native stamps for the two short-period candidates. The inner and outer rings have radii of 1.75 and 3.0 px. The 1″ bar uses the local east-axis scale. Difference maps subtract phase-model troughs from peaks within each acquisition. For 1272 they use measured flux extrema within each observing block. A mask-preserving registration propagates the contributing pixel variances. Adjacent map pixels are correlated and the displayed SNR is formal and per pixel.
+
+The north-up Dataset Q panels use a common 0.11″/pixel grid, with east left. The Lupton RGB assigns F213/F129/F087 to red/green/blue. Gray pixels are masked. UL denotes a calibrated upper limit, DQ a flagged core, and QC another photometric qualification failure. Upper-limit channels show the observed pixels and may contain noise or nearby sources. The RGB rendering is a field view. The SED uses verified neighbor-subtracted flux measurements and upper limits.
+
+| Source | ICRS RA (deg) | ICRS Dec (deg) | Discovery X (px) | Discovery Y (px) | Finder origin X, Y (px) | Usable F146 visits |
+| --- | ---: | ---: | ---: | ---: | --- | ---: |
+| WFI09-184508 | 80.2072814465 | -69.2161415990 | 1077.92251 | 2246.79108 | 1053, 2222 | 562 |
+| WFI09-212287 | 80.2770853578 | -69.2379011939 | 599.07244 | 3281.36075 | 574, 3256 | 484 |
+| LMC-1272 | 80.0887488638 | -69.2138438187 | 775.55689 | 838.95674 | 751, 814 | 42 |
+
+The four reference stars are 198770, 216152, 221094, and 223189. Their ICRS positions and OGLE identifications are in [figure metadata](files/figure_metadata.json).
+
+## WFI09-184508
+
+![WFI09-184508 discovery card](wfi09-184508/files/card_WFI09_184508.png)
+
+The target lies at local finder pixel (24.92251, 24.79108). Marked neighbors are VMC-558384934307 at 1.959″; VMC-558385741695 at 1.555″. The maximum formal difference-map pixel SNR within 1.5 px of the target is 24.64. The period fits and the Dataset Q quality labels retain the uncertainties of the underlying photometry.
+
+## WFI09-212287
+
+![WFI09-212287 discovery card](wfi09-212287/files/card_WFI09_212287.png)
+
+The target lies at local finder pixel (25.07244, 25.36075). Marked neighbors are Roman-neighbor-1 at 0.909″. The maximum formal difference-map pixel SNR within 1.5 px of the target is 76.05. The period fits and the Dataset Q quality labels retain the uncertainties of the underlying photometry.
+
+## LMC-1272
+
+![LMC-1272 discovery card](lmc-1272/files/card_LMC_1272.png)
+
+The target lies at local finder pixel (24.55689, 24.95674). Marked neighbors are 1252 at 0.474″. The maximum formal difference-map pixel SNR within 1.5 px of the target is 36.80. The period fits and the Dataset Q quality labels retain the uncertainties of the underlying photometry.
+The two light-curve panels use separate time origins, block 1 at MJD 61361.67598699, block 2 at MJD 61373.97412916.
+
+The worst calibrated WCS round-trip residual across 1,121 checks was 1.12e-09 px. The renderer refines the serialized inverse against the calibrated forward WCS. [Checksums](SHA256SUMS) · The SQLite ledger is in the verified local run at `outputs/roman-lmc-graphics/20261211T080254Z/progress.sqlite3`.
+
+## Reproduce
+
+Stage the hash-pinned Python 3.12 ARM64 graphics wheels listed in `config/roman-graphics-requirements.txt` under `tmp/roman-lmc-graphics/wheels/`. The render and verification containers install them offline into their private filesystems. All stages reuse the pinned science image with networking disabled, 1.5 CPU cores, a 2 GiB RAM and memory-plus-swap ceiling, one numerical thread, and read-only science inputs.
+
+```bash
+run=$(date -u +%Y%m%dT%H%M%SZ)
+for stage in prepare render verify; do
+  bash scripts/run_roman_lmc_graphics.sh "$stage" "$run" || exit 1
+done
+```

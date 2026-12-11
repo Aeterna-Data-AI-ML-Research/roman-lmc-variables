@@ -8,7 +8,7 @@ The archive stream writes into the project workspace's `tmp/m13-cadence-spread/`
 
 The paired benchmark uses the same 60 stars, 7,200 exposure-integrated 1% injections, frozen visit quality cuts, and search rules. The local PSF, registration, and throughput are shared by the 52-frame run and its 24-frame subset. The previously saved 24-frame result was trained separately and remains an external comparison. The noise comparison takes the median per-star relative scatter across controls searchable in both cadence selections. [Injection and detection criteria](M13_TRANSIT_INJECTION.md)
 
-Use the [reproduction commands](../README.md#add-coverage-across-the-other-seven-m13-visits) with the existing 1.5 CPU, 2 GiB memory, and one numerical thread limits. Analysis runs offline. Archive outputs and SQLite history are under `outputs/m13-cadence-spread/`. The injection and control tables and simulation SQLite history are under `data/simulation/m13-transits-spread/`.
+Use the [reproduction commands](PROJECT_GUIDE.md#add-coverage-across-the-other-seven-m13-visits) with the existing 1.5 CPU, 2 GiB memory, and one numerical thread limits. Analysis runs offline. Archive outputs and SQLite history are under `outputs/m13-cadence-spread/`. The injection and control tables and simulation SQLite history are under `data/simulation/m13-transits-spread/`.
 
 ## Verified archive coverage
 

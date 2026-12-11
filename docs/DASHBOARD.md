@@ -1,8 +1,8 @@
 # Pipeline data explorer
 
-A static, single-page dashboard of what the pipeline has produced: run logs from every `progress.sqlite3`, per-visit diagnostics for the 33-visit WFI09/F146 patch, candidate 1272, the area of work on the detector and sky, light curves of the 416 screened sources, rendered images, and a listing of the files on disk.
+The [photometry dashboard](https://aeterna-data-ai-ml-research.github.io/roman-lmc-variables/site/) opens on the 33-visit LMC snapshot. Source explorer links such as `#field?source=1272&visit=16` restore the source, exposure, light curve, and available image stamp. The overview links to the later blend follow-up and transit studies. Visit diagnostics and Pipeline logs show the underlying archived measurements and run history.
 
-It is deployed to GitHub Pages by `.github/workflows/pages.yml` whenever `site/` changes on `main`.
+The root `index.html` forwards project Pages traffic to `site/` and preserves deep links. The Pages workflow stages the same public layout when dashboard files change on `main`.
 
 ## Run locally
 
@@ -49,6 +49,7 @@ cp outputs/dashboard/images/stamps_meta.json site/data/stamps_1272.json
 ## Files
 
 - `index.html` — the page (all charts are D3, drawn client-side)
+- `dashboard.css` and `workspace.js` — appearance, navigation, and linked source/visit inspection
 - `dash-shim.js` — a small loader that fetches `data/*.json` and redraws charts when data arrives or the window resizes
 - `vendor/d3.v7.min.js` — D3 v7 (ISC licence, see `vendor/d3-LICENSE.txt`)
 - `data/` — JSON datasets, `images/` — rendered images

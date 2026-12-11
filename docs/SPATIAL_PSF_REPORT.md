@@ -44,7 +44,7 @@ The candidate check runs the original variability and neighbor screen on both re
 
 ## Reproduction
 
-Use the [Docker commands in the README](../README.md#compare-a-position-dependent-psf). The run uses 1.5 cores, 2 GiB RAM, equal memory and memory-plus-swap limits, one numerical thread, and no network. Real data and the original photometry archive are mounted read-only. The pilot uses no additional exposures and no new packages.
+Use the [Docker commands in the README](PROJECT_GUIDE.md#compare-a-position-dependent-psf). The run uses 1.5 cores, 2 GiB RAM, equal memory and memory-plus-swap limits, one numerical thread, and no network. Real data and the original photometry archive are mounted read-only. The pilot uses no additional exposures and no new packages.
 
 The new outputs live in `outputs/lmc-spatial-psf/`. The `comparison.json` file contains residual statistics and the blend results. The `pooled/` and `spatial/` subdirectories contain the per-visit photometry, ranked variability table, and held-out pixel predictions summarized by hypothesis and block.
 

@@ -32,7 +32,7 @@ The phase terms are the first sine and cosine harmonics of the fractional detect
 
 The fit tests simple associations in the sampled cadence and uses the archived PSFs and exposure-level pointing summaries. The two archives share the same exposure dates and detector pixels, and consecutive visits can share systematics.
 
-The [README](../README.md#diagnose-phase-pointing-and-guide-jitter-with-the-pooled-psf) gives the offline Docker command and mounts. The cap is 1.5 CPU cores, 2 GiB memory, and no swap. Outputs are in `outputs/lmc-pointing/`. The two candidate CSVs contain the observed, comparison-star corrected, and leave-one-visit-out predicted fluxes. `visit_pointing.csv` contains the WCS and guide metadata for all visits.
+The [README](PROJECT_GUIDE.md#diagnose-phase-pointing-and-guide-jitter-with-the-pooled-psf) gives the offline Docker command and mounts. The cap is 1.5 CPU cores, 2 GiB memory, and no swap. Outputs are in `outputs/lmc-pointing/`. The two candidate CSVs contain the observed, comparison-star corrected, and leave-one-visit-out predicted fluxes. `visit_pointing.csv` contains the WCS and guide metadata for all visits.
 
 SQLite run 3 completed all 33 metadata reads and both archived photometry comparisons. The three CSV outputs each contain 33 distinct visits, the uncorrected 1272 statistic reproduces its original screen, and SQLite passed its integrity check. Peak samples were 0.91 CPU core and 169 MiB working memory. The first attempt failed on integer weights before regression and succeeded after casting the weights to floats.
 

@@ -1,0 +1,319 @@
+{
+  "source": "184508",
+  "graphics_run": "20261211T080254Z",
+  "graphics_metadata": "../../files/figure_metadata.json",
+  "photometry": {
+    "sky": [
+      80.20728144652506,
+      -69.21614159896345
+    ],
+    "discovery_pixel_xy": [
+      1077.922505590876,
+      2246.791076775722
+    ],
+    "finder_visit_count": 562,
+    "periods_hours": [
+      2.640969959818644,
+      2.3104237765195923
+    ],
+    "coefficients": [
+      [
+        -0.0038229398383534804,
+        -0.009002428869397063
+      ],
+      [
+        0.004287183500426579,
+        -0.007783217776281557
+      ]
+    ],
+    "components": [
+      {
+        "label": "VMC-558384934307",
+        "sky": [
+          80.2084467,
+          -69.21578774
+        ],
+        "separation_arcsec": 1.9592300364078519,
+        "finder_xy": [
+          40.003771896795115,
+          34.666547758962224
+        ]
+      },
+      {
+        "label": "VMC-558385741695",
+        "sky": [
+          80.20827362,
+          -69.21639181
+        ],
+        "separation_arcsec": 1.554911981149569,
+        "finder_xy": [
+          20.00602281462284,
+          38.938953956510886
+        ]
+      }
+    ],
+    "bands": {
+      "F062": {
+        "source": 184508,
+        "filter": "F062",
+        "product": "r0100601001001002040_0001_wfi08_f062_cal.asdf",
+        "utc": "2026-11-09T14:48:51.544000",
+        "status": "nondetection",
+        "flux_microjy": 21.921331294093754,
+        "error_microjy": 8.904158280094647,
+        "upper_3sigma_microjy": 48.63380613437769,
+        "ab_mag": null,
+        "ab_mag_error": null,
+        "heldout_core_floor_fraction": 0.3965287380498585,
+        "core_calibrators": 26,
+        "core_floor_microjy": 8.716827188667608,
+        "psf_split_microjy": 0.6850398242880652,
+        "rate": 183.55058590786453,
+        "formal": 1.5286284679470097,
+        "contamination": 0.5150086025764434,
+        "throughput": 0.9111851220085039,
+        "core_inflation": 5.396417147590482,
+        "full_scene_chi2": 49.65302914089143,
+        "shift": [
+          -0.003719113465539192,
+          0.015320938911909585
+        ],
+        "detector": "WFI08",
+        "flagged_core_pixels": 0,
+        "native_target_xy": [
+          1760.969079077266,
+          1094.9662147997662
+        ],
+        "native_compass": {
+          "N": [
+            0.9924513801512206,
+            0.1226387297550726
+          ],
+          "N_px_per_arcsec": 9.20427638802974,
+          "E": [
+            -0.14983350352823388,
+            0.9887112425882769
+          ],
+          "E_px_per_arcsec": 9.445306706222299
+        }
+      },
+      "F087": {
+        "source": 184508,
+        "filter": "F087",
+        "product": "r0100601001001008032_0001_wfi08_f087_cal.asdf",
+        "utc": "2026-11-09T23:59:58.811000",
+        "method": "wcs_anchored_neighbor_aperture",
+        "status": "nondetection",
+        "flux_microjy": 35.67849070596851,
+        "error_microjy": 21.89752306629964,
+        "ab_mag": null,
+        "upper_3sigma_microjy": 101.37105990486742,
+        "core_calibrators": 28,
+        "detector": "WFI08",
+        "flagged_core_pixels": 0,
+        "native_target_xy": [
+          1222.914050781601,
+          531.433590924788
+        ],
+        "native_compass": {
+          "N": [
+            0.9923456259752198,
+            0.12349153253502447
+          ],
+          "N_px_per_arcsec": 9.200051809675253,
+          "E": [
+            -0.14909343600064962,
+            0.9888231122609948
+          ],
+          "E_px_per_arcsec": 9.466405376214396
+        }
+      },
+      "F106": {
+        "source": 184508,
+        "filter": "F106",
+        "product": "r0100601001001003032_0001_wfi08_f106_cal.asdf",
+        "utc": "2026-11-09T16:08:49.847000",
+        "method": "wcs_anchored_neighbor_aperture",
+        "status": "nondetection",
+        "flux_microjy": 37.751062772521365,
+        "error_microjy": 18.224464504092516,
+        "ab_mag": null,
+        "upper_3sigma_microjy": 92.42445628479891,
+        "core_calibrators": 27,
+        "detector": "WFI08",
+        "flagged_core_pixels": 0,
+        "native_target_xy": [
+          1222.9935161651533,
+          531.4407535994571
+        ],
+        "native_compass": {
+          "N": [
+            0.9923451673329999,
+            0.1234952180079879
+          ],
+          "N_px_per_arcsec": 9.200253539797803,
+          "E": [
+            -0.14909439634088906,
+            0.9888229674616916
+          ],
+          "E_px_per_arcsec": 9.46651230828566
+        }
+      },
+      "F129": {
+        "source": 184508,
+        "filter": "F129",
+        "product": "r0100601002001004015_0001_wfi03_f129_cal.asdf",
+        "utc": "2026-11-10T05:29:17.756000",
+        "method": "wcs_anchored_neighbor_aperture",
+        "status": "measured",
+        "flux_microjy": 17.478831775190475,
+        "error_microjy": 5.675725231586364,
+        "ab_mag": 20.793718993690952,
+        "upper_3sigma_microjy": null,
+        "core_calibrators": 23,
+        "detector": "WFI03",
+        "flagged_core_pixels": 0,
+        "native_target_xy": [
+          2617.178174113593,
+          1298.7228067006324
+        ],
+        "native_compass": {
+          "N": [
+            0.9905931228003342,
+            0.13684029034126535
+          ],
+          "N_px_per_arcsec": 9.227355233898743,
+          "E": [
+            -0.13384435205034445,
+            0.9910023660033428
+          ],
+          "E_px_per_arcsec": 9.743187398134483
+        }
+      },
+      "F146": {
+        "source": 184508,
+        "filter": "F146",
+        "status": "fit_requires_review",
+        "reason": "Aperture DQ failed: 9 flagged core pixels, 1.000 weighted area lost",
+        "product": "r0100601001001007031_0001_wfi08_f146_cal.asdf",
+        "utc": "2026-11-09T22:24:26.381000",
+        "detector": "WFI08",
+        "flagged_core_pixels": 9,
+        "native_target_xy": [
+          1159.8642001575647,
+          1158.5747281277356
+        ],
+        "native_compass": {
+          "N": [
+            0.9923090914718312,
+            0.12378476070320153
+          ],
+          "N_px_per_arcsec": 9.191322998929337,
+          "E": [
+            -0.14882547165966908,
+            0.98886347843637
+          ],
+          "E_px_per_arcsec": 9.435387491682702
+        }
+      },
+      "F158": {
+        "source": 184508,
+        "filter": "F158",
+        "product": "r0100601001001005032_0001_wfi08_f158_cal.asdf",
+        "utc": "2026-11-09T19:18:58.782000",
+        "method": "wcs_anchored_neighbor_aperture",
+        "status": "nondetection",
+        "flux_microjy": 31.02085185478292,
+        "error_microjy": 14.028061309438042,
+        "ab_mag": null,
+        "upper_3sigma_microjy": 73.10503578309704,
+        "core_calibrators": 26,
+        "detector": "WFI08",
+        "flagged_core_pixels": 0,
+        "native_target_xy": [
+          1223.3992983350136,
+          531.4597935982162
+        ],
+        "native_compass": {
+          "N": [
+            0.9923458416946623,
+            0.12348979905770503
+          ],
+          "N_px_per_arcsec": 9.200502749994994,
+          "E": [
+            -0.1490946104848748,
+            0.9888229351731095
+          ],
+          "E_px_per_arcsec": 9.4668121414311
+        }
+      },
+      "F184": {
+        "source": 184508,
+        "filter": "F184",
+        "product": "r0100601001001006032_0001_wfi08_f184_cal.asdf",
+        "utc": "2026-11-09T20:54:15.855000",
+        "method": "wcs_anchored_neighbor_aperture",
+        "status": "nondetection",
+        "flux_microjy": 21.478919230000553,
+        "error_microjy": 7.309897040541898,
+        "ab_mag": null,
+        "upper_3sigma_microjy": 43.40861035162625,
+        "core_calibrators": 29,
+        "detector": "WFI08",
+        "flagged_core_pixels": 0,
+        "native_target_xy": [
+          1223.5229894128724,
+          531.445963979475
+        ],
+        "native_compass": {
+          "N": [
+            0.9923452163106088,
+            0.12349482444803626
+          ],
+          "N_px_per_arcsec": 9.200578371163255,
+          "E": [
+            -0.14908702254390144,
+            0.9888240792522167
+          ],
+          "E_px_per_arcsec": 9.466898643534128
+        }
+      },
+      "F213": {
+        "source": 184508,
+        "filter": "F213",
+        "product": "r0100601001001001032_0001_wfi08_f213_cal.asdf",
+        "utc": "2026-11-09T12:58:05.866000",
+        "method": "wcs_anchored_neighbor_aperture",
+        "status": "measured",
+        "flux_microjy": 12.625386532157243,
+        "error_microjy": 2.898857126380163,
+        "ab_mag": 21.146888292188944,
+        "upper_3sigma_microjy": null,
+        "core_calibrators": 25,
+        "detector": "WFI08",
+        "flagged_core_pixels": 0,
+        "native_target_xy": [
+          1223.687778626864,
+          531.4762446595038
+        ],
+        "native_compass": {
+          "N": [
+            0.992345446760673,
+            0.12349297264767808
+          ],
+          "N_px_per_arcsec": 9.200714989182199,
+          "E": [
+            -0.14908629305082557,
+            0.9888241892391
+          ],
+          "E_px_per_arcsec": 9.467033455034686
+        }
+      }
+    },
+    "target_max_pixel_snr": 24.63795177048776,
+    "neighbor_max_pixel_snr": {
+      "VMC-558384934307": 0.9896588998920225,
+      "VMC-558385741695": 2.3761573785229584
+    }
+  }
+}

@@ -494,7 +494,7 @@ def remote_catalogs(output, record, patches=None):
                 record('query_published_catalogs','succeeded',patch=patch,catalog=key,result=result)
 
 
-def catalog_matches(targets, output, patch):
+def catalog_matches(targets, output, patch, *, reuse_cones=False):
     from astropy.table import Table
 
     if not targets:
@@ -518,10 +518,17 @@ def catalog_matches(targets, output, patch):
             coverage[key]=dict(status='pending')
             continue
         info=json.loads(file.read_text())
-        if info.get('queue_sha256')!=queue_hash:
+        if info.get('queue_sha256')!=queue_hash and not reuse_cones:
             coverage[key]=dict(status='stale')
             continue
         coverage[key]=info
+        within = np.ones(len(targets), dtype=bool)
+        if reuse_cones:
+            within[:] = False
+            if 'cone_deg' in info and info['status']=='queried':
+                center = SkyCoord(*info['cone_deg'], unit=u.deg)
+                within = center.separation(positions).arcsec + 2 <= info['radius_arcsec']
+            coverage[key] = dict(info, within=within)
         for item in info.get('tables',[]):
             cached=folder/item['file']
             if sha(cached)!=item['sha256']:
@@ -532,11 +539,13 @@ def catalog_matches(targets, output, patch):
             coordinates=catalog_coordinates(table)
             best,dist,_=positions.match_to_catalog_sky(coordinates)
             name=next((n for n in ('Source','EROS-ID','Star','MACHO','OGLE','ID','Name') if n in table.colnames),None)
-            for j in np.flatnonzero(dist.arcsec<=2):
+            for j in np.flatnonzero((dist.arcsec<=2)&within):
                 matches[targets[j]['source']].append(dict(catalog=key, identifier=str(table[name][best[j]])
                     if name else None,separation_arcsec=float(dist[j].arcsec),variable_catalog=key!='gaia_dr3_sources'))
-    return {row['source']:dict(matches=matches[row['source']],coverage={key:item['status']
-             for key,item in coverage.items()}) for row in targets}
+    return {row['source']:dict(matches=matches[row['source']],coverage={
+        key:('outside_cached_cone' if 'within' in item and item['status']=='queried'
+             and not item['within'][j] else item['status'])
+        for key,item in coverage.items()}) for j,row in enumerate(targets)}
 
 
 def native_scene(frame, xy, model, target):

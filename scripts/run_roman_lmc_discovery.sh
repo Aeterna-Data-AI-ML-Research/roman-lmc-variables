@@ -6,7 +6,7 @@ metadata="${ROMAN_VISIT_LIST_DIR:-$PWD/tmp/roman-independent-transits/metadata}"
 siaf="${ROMAN_SIAF_XML:-$PWD/data/kepler-ngc6811/roman_siaf.xml}"
 image=sha256:e30b983ce15858ae8408e6eb3e730d16e1580c4f93fb8809b864e65acc5ec502
 mkdir -p "$work/fresh-patch"
-stage="${1:?Usage: run_roman_lmc_discovery.sh all|offline|coverage|acquire|q-retry|sed|pixels|qualification|search|catalogs|vet|fresh-plan|fresh-acquire|fresh-pixels|systematics|known-catalogs|known|archive}"
+stage="${1:?Usage: run_roman_lmc_discovery.sh all|offline|audit|coverage|acquire|q-retry|sed|pixels|qualification|search|catalogs|vet|fresh-plan|fresh-acquire|fresh-pixels|systematics|known-catalogs|known|archive}"
 shift
 archive_mounts=()
 network=(--network none)
@@ -47,18 +47,36 @@ case "$stage" in
   fresh-pixels) module=roman_lmc_discovery_pixels; set -- --patch wfi09-fresh "$@" ;;
   offline)
     if [[ "${1:-}" == all ]]; then
-      for step in independent independent-early colors differences rerank archive; do
+      for step in independent-early colors differences rerank archive independent confirmation-coverage confirmation-archive; do
         bash "$0" offline "$step"
       done
       exit
     fi
     module=roman_lmc_offline_refinement
-    if [[ "${1:-}" == archive ]]; then
-      refinement="$PWD/outputs/roman-lmc-discovery/offline-refinement"
+    if [[ "${1:-}" == archive || "${1:-}" == confirmation-archive ]]; then
+      folder=offline-refinement
+      if [[ "$1" == confirmation-archive ]]; then folder=confirmation; fi
+      refinement="$PWD/outputs/roman-lmc-discovery/$folder"
       mkdir -p "$refinement"
       archive_mounts=(-v "$refinement:/refinement")
     fi
+    if [[ "${1:-}" == confirmation-coverage ]]; then
+      set -- "$@" --stage-free-bytes "$(df -Pk "$work" | awk 'NR==2 {printf "%.0f", $4 * 1024}')"
+    fi
     stage="offline-${1:-}" ;;
+  audit)
+    module=roman_lmc_offline_refinement
+    stage="repeat-${1:?Usage: audit controls|geometry|catalogs|jackknife|micro-plan|micro-headers|micro-acquire|micro-fit|archive}"
+    shift
+    set -- "$stage" "$@"
+    if [[ "$stage" == repeat-catalogs || "$stage" == repeat-micro-headers || "$stage" == repeat-micro-acquire ]]; then
+      network=(--network bridge)
+    fi
+    if [[ "$stage" == repeat-archive ]]; then
+      audit="$PWD/outputs/roman-lmc-discovery/repeat-audit"
+      mkdir -p "$audit"
+      archive_mounts=(-v "$audit:/refinement")
+    fi ;;
   qualification) module=roman_lmc_discovery_qualification ;;
   systematics) module=roman_lmc_discovery_systematics ;;
   search|catalogs|vet) module=roman_lmc_discovery_search; set -- "$stage" "$@"

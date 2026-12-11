@@ -8,7 +8,7 @@ The source catalog is restricted to isolated stars and split by brightness rank 
 
 The trial periods, durations, phases and one-sided blind detection rule match the M13 study. A detection requires eight usable observations overall, including at least two in transit and four out of transit, as well as a trial-adjusted alert and substantial overlap with the actual sampled window. Period agreement is reported separately. These 24 frames subsample one commissioning night, so the test measures the pilot's short-period sensitivity. Independent repeated events on a longer dataset are required for a planet search.
 
-Reproduce under the [README Docker command](../README.md#compare-lmc-extraction-for-1-transits). The run keeps the previous 1.5 CPU and 2 GiB limits, disables networking, mounts science inputs read-only, and stages in the workspace's `tmp/lmc-transit-readiness/`. Simulation results and SQLite stages go under `data/simulation/lmc-transit-readiness/`.
+Reproduce under the [README Docker command](PROJECT_GUIDE.md#compare-lmc-extraction-for-1-transits). The run keeps the previous 1.5 CPU and 2 GiB limits, disables networking, mounts science inputs read-only, and stages in the workspace's `tmp/lmc-transit-readiness/`. Simulation results and SQLite stages go under `data/simulation/lmc-transit-readiness/`.
 
 ## LMC comparison
 
@@ -48,7 +48,7 @@ STScI documents the sum of the Level 2 science array and its `dumo` array as a p
 
 The PSF baseline had no blind alerts in 12 searchable controls in either arm. Aperture had one alert in each arm. The alternate ramp-fit image did not improve the best extraction on this sample. The test retained the existing flagged-pixel exclusions.
 
-[Reproduce the ramp-fit test](../README.md#test-the-alternate-roman-ramp-fit-image). Results and SQLite history are in `data/simulation/lmc-ramp-ablation/`.
+[Reproduce the ramp-fit test](PROJECT_GUIDE.md#test-the-alternate-roman-ramp-fit-image). Results and SQLite history are in `data/simulation/lmc-ramp-ablation/`.
 
 ## Cadence sensitivity budget
 
@@ -56,7 +56,7 @@ A separate model uses the **5.95%** scatter measured from the independent LMC PS
 
 For a two-hour 1% transit with two-minute sampling, treating all measured per-exposure scatter as independent yields **0.89%** uncertainty in one event depth and a modeled need for **22 complete transits** to reach 80% detection power. Adding a 0.3% transit-timescale noise term raises the estimate to **25 events**. To reach 80% power in three complete transits under the same threshold, the required per-event depth uncertainty is about **0.33%**. Roman Dataset M's later block spans 21.2 hours. Its densely sampled window is useful for measuring noise, but the modeled experiment requires repeated transits across a longer baseline at this precision. [STScI Dataset M](https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets/high-cadence-time-series-datasets)
 
-[Reproduce the cadence model](../README.md#calculate-the-cadence-sensitivity-budget). The scenario table and SQLite history are in `outputs/roman-transit-cadence-budget/`. Both calibration and cadence-model SQLite checks passed.
+[Reproduce the cadence model](PROJECT_GUIDE.md#calculate-the-cadence-sensitivity-budget). The scenario table and SQLite history are in `outputs/roman-transit-cadence-budget/`. Both calibration and cadence-model SQLite checks passed.
 
 ## Centroid sensitivity
 
@@ -90,4 +90,4 @@ The centroid improvement failed to transfer, so the conditional contiguous Roman
 
 Choose **calibrated TESS light curves with repeated-transit coverage** for the next search validation. An offline repeat of the existing Sector 2 control recovered WASP-18 b at 0.9415 days and 0.98% depth, with 28 sampled events over 27.41 days. This repeat checks reproducibility on one known planet. A blind candidate search still requires recovery and false-alert measurements on independent stars. Keep the standard pooled PSF as the Roman extraction baseline and use commissioning data to test crowded-field photometry.
 
-Reproduce the patch runs with the [README commands](../README.md#validate-centroid-correction-on-the-independent-lmc-patch). The 512-pixel screen is under `outputs/lmc-centroid-independent-screen/`, the simulation and event histories under `data/simulation/lmc-centroid-independent/`, the projection under `outputs/lmc-centroid-independent-budget/`, and the TESS repeat under `outputs/tess-transit-selection/`. The paired Roman run peaked at 1.00 CPU core and 896 MiB working memory. All analyses ran offline with the existing Docker caps and SQLite integrity checks passed.
+Reproduce the patch runs with the [README commands](PROJECT_GUIDE.md#validate-centroid-correction-on-the-independent-lmc-patch). The 512-pixel screen is under `outputs/lmc-centroid-independent-screen/`, the simulation and event histories under `data/simulation/lmc-centroid-independent/`, the projection under `outputs/lmc-centroid-independent-budget/`, and the TESS repeat under `outputs/tess-transit-selection/`. The paired Roman run peaked at 1.00 CPU core and 896 MiB working memory. All analyses ran offline with the existing Docker caps and SQLite integrity checks passed.

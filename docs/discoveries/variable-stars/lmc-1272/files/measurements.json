@@ -1,0 +1,281 @@
+{
+  "source": "1272",
+  "graphics_run": "20261211T080254Z",
+  "graphics_metadata": "../../files/figure_metadata.json",
+  "photometry": {
+    "sky": [
+      80.08874886378563,
+      -69.21384381868442
+    ],
+    "discovery_pixel_xy": [
+      775.5568940230012,
+      838.9567356314209
+    ],
+    "finder_visit_count": 42,
+    "periods_hours": [],
+    "components": [
+      {
+        "label": "1252",
+        "sky": [
+          80.08838769822474,
+          -69.21387424429317
+        ],
+        "finder_xy": [
+          22.425087272817336,
+          21.04793620650048
+        ],
+        "separation_arcsec": 0.47423704460420607
+      }
+    ],
+    "bands": {
+      "F062": {
+        "flux_microjy": 5.3161691756540455,
+        "error_microjy": 3.087312772993805,
+        "ab_mag": null,
+        "ab_mag_error": null,
+        "upper_3sigma_microjy": 14.57810749463546,
+        "filter": "F062",
+        "product": "r0100601002001002017_0001_wfi06_f062_cal.asdf",
+        "status": "nondetection",
+        "reason": "",
+        "utc": "2026-11-10T02:35:22.580000+00:00",
+        "detector": "WFI06",
+        "flagged_core_pixels": 0,
+        "native_target_xy": [
+          1866.2839935822562,
+          2408.5861738128247
+        ],
+        "native_compass": {
+          "N": [
+            0.9920340392599231,
+            0.12597009545777627
+          ],
+          "N_px_per_arcsec": 9.212676057187357,
+          "E": [
+            -0.139512457995104,
+            0.990220315921747
+          ],
+          "E_px_per_arcsec": 9.661981865112706
+        }
+      },
+      "F087": {
+        "flux_microjy": 4.82086142901034,
+        "error_microjy": 1.5126357239400965,
+        "ab_mag": 22.19218837927893,
+        "ab_mag_error": 0.3406701051827232,
+        "upper_3sigma_microjy": null,
+        "filter": "F087",
+        "product": "r0100601002001008017_0001_wfi06_f087_cal.asdf",
+        "status": "measured",
+        "reason": "",
+        "utc": "2026-11-10T11:19:36.937000+00:00",
+        "detector": "WFI06",
+        "flagged_core_pixels": 0,
+        "native_target_xy": [
+          1866.4455358156786,
+          2408.55135291437
+        ],
+        "native_compass": {
+          "N": [
+            0.9920341134459514,
+            0.12596951122992134
+          ],
+          "N_px_per_arcsec": 9.212832812789244,
+          "E": [
+            -0.13950771277182036,
+            0.9902209844661825
+          ],
+          "E_px_per_arcsec": 9.661954361289887
+        }
+      },
+      "F106": {
+        "flux_microjy": 5.1312898387863,
+        "error_microjy": 1.4194766444947584,
+        "ab_mag": 22.124433634268545,
+        "ab_mag_error": 0.3003488855934665,
+        "upper_3sigma_microjy": null,
+        "filter": "F106",
+        "product": "r0100601002001003017_0001_wfi06_f106_cal.asdf",
+        "status": "measured",
+        "reason": "",
+        "utc": "2026-11-10T04:03:25.293000+00:00",
+        "detector": "WFI06",
+        "flagged_core_pixels": 0,
+        "native_target_xy": [
+          1866.5051703997478,
+          2408.5051527047267
+        ],
+        "native_compass": {
+          "N": [
+            0.9920334795735618,
+            0.12597450299632718
+          ],
+          "N_px_per_arcsec": 9.21294624766231,
+          "E": [
+            -0.13951504197439396,
+            0.9902199518606374
+          ],
+          "E_px_per_arcsec": 9.66206610230368
+        }
+      },
+      "F129": {
+        "flux_microjy": 4.073704956623099,
+        "error_microjy": 0.6857534182027855,
+        "ab_mag": 22.375026071348103,
+        "ab_mag_error": 0.18276908161179148,
+        "upper_3sigma_microjy": null,
+        "filter": "F129",
+        "product": "r0100601001001004037_0001_wfi09_f129_cal.asdf",
+        "status": "measured",
+        "reason": "",
+        "utc": "2026-11-09T17:53:25.930000+00:00",
+        "detector": "WFI09",
+        "flagged_core_pixels": 0,
+        "native_target_xy": [
+          2135.079983673319,
+          2190.865816678459
+        ],
+        "native_compass": {
+          "N": [
+            0.9930809514158905,
+            0.11743178417664317
+          ],
+          "N_px_per_arcsec": 9.260976542399355,
+          "E": [
+            -0.14940925941050287,
+            0.9887754412415416
+          ],
+          "E_px_per_arcsec": 9.614059455839715
+        }
+      },
+      "F146": {
+        "flux_microjy": 3.1070838075208544,
+        "error_microjy": 0.7976916518963514,
+        "ab_mag": 22.669117580852767,
+        "ab_mag_error": 0.2787445593198324,
+        "upper_3sigma_microjy": null,
+        "filter": "F146",
+        "product": "r0100601002001007017_0001_wfi06_f146_cal.asdf",
+        "status": "measured",
+        "reason": "",
+        "utc": "2026-11-10T09:54:40.767000+00:00",
+        "detector": "WFI06",
+        "flagged_core_pixels": 0,
+        "native_target_xy": [
+          1866.6252563568273,
+          2408.427224344125
+        ],
+        "native_compass": {
+          "N": [
+            0.9920333134659286,
+            0.12597581106629477
+          ],
+          "N_px_per_arcsec": 9.213178270474097,
+          "E": [
+            -0.13951156195032352,
+            0.9902204421653701
+          ],
+          "E_px_per_arcsec": 9.662220590617569
+        }
+      },
+      "F158": {
+        "flux_microjy": 4.0148558741782825,
+        "error_microjy": 1.3021362735803772,
+        "ab_mag": 22.390825101164086,
+        "ab_mag_error": 0.3521363007942119,
+        "upper_3sigma_microjy": null,
+        "filter": "F158",
+        "product": "r0100601001001005036_0001_wfi09_f158_cal.asdf",
+        "status": "measured",
+        "reason": "",
+        "utc": "2026-11-09T19:26:42.850000+00:00",
+        "detector": "WFI09",
+        "flagged_core_pixels": 0,
+        "native_target_xy": [
+          2201.786973062403,
+          1552.1299539911513
+        ],
+        "native_compass": {
+          "N": [
+            0.9931283677089867,
+            0.11703010404030195
+          ],
+          "N_px_per_arcsec": 9.2722194825115,
+          "E": [
+            -0.14970984312115895,
+            0.9887299747012013
+          ],
+          "E_px_per_arcsec": 9.648837658940593
+        }
+      },
+      "F184": {
+        "flux_microjy": 3.875315378626389,
+        "error_microjy": 0.9468498833694521,
+        "ab_mag": 22.4292323705563,
+        "ab_mag_error": 0.2652762674530022,
+        "upper_3sigma_microjy": null,
+        "filter": "F184",
+        "product": "r0100601002001006010_0001_wfi01_f184_cal.asdf",
+        "status": "measured",
+        "reason": "",
+        "utc": "2026-11-10T08:14:41.592000+00:00",
+        "detector": "WFI01",
+        "flagged_core_pixels": 0,
+        "native_target_xy": [
+          1849.7824310997153,
+          1402.9033282437038
+        ],
+        "native_compass": {
+          "N": [
+            0.9911438678559175,
+            0.1327924441058735
+          ],
+          "N_px_per_arcsec": 9.074952776766256,
+          "E": [
+            -0.13239332484536354,
+            0.9911972596493546
+          ],
+          "E_px_per_arcsec": 9.273724558261291
+        }
+      },
+      "F213": {
+        "flux_microjy": 1.2715296470952415,
+        "error_microjy": 0.43290481543985915,
+        "ab_mag": null,
+        "ab_mag_error": null,
+        "upper_3sigma_microjy": 2.5702440934148187,
+        "filter": "F213",
+        "product": "r0100601001001001037_0001_wfi09_f213_cal.asdf",
+        "status": "nondetection",
+        "reason": "",
+        "utc": "2026-11-09T13:07:43.610000+00:00",
+        "detector": "WFI09",
+        "flagged_core_pixels": 0,
+        "native_target_xy": [
+          2135.4978500514,
+          2190.8296608077685
+        ],
+        "native_compass": {
+          "N": [
+            0.9930799779787475,
+            0.11744001591336146
+          ],
+          "N_px_per_arcsec": 9.26134021412833,
+          "E": [
+            -0.14940641962551626,
+            0.9887758703440755
+          ],
+          "E_px_per_arcsec": 9.614318374394317
+        }
+      }
+    },
+    "target_max_pixel_snr": 36.795005794398925,
+    "neighbor_max_pixel_snr": {
+      "1252": 1.9930694834718843
+    },
+    "block_start_mjd_utc": {
+      "1": 61361.67598699074,
+      "2": 61373.97412915509
+    }
+  }
+}

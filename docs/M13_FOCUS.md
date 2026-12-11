@@ -46,6 +46,6 @@ The comparison uses 288 matched pair-visits. The focus-aware model reduced media
 
 ## Reproduction
 
-Use the [Docker command in the README](../README.md#diagnose-and-refit-the-m13-psf) under the 1.5-core, 2 GiB limits. The run is offline and uses read-only science inputs. Real outputs and their SQLite history are in `outputs/m13-focus/`. Simulation outputs and separate logs are in `data/simulation/m13-focus/`.
+Use the [Docker command in the README](PROJECT_GUIDE.md#diagnose-and-refit-the-m13-psf) under the 1.5-core, 2 GiB limits. The run is offline and uses read-only science inputs. Real outputs and their SQLite history are in `outputs/m13-focus/`. Simulation outputs and separate logs are in `data/simulation/m13-focus/`.
 
 Run 2 completed 48 field fits and four sets of 3,456 injections. Run 3 completed the 36 baseline-ablation fits. The real and all four simulation SQLite databases passed integrity checks. Peak measured usage was 1.00 CPU core and 487 MiB working memory.

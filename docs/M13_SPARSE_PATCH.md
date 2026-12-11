@@ -41,6 +41,6 @@ All 13 detections in the outer patch were 30% pulsations. Neither patch recovere
 
 ## Reproduction
 
-The [Docker command](../README.md#compare-a-less-crowded-m13-patch) runs offline with 1.5 CPU cores, 2 GiB memory, swap disabled, and one numerical thread. Science data and prior results are mounted read-only. Real results and the main SQLite database live under `outputs/m13-sparse-patch/`. Separate injection tables and SQLite databases are under `data/simulation/m13-sparse-patch/`.
+The [Docker command](PROJECT_GUIDE.md#compare-a-less-crowded-m13-patch) runs offline with 1.5 CPU cores, 2 GiB memory, swap disabled, and one numerical thread. Science data and prior results are mounted read-only. Real results and the main SQLite database live under `outputs/m13-sparse-patch/`. Separate injection tables and SQLite databases are under `data/simulation/m13-sparse-patch/`.
 
 The outer-patch run logged all 12 exposures and 24 field fits, and the simulations logged 20 sites and 2,880 trials per patch. All three SQLite databases passed integrity checks. The comparison peaked at 1.00 CPU core and 528 MiB working memory.

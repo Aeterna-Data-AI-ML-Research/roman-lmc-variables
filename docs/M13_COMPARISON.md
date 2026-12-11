@@ -38,6 +38,6 @@ At 30% amplitude, the original and second LMC patches recovered 195 and 248 of 3
 
 ## Reproduction and logs
 
-Use the [Docker commands](../README.md#compare-m13-with-the-lmc-controls). Both jobs are capped at 1.5 CPU cores and 2 GiB memory, with swap disabled. The analysis uses a read-only input mount and runs offline. The real-stage SQLite database is `outputs/m13-comparison/progress.sqlite3`. The simulations keep separate databases under `data/simulation/m13-comparison/`.
+Use the [Docker commands](PROJECT_GUIDE.md#compare-m13-with-the-lmc-controls). Both jobs are capped at 1.5 CPU cores and 2 GiB memory, with swap disabled. The analysis uses a read-only input mount and runs offline. The real-stage SQLite database is `outputs/m13-comparison/progress.sqlite3`. The simulations keep separate databases under `data/simulation/m13-comparison/`.
 
 Download run 2 verified all 12 files from the fresh mount after the first run could not reopen the newly published files. Analysis run 4 logged all 12 comparison slots, three field calibrations, and all three simulation jobs. All four SQLite databases passed integrity checks. The offline analysis peaked at 1.00 CPU core and 501 MiB working memory. The 10,368 simulated trials are separate from the real measurements.

@@ -30,7 +30,7 @@ Values are weighted mean squared prediction errors on held-out pixels. Each targ
 
 ## Reproduction
 
-Use the [Docker command](../README.md#search-for-variables-in-the-outer-m13-patch) with 1.5 CPU cores, 2 GiB memory, and swap and networking disabled. Science inputs and earlier analysis outputs are read-only. Outputs and SQLite history are under `outputs/m13-variables/`.
+Use the [Docker command](PROJECT_GUIDE.md#search-for-variables-in-the-outer-m13-patch) with 1.5 CPU cores, 2 GiB memory, and swap and networking disabled. Science inputs and earlier analysis outputs are read-only. Outputs and SQLite history are under `outputs/m13-variables/`.
 
 The first pass completed the field screen and then hit a SQLite argument collision when recording the first neighbor review. The final rerun records the disposition and the screen separately. The run history retains the original attempt.
 

@@ -33,6 +33,6 @@ The recovery test requires six usable visits, uses the archived uncertainties fo
 
 ## Reproduction and audit
 
-Run the [Docker commands](../README.md#cross-match-published-variables-in-the-outer-m13-patch) with 1.5 CPU cores and 2 GiB of memory, with swap disabled. Only the catalog containers use the network. The offline run mounts all inputs read-only and reuses the existing Roman measurements. Its peak measured usage was 1.00 CPU core and 179.5 MiB of working memory.
+Run the [Docker commands](PROJECT_GUIDE.md#cross-match-published-variables-in-the-outer-m13-patch) with 1.5 CPU cores and 2 GiB of memory, with swap disabled. Only the catalog containers use the network. The offline run mounts all inputs read-only and reuses the existing Roman measurements. Its peak measured usage was 1.00 CPU core and 179.5 MiB of working memory.
 
 `outputs/m13-known-variables/` contains `catalog_footprints.csv`, `known_variable_recovery.json`, `resources.csv`, and `progress.sqlite3`. The SQLite log records the query URLs, catalog and measurement checksums, footprint counts, and per-object quality counts. The first download attempt encountered a transient read-back failure after an atomic write to the Docker bind mount. Recording the checksum from the verified downloaded bytes resolved the retry. Run 2 fetched the catalogs, run 4 completed the final offline recovery test, and run 5 verified the Gaia DR4 class-specific flags. The SQLite integrity check returned `ok`.
