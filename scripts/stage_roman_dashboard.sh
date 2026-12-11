@@ -17,9 +17,11 @@ fi
 mkdir "$output"
 cp index.html "$output/"
 cp -R site "$output/site"
-for card do
-  mkdir -p "$output/$(dirname "$card")"
-  cp "$card" "$output/$card"
+for asset in "$@" docs/discoveries/variable-stars/*/files/measurements.json \
+  docs/discoveries/variable-stars/*/files/light_curves.csv; do
+  test -f "$asset"
+  mkdir -p "$output/$(dirname "$asset")"
+  cp "$asset" "$output/$asset"
 done
 
 # Nginx workers need read access even when the source volume reports owner-only modes.

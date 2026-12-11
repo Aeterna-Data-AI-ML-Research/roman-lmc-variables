@@ -1,4 +1,16 @@
 ARG DASHBOARD_BASE=nginx:stable-alpine@sha256:f0727776f9401cbf050049551a438f4a5343b007220b14c9432af54a0bb9a849
+ARG ARTICLE_BASE=python:3.13-alpine@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5
+
+FROM ${ARTICLE_BASE} AS article-renderer
+WORKDIR /repo
+RUN pip install --no-cache-dir --no-deps markdown-it-py==4.0.0 mdurl==0.1.2
+COPY scripts/render_dashboard_articles.py scripts/
+COPY docs/discoveries/ docs/discoveries/
+RUN python scripts/render_dashboard_articles.py /articles
+
+FROM scratch AS dashboard-articles
+COPY --from=article-renderer /articles/ /
+
 FROM ${DASHBOARD_BASE} AS staging
 WORKDIR /repo
 COPY index.html ./

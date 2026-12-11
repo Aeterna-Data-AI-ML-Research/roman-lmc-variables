@@ -2,9 +2,9 @@
 
 The [photometry dashboard](https://aeterna-data-ai-ml-research.github.io/roman-lmc-variables/site/) opens on the 33-visit LMC snapshot. Source explorer links such as `#field?source=1272&visit=16` restore the source, exposure, light curve, and available image stamp. The overview links to the later blend follow-up and transit studies. Visit diagnostics and Pipeline logs show the underlying archived measurements and run history.
 
-The project entry point forwards visitors to `site/` and preserves the selected view, source, and visit. The Pages workflow and the Docker image use the same staging script to copy the dashboard and the verified cards to their public paths.
+The project entry point forwards visitors to `site/` and preserves the selected view, source, and visit. The Pages workflow and the Docker image use the same staging script to publish the dashboard, articles, and their data files.
 
-Open [Discoveries](https://aeterna-data-ai-ml-research.github.io/roman-lmc-variables/site/#discoveries) for the three publication cards and source reports. The cards are served from their original files in the [discovery records](discoveries/README.md). Select a card to view the full-resolution image.
+Open [Discoveries](https://aeterna-data-ai-ml-research.github.io/roman-lmc-variables/site/#discoveries) to find the articles for WFI09-184508, WFI09-212287, and LMC-1272. Each card opens its article, where readers can open the full-resolution figure and download the source measurements. The WFI09 articles include the shared period and blend analysis and validation audit in full. The LMC-1272 article includes the complete manuscript draft.
 
 ## Serve with Docker
 
@@ -14,7 +14,7 @@ docker run --rm --cpus 1.5 --memory 2g --memory-swap 2g \
   -p 127.0.0.1:8000:80 roman-lmc-dashboard
 ```
 
-Open `http://127.0.0.1:8000/site/#discoveries`. The image contains the dashboard, its data snapshot, and the three cards. Report links open the source documentation on GitHub.
+Open `http://127.0.0.1:8000/site/#discoveries`. All three articles, cards, and linked measurement downloads are served by the container. Links to supplementary references outside the dashboard require network access.
 
 On a macOS volume where Docker reports an `xattr` error, build from a tar stream with the same dashboard files:
 
@@ -22,8 +22,26 @@ On a macOS volume where Docker reports an `xattr` error, build from a tar stream
 set -o pipefail
 COPYFILE_DISABLE=1 tar --no-xattrs --exclude='._*' --exclude='.DS_Store' -cf - \
   Dockerfile.dashboard Dockerfile.dashboard.dockerignore index.html site \
-  scripts/stage_roman_dashboard.sh docs/discoveries/variable-stars/*/files/card_*.png \
+  scripts/stage_roman_dashboard.sh scripts/render_dashboard_articles.py \
+  docs/discoveries/variable-stars \
   | docker build --network none -f Dockerfile.dashboard -t roman-lmc-dashboard -
+```
+
+## Update the articles
+
+Edit the Markdown in [the discovery records](discoveries/README.md) and regenerate the HTML in Docker. Commit the Markdown and generated HTML together. The Pages workflow compares the generated articles with the checked-in pages before deployment.
+
+```sh
+docker build -f Dockerfile.dashboard --target dashboard-articles \
+  --output type=local,dest=tmp/dashboard-articles/generated .
+cp -R tmp/dashboard-articles/generated/. site/discoveries/
+```
+
+On a volume with the macOS metadata issue, use the tar stream above and replace the final Docker command with:
+
+```sh
+docker build -f Dockerfile.dashboard --target dashboard-articles \
+  --output type=local,dest=tmp/dashboard-articles/generated -
 ```
 
 ## Update the data
