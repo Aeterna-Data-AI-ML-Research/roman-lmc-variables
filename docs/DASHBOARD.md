@@ -16,7 +16,7 @@ docker run --rm --cpus 1.5 --memory 2g --memory-swap 2g \
   -p 127.0.0.1:8000:80 roman-lmc-dashboard
 ```
 
-Open `http://127.0.0.1:8000/site/`. The container serves the ASCII artwork, full articles, figures, and measurement downloads. Links to supplementary references outside the dashboard require network access.
+Open `http://127.0.0.1:8000/site/`. The container serves the Roman exposure, full articles, figures, and measurement downloads. Links to supplementary references outside the dashboard require network access.
 
 On a macOS volume where Docker reports an `xattr` error, build from a tar stream with the same dashboard files:
 
@@ -24,22 +24,14 @@ On a macOS volume where Docker reports an `xattr` error, build from a tar stream
 set -o pipefail
 COPYFILE_DISABLE=1 tar --no-xattrs --exclude='._*' --exclude='.DS_Store' -cf - \
   Dockerfile.dashboard Dockerfile.dashboard.dockerignore index.html site \
-  scripts/stage_roman_dashboard.sh scripts/render_dashboard_articles.py scripts/render_dashboard_plate.mjs \
+  scripts/stage_roman_dashboard.sh scripts/render_dashboard_articles.py \
   docs/discoveries/variable-stars \
   | docker build --network none -f Dockerfile.dashboard -t roman-lmc-dashboard -
 ```
 
-## Regenerate the ASCII field image
+## Homepage exposure
 
-The homepage artwork is a still ASCII rendering of the archived `site/images/patch_block1.png` using [ASCII REST](https://ascii.rest/docs/kit-image/). The finished asset is bundled with the site and requires no external requests.
-
-```sh
-docker build -f Dockerfile.dashboard --target dashboard-plate \
-  --output type=local,dest=tmp/dashboard-home/plate .
-cp tmp/dashboard-home/plate/roman-wfi09-ascii.svg site/images/
-```
-
-For macOS volumes that require a tar context, use the tar stream above with the `dashboard-plate` target and a final `-` in place of `.`. The generator downloads the pinned package during its build.
+The homepage shows a detail of Figure 1B from the [discovery graphics](discoveries/variable-stars/GALLERY.md#location-map). The figure uses the calibrated WFI09/F146 exposure from visit `0101802001001001001` and labels all three candidates. The homepage frames the star field in CSS, and the **Full figure** link opens the original PNG with its axes and footprint map.
 
 ## Update the articles
 

@@ -4,13 +4,14 @@
 !scripts/
 !scripts/stage_roman_dashboard.sh
 !scripts/render_dashboard_articles.py
-!scripts/render_dashboard_plate.mjs
 !site/
 !site/**
 !docs/
 !docs/discoveries/
 !docs/discoveries/variable-stars/
 !docs/discoveries/variable-stars/*.md
+!docs/discoveries/variable-stars/files/
+!docs/discoveries/variable-stars/files/fig1_lmc_sky_and_detector_locations.png
 !docs/discoveries/variable-stars/*/
 !docs/discoveries/variable-stars/*/*.md
 !docs/discoveries/variable-stars/*/files/
