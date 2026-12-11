@@ -1,0 +1,44 @@
+.roman-site {
+  color-scheme: dark;
+  --color-bg: #0b111c;
+  --color-panel: #111b2a;
+  --color-fg: #e5edf8;
+  --color-fg-muted: #aabbd2;
+  --ink: #f3f7ff;
+  --sea: #a5caff;
+  --wash: #15233a;
+  --hairline: #28374d;
+  --cds-chart-grid: #26354a;
+  --cds-chart-muted: #8293ad;
+  --cds-chart-reference: #8b9bb1;
+  --cds-surface-popover: #17253c;
+  --cds-border: var(--hairline);
+  --series-1: #84bcfa;
+  --series-2: #f6b586;
+  --series-3: #c4abf9;
+  --display: Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  background: radial-gradient(ellipse at 75% 160px, #15233b 0, transparent 610px), var(--color-bg);
+}
+
+.roman-site .mast { background: #0b111c; border-bottom: 1px solid var(--hairline); }
+.roman-site .mast-inner { min-height: 65px; }
+.roman-site .brand { font-size: 19px; letter-spacing: -.025em; }
+.roman-site .aperture, .roman-site .aperture::before { border-color: var(--sea); }
+.roman-site .aperture::after { background: var(--sea); }
+.site-links { display: flex; align-items: center; gap: clamp(10px, 3vw, 32px); }
+.site-links a { min-height: 44px; font-size: 14px; }
+.site-links .repo { color: var(--sea); }
+.site-links a:hover { text-decoration: underline; }
+
+@media (max-width: 460px) {
+  .roman-site .mast-inner { min-height: 56px; }
+  .roman-site .brand { font-size: 16px; gap: 7px; white-space: nowrap; }
+  .roman-site .aperture { transform: rotate(-30deg) scale(.76); }
+  .site-links a { font-size: 12px; gap: 3px; }
+}
+@media (max-width: 360px) {
+  .roman-site .mast-inner { flex-wrap: wrap; gap: 0; }
+  .roman-site .brand { min-height: 44px; }
+  .site-links { flex-basis: 100%; justify-content: space-between; }
+}

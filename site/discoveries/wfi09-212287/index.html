@@ -7,13 +7,18 @@
   <title>WFI09-212287 · Roman Discoveries</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../dashboard.css">
+  <link rel="stylesheet" href="../../roman-theme.css">
   <link rel="stylesheet" href="../../article.css">
 </head>
-<body>
+<body class="roman-site">
   <a class="skip" href="#article">Skip to article</a>
   <header class="mast"><div class="mast-inner">
     <a class="brand" href="../../"><span class="aperture" aria-hidden="true"></span>Roman LMC</a>
-    <a class="repo" href="https://github.com/Aeterna-Data-AI-ML-Research/roman-lmc-variables">Repository <span aria-hidden="true">↗</span></a>
+    <nav class="site-links" aria-label="Main navigation">
+      <a href="../../#discoveries">Discoveries</a>
+      <a href="../../#dashboard">Dashboard</a>
+      <a class="repo" href="https://github.com/Aeterna-Data-AI-ML-Research/roman-lmc-variables">Repository <span aria-hidden="true">↗</span></a>
+    </nav>
   </div></header>
   <main class="article-page" id="article" tabindex="-1">
     <p class="article-back"><a href="../../#discoveries">← All discoveries</a></p>
@@ -24,9 +29,12 @@
           <a href="#discovery-card">Discovery card</a>
           <a href="#period-and-blend-analysis">Period and blend analysis</a>
           <a href="#validation-audit">Validation audit</a>
+          <a href="#files">Files</a>
         </nav>
       </header>
-      <p><strong>Status</strong> Blue periodic variable candidate. Its subtype, membership, and cross-detector phase coherence remain open.</p>
+      <div class="article-summary">
+        <div class="article-summary-copy">
+          <p><strong>Status</strong> Blue periodic variable candidate. Its subtype, membership, and cross-detector phase coherence remain open.</p>
 <div class="article-table" role="region" aria-label="Measurements" tabindex="0">
 <table>
 <thead>
@@ -61,11 +69,13 @@
 <li><a href="../../../docs/discoveries/variable-stars/wfi09-212287/files/card_WFI09_212287.png">300 DPI discovery card</a></li>
 <li><a href="../../../docs/discoveries/variable-stars/wfi09-212287/files/measurements.json">Source coordinates, period fit, and all eight Dataset Q band measurements</a></li>
 </ul>
-      <figure id="discovery-card">
-        <a href="../../../docs/discoveries/variable-stars/wfi09-212287/files/card_WFI09_212287.png"><img src="../../../docs/discoveries/variable-stars/wfi09-212287/files/card_WFI09_212287.png" alt="Finder images, difference map, and photometry for WFI09-212287" width="3720" height="3420" loading="lazy"></a>
-        <figcaption><a href="../../../docs/discoveries/variable-stars/wfi09-212287/files/card_WFI09_212287.png">Open the full-resolution discovery card</a></figcaption>
-      </figure>
-      <section aria-labelledby="period-and-blend-analysis">
+        </div>
+        <figure class="article-figure" id="discovery-card">
+          <a href="../../../docs/discoveries/variable-stars/wfi09-212287/files/card_WFI09_212287.png"><img src="../../../docs/discoveries/variable-stars/wfi09-212287/files/card_WFI09_212287.png" alt="Finder images, difference map, and photometry for WFI09-212287" width="3720" height="3420" loading="lazy"></a>
+          <figcaption><a href="../../../docs/discoveries/variable-stars/wfi09-212287/files/card_WFI09_212287.png">Open the full-resolution discovery card <span aria-hidden="true">↗</span></a></figcaption>
+        </figure>
+      </div>
+      <section class="article-report" aria-labelledby="period-and-blend-analysis">
 <h2 id="period-and-blend-analysis">Roman LMC sources 212287 and 184508</h2>
 <p>December 11, 2026. Follow-up used only cached Roman commissioning exposures and archived catalog results.</p>
 <h3 id="periods-and-blend-checks">Periods and blend checks</h3>
@@ -151,7 +161,7 @@ done
 </code></pre>
 <p>The archive under <code>outputs/roman-lmc-two-leads/20261211T065959Z/</code> includes the fitted scene time series, period and color JSON, mode diagnostics, neighbor leakage table, resource samples, and SQLite stage ledger. All archived hashes matched <code>SHA256SUMS</code>, and the SQLite integrity check returned <code>ok</code>. The maximum sampled working set was 334 MiB and CPU use peaked at 0.98 cores across all stages.</p>
 </section>
-<section aria-labelledby="validation-audit">
+<section class="article-report" aria-labelledby="validation-audit">
 <h2 id="validation-audit">Offline validation of Roman LMC sources 184508 and 212287</h2>
 <p>December 11, 2026. This audit reuses the cached WFI09 visits, Dataset Q photometry, and catalog receipts from the <a href="#period-and-blend-analysis">two-source period and blend analysis</a>.</p>
 <h3 id="phase-transfer-on-184508">Phase transfer on 184508</h3>

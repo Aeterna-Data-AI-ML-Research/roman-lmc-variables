@@ -6,6 +6,8 @@ The project entry point forwards visitors to `site/` and preserves the selected 
 
 Open [Discoveries](https://aeterna-data-ai-ml-research.github.io/roman-lmc-variables/site/#discoveries) to find the articles for WFI09-184508, WFI09-212287, and LMC-1272. Each summary links to its full article, where readers can open the original figure and download the source measurements. The WFI09 articles include the shared period and blend analysis and validation audit in full. The LMC-1272 article includes the complete manuscript draft.
 
+The homepage and discovery articles share the theme and navigation styles in `site/roman-theme.css`. The article layout is in `site/article.css`, with the figures beside the summaries on desktop and below them on mobile.
+
 ## Serve with Docker
 
 ```sh

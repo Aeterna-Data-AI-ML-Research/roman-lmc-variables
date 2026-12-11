@@ -82,7 +82,7 @@ def render_article(markdown, slug, name, card):
         section_id, label = SUPPORTING_REPORTS[report]
         contents.append(f'<a href="#{section_id}">{escape(label)}</a>')
         text = render_markdown(markdown, report, reports, section_id)
-        sections.append(f'<section aria-labelledby="{section_id}">\n{text}</section>')
+        sections.append(f'<section class="article-report" aria-labelledby="{section_id}">\n{text}</section>')
     contents_html = "\n          ".join(contents)
     sections_html = "\n".join(sections)
     image = "../../../" + (source.parent / "files" / card).as_posix()
@@ -95,13 +95,18 @@ def render_article(markdown, slug, name, card):
   <title>{name} · Roman Discoveries</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../dashboard.css">
+  <link rel="stylesheet" href="../../roman-theme.css">
   <link rel="stylesheet" href="../../article.css">
 </head>
-<body>
+<body class="roman-site">
   <a class="skip" href="#article">Skip to article</a>
   <header class="mast"><div class="mast-inner">
     <a class="brand" href="../../"><span class="aperture" aria-hidden="true"></span>Roman LMC</a>
-    <a class="repo" href="{REPOSITORY}">Repository <span aria-hidden="true">↗</span></a>
+    <nav class="site-links" aria-label="Main navigation">
+      <a href="../../#discoveries">Discoveries</a>
+      <a href="../../#dashboard">Dashboard</a>
+      <a class="repo" href="{REPOSITORY}">Repository <span aria-hidden="true">↗</span></a>
+    </nav>
   </div></header>
   <main class="article-page" id="article" tabindex="-1">
     <p class="article-back"><a href="../../#discoveries">← All discoveries</a></p>
@@ -111,13 +116,18 @@ def render_article(markdown, slug, name, card):
         <nav class="article-contents" aria-label="Article sections">
           <a href="#discovery-card">Discovery card</a>
           {contents_html}
+          <a href="#files">Files</a>
         </nav>
       </header>
-      {body.rstrip()}
-      <figure id="discovery-card">
-        <a href="{image}"><img src="{image}" alt="Finder images, difference map, and photometry for {name}" width="3720" height="3420" loading="lazy"></a>
-        <figcaption><a href="{image}">Open the full-resolution discovery card</a></figcaption>
-      </figure>
+      <div class="article-summary">
+        <div class="article-summary-copy">
+          {body.rstrip()}
+        </div>
+        <figure class="article-figure" id="discovery-card">
+          <a href="{image}"><img src="{image}" alt="Finder images, difference map, and photometry for {name}" width="3720" height="3420" loading="lazy"></a>
+          <figcaption><a href="{image}">Open the full-resolution discovery card <span aria-hidden="true">↗</span></a></figcaption>
+        </figure>
+      </div>
       {sections_html}
     </article>
     <footer class="site-foot"><a href="../../#discoveries">← All discoveries</a></footer>
