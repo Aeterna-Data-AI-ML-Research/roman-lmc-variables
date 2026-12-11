@@ -3,110 +3,56 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Roman LMC variables: pipeline data explorer</title>
-<style>
-:root {
-  color-scheme: light;
-  --font-anthropic-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-anthropic-serif: Georgia, "Times New Roman", serif;
-  --color-fg: #191919; --color-fg-muted: #5f5f5f; --color-bg: #fafaf8; --color-panel: #ffffff; --color-border-line: #e3e3e0;
-  --color-ok: #0aac23; --color-warn: #fbb315; --color-bad: #dc3c3d;
-  --cds-font-size-caption: 12px; --cds-font-size-body: 15px; --cds-font-size-heading: 19px; --cds-font-size-title: 30px; --cds-font-weight-medium: 600;
-  --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 16px; --cds-gap-lg: 24px; --cds-gap-xl: 32px;
-  --cds-pad-sm: 8px; --cds-pad-md: 12px; --cds-pad-lg: 16px; --cds-radius: 8px;
-  --cds-chart-muted: #c4c4c0; --cds-chart-grid: #ececea; --cds-chart-axis: #c9c9c5; --cds-chart-reference: #9c9c98;
-  --cds-text-secondary: #666666; --cds-surface-popover: #ffffff; --cds-border: #dddddb; --cds-shadow-popover: 0 4px 16px rgba(0,0,0,.12);
-  --series-1: #257de0; --series-2: #f47230; --series-3: #00b894; --series-4: #f2a600; --series-5: #ee7fac; --series-6: #008a17; --series-7: #6a4ce2; --series-8: #ec4647;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --color-fg: #efefef; --color-fg-muted: #a6a6a6; --color-bg: #141414; --color-panel: #1d1d1d; --color-border-line: #333333;
-    --cds-chart-muted: #555555; --cds-chart-grid: #2a2a2a; --cds-chart-axis: #4a4a4a; --cds-chart-reference: #777777;
-    --cds-text-secondary: #9c9c9c; --cds-surface-popover: #262626; --cds-border: #3a3a3a; --cds-shadow-popover: 0 4px 16px rgba(0,0,0,.5);
-    --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05; --series-5: #e24d8b; --series-6: #0aac23; --series-7: #9887ef; --series-8: #eb6263;
-  }
-}
-html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-body); line-height: 1.45; }
-#dash-root { max-width: 1280px; margin: 0 auto; padding: 24px 20px 48px; }
-.dash-select { font: inherit; font-size: 13px; padding: 4px 8px; border: 1px solid var(--color-border-line); border-radius: 6px; background-color: var(--color-panel); color: var(--color-fg); }
-.dash-skeleton { color: transparent !important; background: var(--color-border-line); border-radius: 4px; min-width: 2em; display: inline-block; }
-code { font-size: .92em; }
-.site-foot { margin-top: 32px; color: var(--color-fg-muted); font-size: 12px; }
-</style>
+<title>Field overview · Roman photometry</title>
+<meta name="description" content="Explore the Roman LMC source catalog, inspect individual observations, and review Roman and TESS transit benchmarks.">
+<link rel="stylesheet" href="dashboard.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
 <link rel="stylesheet" href="discoveries.css">
 <script src="vendor/d3.v7.min.js"></script>
 <script src="dash-shim.js"></script>
 </head>
 <body>
+<a class="skip" href="#main-content">Skip to content</a>
+<header class="mast"><div class="mast-inner">
+  <a class="brand" href="#overview"><span class="aperture" aria-hidden="true"></span>Roman photometry</a>
+  <a class="repo" href="https://github.com/Aeterna-Data-AI-ML-Research/roman-lmc-variables">Repository <span aria-hidden="true">↗</span></a>
+</div></header>
 <div id="dash-root">
-<style>
-.rl { display: flex; flex-direction: column; gap: var(--cds-gap-xl); }
-.rl h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
-.rl h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
-.rl h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
-.rl .lede { color: var(--color-fg-muted); margin: var(--cds-gap-sm) 0 0; max-width: 70ch; }
-.rl .sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0 0 var(--cds-gap-sm); max-width: 75ch; }
-.rl .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--cds-gap-md); }
-.rl .card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
-.rl .tile .lbl { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
-.rl .tile .num { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin-top: var(--cds-gap-xs); }
-.rl .tile .note { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin-top: var(--cds-gap-xs); }
-.rl .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--cds-gap-md); }
-.rl .chart { position: relative; width: 100%; min-height: 220px; }
-.rl .chart.tall { min-height: 340px; }
-.rl .chart svg { display: block; width: 100%; overflow: visible; }
-.rl .chart text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
-.rl .chart .axis path, .rl .chart .axis line { stroke: var(--cds-chart-axis); }
-.rl .chart .grid line { stroke: var(--cds-chart-grid); }
-.rl .chart .grid path { display: none; }
-.rl .chart .ref { stroke: var(--cds-chart-reference); stroke-dasharray: 3 3; }
-.rl .tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 6px 8px; font-size: var(--cds-font-size-caption); line-height: 1.4; white-space: nowrap; z-index: 5; }
-.rl .tip b { font-weight: var(--cds-font-weight-medium); }
-.rl .tip span { color: var(--cds-text-secondary); }
-.rl .legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-sm); }
-.rl .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
-.rl .legend i.sq { border-radius: 2px; }
-.rl .lg-ok { background: var(--color-ok); }
-.rl .lg-bad { background: var(--color-bad); }
-.rl .lg-0 { background: var(--chart-c0); }
-.rl .lg-1 { background: var(--chart-c1); }
-.rl .lg-2 { background: var(--chart-c2); }
-.rl .row { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; margin-bottom: var(--cds-gap-sm); }
-.rl .row label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
-.rl input.q { font: inherit; padding: 4px 8px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-bg); color: var(--color-fg); min-width: 160px; }
-.rl .tablewrap { overflow: auto; max-height: 520px; }
-.rl table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); }
-.rl th, .rl td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
-.rl th { position: sticky; top: 0; background: var(--color-panel); font-weight: var(--cds-font-weight-medium); }
-.rl td.num { text-align: right; font-variant-numeric: tabular-nums; }
-.rl td code { font-size: 11px; white-space: pre-wrap; word-break: break-all; color: var(--color-fg-muted); }
-.rl .st-ok::before { content: "✓ "; color: var(--color-ok); }
-.rl .st-bad::before { content: "✕ "; color: var(--color-bad); }
-.rl .err { color: var(--color-bad); font-size: var(--cds-font-size-caption); }
-.rl details summary { cursor: pointer; color: var(--color-fg-muted); }
-.rl .lg-m { background: var(--cds-chart-muted); }
-.rl .legend i.hollow { background: transparent; border: 2px solid var(--chart-c0); width: 6px; height: 6px; }
-.rl .chart.sq { min-height: 300px; }
-.rl .imgbox { position: relative; width: 100%; max-width: 560px; min-height: 200px; background: #000; border-radius: var(--cds-radius); overflow: hidden; }
-.rl .imgbox img { display: block; width: 100%; height: auto; image-rendering: auto; }
-.rl .imgbox svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.rl .legend i.ring0 { background: transparent; border: 2px solid var(--chart-c0); width: 6px; height: 6px; }
-.rl .legend i.ring2 { background: transparent; border: 2px solid var(--chart-c2); width: 6px; height: 6px; }
-.rl .stamps { position: relative; display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); min-height: 120px; }
-.rl figure.stamp { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; }
-.rl .stampimg { position: relative; width: 96px; height: 96px; border: 2px solid; border-radius: 4px; background-color: #000; background-repeat: no-repeat; image-rendering: pixelated; }
-.rl .stampimg svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.rl figure.stamp figcaption { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
-</style>
 
-<div class="rl">
-  <header id="top">
-    <h1>Roman LMC variables: what the pipeline logs hold</h1>
-    <p class="lede">The pipeline recorded <b data-draw="k-runs" data-source="summary" data-field="runs" data-row="0">—</b> runs (<b data-draw="k-failed" data-source="summary" data-field="failed_runs" data-row="0">—</b> failed and retried) across <b data-draw="k-dbs" data-source="summary" data-field="databases" data-row="0">—</b> progress databases. The original 33-visit WFI09/F146 screen flagged source 1272 for blend review. The <a href="#discoveries">Discoveries section</a> shows the follow-up on 1272 and two other variable-star candidates.</p>
-  </header>
-
-  <section id="discoveries" aria-labelledby="discoveries-title">
+<nav class="views" aria-label="Research dashboard">
+  <a href="#overview" aria-current="page">Overview</a><a href="#discoveries">Discoveries</a><a href="#field">Source explorer</a><a href="#observations">Visit diagnostics</a><a href="#operations">Pipeline logs</a>
+</nav>
+<main class="rl" id="main-content" tabindex="-1">
+  <section id="overview" data-view="overview" aria-labelledby="overview-title">
+    <div class="field-hero">
+      <div class="hero-copy">
+        <div class="instrument">Roman WFI <span>/</span> Program 1018</div>
+        <h1 id="overview-title">Large Magellanic Cloud</h1>
+        <p>Explore stellar variability across two observing blocks in a crowded field of the LMC.</p>
+        <a class="primary" href="#field?source=1272">Inspect source 1272 <span aria-hidden="true">→</span></a>
+      </div>
+      <figure class="hero-frame"><img src="images/patch_block1.png" alt="Calibrated WFI09 image of the crowded LMC star field in the first observing block."><figcaption>WFI09 / F146 <span>17 Nov 2026 · Block 1</span></figcaption></figure>
+    </div>
+    <dl class="metrics" aria-label="33-visit baseline sample">
+      <div><dt>Measured sources</dt><dd data-draw="measured-count">—</dd></div>
+      <div><dt>Screened sources</dt><dd data-draw="screened-count">—</dd></div>
+      <div><dt>Calibrated visits</dt><dd data-draw="visit-count">—</dd></div>
+      <div><dt>Held for blend review</dt><dd data-draw="review-count">—</dd></div>
+    </dl>
+    <div class="overview-grid">
+      <section class="finding"><div class="section-kicker">Variability review</div><h2>Source 1272</h2>
+        <p>The baseline screen flagged the nearby star 1252. In a later 45-visit refit, that neighbor stayed below a 1σ deviation while 1272 showed eight excursions of at least 3σ.</p>
+        <a class="text-link" href="https://github.com/Aeterna-Data-AI-ML-Research/roman-lmc-variables/blob/main/docs/BLEND_DIAGNOSIS.md">Read the blend follow-up <span aria-hidden="true">↗</span></a>
+      </section>
+      <section class="results"><h2>Transit studies</h2>
+        <a href="https://github.com/Aeterna-Data-AI-ML-Research/roman-lmc-variables/blob/main/docs/M13_CADENCE_SPREAD.md#depth-sweep-on-52-exposures"><strong>M13 depth sweep</strong><span>52 Roman exposures · injected transits</span><span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/Aeterna-Data-AI-ML-Research/roman-lmc-variables/blob/main/docs/LMC_TRANSIT_READINESS.md#independent-patch-and-dataset-decision"><strong>LMC sensitivity</strong><span>Independent patch · pixel-level recovery</span><span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/Aeterna-Data-AI-ML-Research/roman-lmc-variables/blob/main/docs/TESS_CANDIDATE_SEARCH_1000.md#results"><strong>TESS candidate search</strong><span>1,000 stars · frozen results and follow-up</span><span aria-hidden="true">↗</span></a>
+      </section>
+    </div>
+  </section>
+  <section id="discoveries" data-view="discoveries" hidden aria-labelledby="discoveries-title">
     <header class="discovery-header">
       <h2 id="discoveries-title">Discoveries</h2>
       <a href="https://github.com/Aeterna-Data-AI-ML-Research/roman-lmc-variables/blob/main/docs/discoveries/variable-stars/GALLERY.md">Publication gallery <span aria-hidden="true">↗</span></a>
@@ -144,125 +90,32 @@ code { font-size: .92em; }
       </article>
     </div>
   </section>
-
-  <section class="tiles" id="kpis">
-    <div class="card tile"><div class="lbl">Runs logged</div><div class="num" data-draw="t-runs" data-source="summary" data-field="runs" data-row="0">—</div><div class="note"><span data-draw="t-ok" data-source="summary" data-field="succeeded_runs" data-row="0">—</span> succeeded</div></div>
-    <div class="card tile"><div class="lbl">Events logged</div><div class="num" data-draw="t-events" data-source="summary" data-field="events" data-row="0">—</div><div class="note">stage starts, results and errors</div></div>
-    <div class="card tile"><div class="lbl">Visits in the LMC patch</div><div class="num" data-draw="t-visits" data-source="summary" data-field="visits" data-row="0">—</div><div class="note">two blocks, 17 and 30 Nov 2026</div></div>
-    <div class="card tile"><div class="lbl">Source 1272, FDR q (spatial PSF)</div><div class="num" data-draw="t-q" data-source="screen_1272" data-field="fdr_q" data-where="psf=spatial">—</div><div class="note">peak z <span data-draw="t-z" data-source="screen_1272" data-field="peak_z" data-where="psf=spatial">—</span>, <span data-draw="t-uv" data-source="screen_1272" data-field="usable_visits" data-where="psf=spatial">—</span> usable visits</div></div>
+  <section id="field" data-view="field" hidden>
+    <div class="section-kicker">WFI09 / F146</div><h1>Source explorer</h1>
+    <p class="lede">Select a screened source and inspect its measurements across both observing blocks.</p>
+    <nav class="section-links" aria-label="Source explorer sections"><a href="#c-lc">Light curve</a><a href="#area">Field maps</a><a href="#images">Detector images</a><a href="#s1272" data-source-only="1272">Blend evidence</a></nav>
   </section>
-
-  <section class="card" id="area">
-    <h2>Area of work</h2>
-    <p class="sub">All 33 visits fall on detector WFI09 in filter F146. The pipeline analyses one patch, about <b data-draw="a-w" data-source="area" data-field="width_arcsec" data-row="0">—</b>″ × <b data-draw="a-h" data-source="area" data-field="height_arcsec" data-row="0">—</b>″ on the sky, centred near RA <b data-draw="a-ra" data-source="area" data-field="ra_center" data-row="0">—</b>°, Dec <b data-draw="a-dec" data-source="area" data-field="dec_center" data-row="0">—</b>° in the LMC. The two blocks put that patch on different parts of the detector.</p>
-    <div class="grid2">
-      <div id="c-det">
-        <h3>Where the patch sits on WFI09 (pixels)</h3>
-        <div class="legend"><span><i class="sq lg-0"></i>Block 1 visits</span><span><i class="sq lg-1"></i>Block 2 visits</span></div>
-        <div class="chart" data-draw="det" data-source="footprint" role="img" aria-label="Detector map of WFI09 with the analysed patch outlined for each visit"></div>
-      </div>
-      <div id="c-sky">
-        <h3>Sources in the patch (RA, Dec)</h3>
-        <div class="legend"><span><i class="lg-m"></i>Measured, not screened</span><span><i class="lg-0"></i>Screened</span><span><i class="lg-2"></i>Selected source</span></div>
-        <div class="chart sq" data-draw="sky" data-source="sources" role="img" aria-label="Sky map of measured sources; click a screened source to see its light curve"></div>
-        <p class="sub">East is left. Click a screened source to load its light curve.</p>
-      </div>
-    </div>
-    <div id="c-lc" style="margin-top: var(--cds-gap-md)">
+  <section id="observations" data-view="observations" hidden><div class="section-kicker">LMC baseline</div><h1>Visit diagnostics</h1><p class="lede">Trace registration, guiding, and fit quality across the 33 exposures.</p></section>
+  <section id="operations" data-view="operations" hidden><div class="section-kicker">9 Dec 2026 snapshot</div><h1>Pipeline logs</h1><p class="lede">Inspect archived runs, search stage events, and check recorded files and resource usage.</p>
+    <nav class="section-links" aria-label="Pipeline sections"><a href="#timeline">Run timeline</a><a href="#explorer">Event log</a><a href="#files">File inventory</a><a href="#resources">Peak memory</a></nav></section>
+    <section id="c-lc" class="card" data-view="field" hidden>
       <div class="row">
-        <h3 style="margin:0">Light curve of source</h3>
+        <h2><label for="rl-src">Light curve for source</label></h2>
         <select id="rl-src" class="dash-select" aria-label="Source" data-draw="srcsel" data-source="sources"></select>
         <span class="sub" style="margin:0" data-draw="srcinfo">—</span>
       </div>
-      <div class="legend"><span><i class="lg-0"></i>Block 1 (17 Nov)</span><span><i class="lg-1"></i>Block 2 (30 Nov)</span><span><i class="hollow"></i>Not usable (flagged)</span></div>
+      <p class="sub">Elapsed hours are measured from each block’s first visit. Whiskers show the formal fit uncertainty in scaled flux. The blocks are about 12 days apart.</p>
+      <div class="legend"><span><i class="lg-0"></i>Block 1 (17 Nov)</span><span><i class="lg-1"></i>Block 2 (29–30 Nov)</span><span><i class="hollow"></i>Not usable (flagged)</span></div>
       <div class="chart" data-draw="lc" data-source="lightcurves" role="img" aria-label="Scaled flux per visit for the selected source"></div>
-    </div>
-  </section>
-
-  <section class="card" id="images">
-    <h2>The images themselves</h2>
-    <p class="sub">Rendered from the science array of the Roman L2 calibrated images (WFI09, F146) with an asinh stretch; north is not up, pixels are shown with detector y increasing upward. Saturated star cores show white in the patch and stamps.</p>
-    <div class="grid2">
-      <div id="c-full">
-        <h3>Whole WFI09 detector, visit 1 (17 Nov), binned 4×4</h3>
-        <div class="imgbox" data-draw="imgfull" data-source="image_patches" role="img" aria-label="Whole WFI09 detector image with the analysed patch outlined"></div>
-      </div>
-      <div id="c-patch">
-        <div class="row">
-          <h3 style="margin:0">The analysed patch at full resolution</h3>
-          <select id="rl-pb" class="dash-select" aria-label="Block">
-            <option value="1">Block 1 (17 Nov)</option>
-            <option value="2">Block 2 (30 Nov)</option>
-          </select>
-        </div>
-        <div class="legend"><span><i class="ring0"></i>Screened source</span><span><i class="ring2"></i>Selected source</span></div>
-        <div class="imgbox" data-draw="imgpatch" data-source="image_patches sources" role="img" aria-label="Full-resolution cutout of the analysed patch with screened sources circled"></div>
-        <p class="sub">Click a circle to select that source (also updates the light curve above).</p>
-      </div>
-    </div>
-    <div id="c-stamps" style="margin-top: var(--cds-gap-md)">
-      <h3>Source 1272 in every visit</h3>
-      <p class="sub">25 × 25 px around 1272 (inner circle) with its neighbour 1252 (dashed). Every stamp uses the same brightness scale, so a brighter core means more flux. The number under each is the pipeline's scaled flux.</p>
-      <div class="stamps" data-draw="stamps" data-source="stamps_1272"></div>
-    </div>
-  </section>
-
-  <section class="card" id="files">
-    <h2>Files on disk</h2>
-    <p class="sub">Everything under data/ and outputs/ in the local working folder: <b data-draw="f-n" data-source="file_totals" data-field="files" data-row="0">—</b> files, <b data-draw="f-gb" data-source="file_totals" data-field="gb" data-row="0">—</b> GB, of which <b data-draw="f-img" data-source="file_totals" data-field="images" data-row="0">—</b> are Roman L2 images of about 207 MB each.</p>
-    <h3>Storage by folder</h3>
-    <div class="chart" data-draw="fbars" data-source="files" role="img" aria-label="Storage used per folder"></div>
-    <h3 style="margin-top: var(--cds-gap-md)">File list</h3>
-    <div class="row">
-      <label for="rl-ff">Folder</label>
-      <select id="rl-ff" class="dash-select" aria-label="Folder" data-draw="ffsel" data-source="files"></select>
-      <label for="rl-fk">Kind</label>
-      <select id="rl-fk" class="dash-select" aria-label="Kind" data-draw="fksel" data-source="files"></select>
-      <input id="rl-fq" class="q" type="search" placeholder="Filter path" aria-label="Filter path">
-      <span class="sub" style="margin:0" data-draw="fcount">—</span>
-    </div>
-    <div class="tablewrap">
-      <table data-source="files" data-row-key="path">
-        <thead><tr><th data-field="path">Path</th><th data-field="kind">Kind</th><th data-field="size_mb">Size (MB)</th><th data-field="modified">Modified (UTC)</th><th data-field="image_role">Image set</th><th data-field="block">Block</th></tr></thead>
-        <tbody data-draw="ftable"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="card" id="timeline">
-    <h2>Pipeline runs over time</h2>
-    <p class="sub">Each bar is one run in one progress database, from start to finish (UTC). Failed runs were retried; most failures were bind-mount or staging errors.</p>
-    <div class="row">
-      <label for="rl-day">Day</label>
-      <select id="rl-day" class="dash-select" aria-label="Day">
-        <option value="2026-12-09">9 Dec 2026</option>
-        <option value="2026-12-08">8 Dec 2026</option>
-      </select>
-    </div>
-    <div class="legend"><span><i class="sq lg-ok"></i>Succeeded</span><span><i class="sq lg-bad"></i>Failed</span></div>
-    <div class="chart tall" data-draw="timeline" data-source="runs" role="img" aria-label="Gantt chart of pipeline runs by database over time"></div>
-  </section>
-
-  <section id="patch">
-    <h2>The 33-visit LMC patch, visit by visit</h2>
-    <p class="sub">Per-visit diagnostics from the joint photometry run and the pointing read-out, in observing order. Block 1 is 17 Nov, block 2 is 30 Nov.</p>
-    <div class="legend"><span><i class="lg-0"></i>Block 1</span><span><i class="lg-1"></i>Block 2</span></div>
-    <div class="grid2">
-      <div class="card" id="c-resid"><h3>Astrometric residual (px)</h3><div class="chart" data-draw="v-resid" data-source="visits" role="img" aria-label="Astrometric residual per visit"></div></div>
-      <div class="card" id="c-match"><h3>Astrometric matches</h3><div class="chart" data-draw="v-match" data-source="visits" role="img" aria-label="Astrometric matches per visit"></div></div>
-      <div class="card" id="c-clean"><h3>Clean measurements</h3><div class="chart" data-draw="v-clean" data-source="visits" role="img" aria-label="Clean measurements per visit"></div></div>
-      <div class="card" id="c-jit"><h3>Guiding jitter, major axis</h3><div class="chart" data-draw="v-jit" data-source="visits" role="img" aria-label="Guiding jitter major axis per visit"></div></div>
-      <div class="card" id="c-sky"><h3>Median unflagged science level</h3><div class="chart" data-draw="v-sky" data-source="visits" role="img" aria-label="Median science level per visit"></div></div>
-      <div class="card" id="c-off"><h3>Registration offset, x vs y (px)</h3><div class="chart" data-draw="v-off" data-source="visits" role="img" aria-label="Registration offsets scatter"></div></div>
-    </div>
-  </section>
-
-  <section id="s1272">
-    <h2>Candidate 1272</h2>
+      <div class="visit-readout"><div data-source-only="1272" data-draw="selected-stamp"></div><label for="visit-select">Inspect visit</label><select class="dash-select" id="visit-select" data-draw="visit-select"></select>
+      <span data-draw="visit-detail" aria-live="polite"></span></div>
+    </section>
+  <section id="s1272" data-source-only="1272" data-view="field" hidden>
+    <h2>Source 1272 evidence</h2><p class="evidence-note"><strong>33-visit baseline.</strong> The original screen held this source for blend review. The later local refit measured the neighbor during all eight target excursions. <a href="https://github.com/Aeterna-Data-AI-ML-Research/roman-lmc-variables/blob/main/docs/BLEND_DIAGNOSIS.md">45-visit follow-up ↗</a></p>
     <p class="sub">RA <span data-draw="s-ra" data-source="screen_1272" data-field="ra_deg" data-where="psf=spatial">—</span>°, Dec <span data-draw="s-dec" data-source="screen_1272" data-field="dec_deg" data-where="psf=spatial">—</span>°. Neighbour 1252 sits <span data-draw="s-sep" data-source="screen_1272" data-field="separation_px" data-where="psf=spatial">—</span> px away.</p>
     <div class="grid2">
       <div class="card" id="c-flux">
-        <h3>Local blend fit: target flux in low and high states</h3>
+        <h3>Local blend fit in low and high states</h3>
         <p class="sub">Dot is the fit at the catalogue position; the whisker spans fits shifted ±0.08 px.</p>
         <div class="legend"><span><i class="lg-0"></i>Low state</span><span><i class="lg-1"></i>High state</span></div>
         <div class="chart" data-draw="flux" data-source="blend_fits_1272" role="img" aria-label="Target flux per visit for source 1272"></div>
@@ -296,16 +149,94 @@ code { font-size: .92em; }
       </div>
     </div>
   </section>
+  <section class="card" id="area" data-view="field" hidden>
+    <h2>Field maps</h2>
+    <p class="sub">All 33 visits fall on detector WFI09 in filter F146. The pipeline analyses one patch, about <b data-draw="a-w" data-source="area" data-field="width_arcsec" data-row="0">—</b>″ × <b data-draw="a-h" data-source="area" data-field="height_arcsec" data-row="0">—</b>″ on the sky, centred near RA <b data-draw="a-ra" data-source="area" data-field="ra_center" data-row="0">—</b>°, Dec <b data-draw="a-dec" data-source="area" data-field="dec_center" data-row="0">—</b>° in the LMC. The two blocks put that patch on different parts of the detector.</p>
+    <div class="grid2">
+      <div id="c-det">
+        <h3>Where the patch sits on WFI09 (pixels)</h3>
+        <div class="legend"><span><i class="sq lg-0"></i>Block 1 visits</span><span><i class="sq lg-1"></i>Block 2 visits</span></div>
+        <div class="chart" data-draw="det" data-source="footprint" role="img" aria-label="Detector map of WFI09 with the analysed patch outlined for each visit"></div>
+      </div>
+      <div id="c-sky">
+        <h3>Sources in the patch (RA, Dec)</h3>
+        <div class="legend"><span><i class="lg-m"></i>Measured, not screened</span><span><i class="lg-0"></i>Screened</span><span><i class="lg-2"></i>Selected source</span></div>
+        <div class="chart sq" data-draw="sky" data-source="sources" role="img" aria-label="Sky map of measured sources; click a screened source to see its light curve"></div>
+        <p class="sub">East is left. Click a screened source to load its light curve.</p>
+      </div>
+    </div>
 
-  <section class="card" id="resources">
+  </section>
+
+  <section class="card" id="images" data-view="field" hidden>
+    <h2>Detector images</h2>
+    <p class="sub">Rendered from the science array of the Roman L2 calibrated images (WFI09, F146) with an asinh stretch. Detector y increases upward. Saturated star cores show white in the patch and stamps.</p>
+    <div class="grid2">
+      <div id="c-full">
+        <h3>Whole WFI09 detector, visit 1 (17 Nov), binned 4×4</h3>
+        <div class="imgbox" data-draw="imgfull" data-source="image_patches" role="img" aria-label="Whole WFI09 detector image with the analysed patch outlined"></div>
+      </div>
+      <div id="c-patch">
+        <div class="row">
+          <h3 style="margin:0">The analysed patch at full resolution</h3>
+          <select id="rl-pb" class="dash-select" aria-label="Block">
+            <option value="1">Block 1 (17 Nov)</option>
+            <option value="2">Block 2 (29–30 Nov)</option>
+          </select>
+        </div>
+        <div class="legend"><span><i class="ring0"></i>Screened source</span><span><i class="ring2"></i>Selected source</span></div>
+        <div class="imgbox" data-draw="imgpatch" data-source="image_patches sources" role="img" aria-label="Full-resolution cutout of the analysed patch with screened sources circled"></div>
+        <p class="sub">Click a circle to select that source (also updates the light curve in this view).</p>
+      </div>
+    </div>
+    <div data-source-only="1272" id="c-stamps" style="margin-top: var(--cds-gap-md)">
+      <h3>Source 1272 in every visit</h3>
+      <p class="sub">25 × 25 px around 1272 (inner circle) with its neighbour 1252 (dashed). Every stamp uses the same brightness scale, so a brighter core means more flux. The number under each is the pipeline's scaled flux.</p>
+      <div class="stamps" data-draw="stamps" data-source="stamps_1272"></div>
+    </div>
+  </section>
+
+  <section class="tiles" id="kpis" data-view="operations" hidden aria-label="Archived run totals">
+    <div class="card tile"><div class="lbl">Runs logged</div><div class="num" data-draw="t-runs" data-source="summary" data-field="runs" data-row="0">—</div><div class="note"><span data-draw="t-ok" data-source="summary" data-field="succeeded_runs" data-row="0">—</span> succeeded</div></div>
+    <div class="card tile"><div class="lbl">Events logged</div><div class="num" data-draw="t-events" data-source="summary" data-field="events" data-row="0">—</div><div class="note">stage starts, results and errors</div></div>
+  </section>
+  <section class="card" id="timeline" data-view="operations" hidden>
+    <h2>Pipeline runs over time</h2>
+    <p class="sub">Each bar is one run in one progress database, from start to finish (UTC). Failed runs were retried; most failures were bind-mount or staging errors.</p>
+    <div class="row">
+      <label for="rl-day">Day</label>
+      <select id="rl-day" class="dash-select" aria-label="Day">
+        <option value="2026-12-09">9 Dec 2026</option>
+        <option value="2026-12-08">8 Dec 2026</option>
+      </select>
+    </div>
+    <div class="legend"><span><i class="sq lg-ok"></i>Succeeded</span><span><i class="sq lg-bad"></i>Failed</span></div>
+    <div class="chart tall" data-draw="timeline" data-source="runs" role="img" aria-label="Gantt chart of pipeline runs by database over time"></div>
+  </section>
+
+  <section id="patch" data-view="observations" hidden>
+    <h2>The 33-visit LMC patch, visit by visit</h2>
+    <p class="sub">Per-visit diagnostics from the joint photometry run and the pointing read-out, in observing order. Block 1 is 17 Nov, block 2 spans 29–30 Nov UTC.</p>
+    <div class="legend"><span><i class="lg-0"></i>Block 1</span><span><i class="lg-1"></i>Block 2</span></div>
+    <div class="grid2">
+      <div class="card" id="c-resid"><h3>Astrometric residual (px)</h3><div class="chart" data-draw="v-resid" data-source="visits" role="img" aria-label="Astrometric residual per visit"></div></div>
+      <div class="card" id="c-match"><h3>Astrometric matches</h3><div class="chart" data-draw="v-match" data-source="visits" role="img" aria-label="Astrometric matches per visit"></div></div>
+      <div class="card" id="c-clean"><h3>Clean measurements</h3><div class="chart" data-draw="v-clean" data-source="visits" role="img" aria-label="Clean measurements per visit"></div></div>
+      <div class="card" id="c-jit"><h3>Guiding jitter, major axis</h3><div class="chart" data-draw="v-jit" data-source="visits" role="img" aria-label="Guiding jitter major axis per visit"></div></div>
+      <div class="card" id="c-sky-level"><h3>Median unflagged science level</h3><div class="chart" data-draw="v-sky" data-source="visits" role="img" aria-label="Median science level per visit"></div></div>
+      <div class="card" id="c-off"><h3>Registration offset, x vs y (px)</h3><div class="chart" data-draw="v-off" data-source="visits" role="img" aria-label="Registration offsets scatter"></div></div>
+    </div>
+  </section>
+
+  <section class="card" id="resources" data-view="operations" hidden>
     <h2>Peak memory per run</h2>
-    <p class="sub">From the resource monitor stage; the Mac's Docker limit was never approached.</p>
+    <p class="sub">Peak memory recorded by the resource monitor for each archived run.</p>
     <div class="chart" data-draw="res" data-source="resources" role="img" aria-label="Peak memory by run"></div>
   </section>
 
-  <section class="card" id="explorer">
+  <section class="card" id="explorer" data-view="operations" hidden>
     <h2>Event log explorer</h2>
-    <p class="sub">Every event from every database. Details are the stage's JSON payload (cut at 600 characters).</p>
+    <p class="sub">Filter the archived events by database, status, or text. Each row includes up to 600 characters of recorded details.</p>
     <div class="row">
       <label for="rl-db">Database</label>
       <select id="rl-db" class="dash-select" aria-label="Database" data-draw="dbsel" data-source="events"></select>
@@ -314,7 +245,7 @@ code { font-size: .92em; }
         <option value="">Any</option><option value="succeeded">Succeeded</option><option value="failed">Failed</option><option value="started">Started</option>
       </select>
       <input id="rl-q" class="q" type="search" placeholder="Filter stage or details" aria-label="Filter stage or details">
-      <span class="sub" style="margin:0" data-draw="evcount">—</span>
+      <span class="sub" style="margin:0" role="status" data-draw="evcount">—</span>
     </div>
     <div class="tablewrap">
       <table data-source="events" data-row-key="key">
@@ -324,11 +255,32 @@ code { font-size: .92em; }
     </div>
   </section>
 
-  <details>
+  <section class="card" id="files" data-view="operations" hidden>
+    <h2>Files on disk</h2>
+    <p class="sub">Everything under data/ and outputs/ in the local working folder: <b data-draw="f-n" data-source="file_totals" data-field="files" data-row="0">—</b> files, <b data-draw="f-gb" data-source="file_totals" data-field="gb" data-row="0">—</b> GB, of which <b data-draw="f-img" data-source="file_totals" data-field="images" data-row="0">—</b> are Roman L2 images of about 207 MB each.</p>
+    <h3>Storage by folder</h3>
+    <div class="chart" data-draw="fbars" data-source="files" role="img" aria-label="Storage used per folder"></div>
+    <h3 style="margin-top: var(--cds-gap-md)">File list</h3>
+    <div class="row">
+      <label for="rl-ff">Folder</label>
+      <select id="rl-ff" class="dash-select" aria-label="Folder" data-draw="ffsel" data-source="files"></select>
+      <label for="rl-fk">Kind</label>
+      <select id="rl-fk" class="dash-select" aria-label="Kind" data-draw="fksel" data-source="files"></select>
+      <input id="rl-fq" class="q" type="search" placeholder="Filter path" aria-label="Filter path">
+      <span class="sub" style="margin:0" role="status" data-draw="fcount">—</span>
+    </div>
+    <div class="tablewrap">
+      <table data-source="files" data-row-key="path">
+        <thead><tr><th data-field="path">Path</th><th data-field="kind">Kind</th><th data-field="size_mb">Size (MB)</th><th data-field="modified">Modified (UTC)</th><th data-field="image_role">Image set</th><th data-field="block">Block</th></tr></thead>
+        <tbody data-draw="ftable"></tbody>
+      </table>
+    </div>
+  </section>
+  <details data-view="operations" hidden>
     <summary>How these numbers were made</summary>
     <p class="sub">The pipeline writes a <code>progress.sqlite3</code> log next to each run's outputs, with two tables: <code>runs</code> (job, status, start, finish) and <code>events</code> (stage, status, time, JSON details). <code>src/dashboard/extract.py</code> read the twelve logs, <code>outputs/lmc-33/photometry.csv</code> and <code>variability.csv</code>, and a listing of the local <code>data/</code> and <code>outputs/</code> folders on 9 Dec 2026, and wrote the files in <code>site/data/</code>. <code>src/dashboard/render_images.py</code> rendered the images in <code>site/images/</code> from the Roman L2 ASDF files. Per-visit numbers come from the last successful lmc_33_photometry and lmc_33_pointing_diagnostics runs. RA/Dec of sources that were not screened is fitted from their detector positions. This page is a snapshot; rerun the scripts and commit the new files to update it.</p>
   </details>
-</div>
+</main>
 
 <script>
 window.RL = (function () {
@@ -459,14 +411,13 @@ window.RL = (function () {
 dash.calc('summary', {
   title: 'Run and event totals',
   description: 'Counts of runs, failed runs, events, databases and LMC patch visits.',
-  inputs: ['runs', 'events', 'visits'],
-  fn: (runs, events, visits) => [{
+  inputs: ['runs', 'events'],
+  fn: (runs, events) => [{
     runs: runs.length,
     succeeded_runs: runs.filter((r) => r.status === 'succeeded').length,
     failed_runs: runs.filter((r) => r.status === 'failed').length,
     databases: new Set(runs.map((r) => r.database)).size,
     events: events.length,
-    visits: visits.length,
   }],
 });
 
@@ -480,8 +431,7 @@ dash.calc('summary', {
       el.textContent = f(s.data[0][field]);
     });
   }
-  kpi('k-runs', 'runs', F.int); kpi('k-failed', 'failed_runs', F.int); kpi('k-dbs', 'databases', F.int);
-  kpi('t-runs', 'runs', F.int); kpi('t-ok', 'succeeded_runs', F.int); kpi('t-events', 'events', F.int); kpi('t-visits', 'visits', F.int);
+  kpi('t-runs', 'runs', F.int); kpi('t-ok', 'succeeded_runs', F.int); kpi('t-events', 'events', F.int);
   function scr(name, field, f) {
     dash.draw(name, (el) => {
       const s = dash.data('screen_1272');
@@ -491,7 +441,6 @@ dash.calc('summary', {
       el.textContent = f(r[field]);
     });
   }
-  scr('t-q', 'fdr_q', F.sci); scr('t-z', 'peak_z', F.f2); scr('t-uv', 'usable_visits', F.int);
   scr('s-ra', 'ra_deg', d3.format('.5f')); scr('s-dec', 'dec_deg', d3.format('.5f')); scr('s-sep', 'separation_px', F.f2);
 
   // timeline
@@ -576,7 +525,7 @@ dash.calc('summary', {
     const x = d3.scalePoint().domain(g.map((r) => r.visit)).range([m.l, W - m.r]).padding(0.5);
     svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(''));
     svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5));
-    const ax = svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickFormat((v) => { const r = g.find((d) => d.visit === v); return d3.utcFormat('%d %b')(new Date(r.utc)); }));
+    const ax = svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(g.filter((_, i) => W >= 420 || i % 2 === 0).map(r => r.visit)).tickFormat((v) => { const r = g.find((d) => d.visit === v); return d3.utcFormat('%d %b')(new Date(r.utc)); }));
     ax.selectAll('text').append('tspan').attr('x', 0).attr('dy', '1.2em').text((v) => d3.utcFormat('%H:%M')(new Date(g.find((d) => d.visit === v).utc)));
     svg.append('g').selectAll('line').data(g).join('line').attr('x1', (r) => x(r.visit)).attr('x2', (r) => x(r.visit)).attr('y1', (r) => y(r.lo)).attr('y2', (r) => y(r.hi)).style('stroke', (r) => RL.col(r.state === 'high' ? 1 : 0)).attr('stroke-width', 2);
     const T = RL.tip(el);
@@ -681,7 +630,7 @@ dash.calc('summary', {
   }
   dash.draw('evcount', (el) => {
     const f = filtered();
-    el.textContent = f == null ? '—' : RL.fmt.int(f.length) + ' events' + (f.length > 300 ? ', newest 300 shown' : '');
+    el.textContent = f == null ? '—' : !f.length ? 'No matching events. Change or clear the filters.' : RL.fmt.int(f.length) + ' events' + (f.length > 300 ? ', newest 300 shown' : '');
   });
   dash.draw('evtable', (tb) => {
     const f = filtered();
@@ -805,52 +754,23 @@ dash.calc('file_totals', {
       .style('cursor', (r) => (r.screened ? 'pointer' : 'default'))
       .on('pointermove', (ev, r) => T.show(ev, ['Source ' + r.source_id, ['RA, Dec', d3.format('.5f')(r.ra_deg) + ', ' + d3.format('.5f')(r.dec_deg) + (r.sky_from === 'fitted' ? ' (fitted)' : '')], ['Status', String(r.status).replace(/_/g, ' ')], ['Usable measurements', r.usable_measurements], ['Median flux', r.median_flux == null ? 'n/a' : F.f2(r.median_flux)]].concat(r.p_value != null ? [['p-value', F.sci(r.p_value)]] : [])))
       .on('pointerleave', () => T.hide())
-      .on('click', (ev, r) => { if (!r.screened) return; RL.state.src = r.source_id; dash.draw('sky'); dash.draw('lc'); dash.draw('srcsel'); dash.draw('srcinfo'); });
+      .on('click', (ev, r) => { if (!r.screened) return; RL.selectSource(r.source_id); });
   });
 
   // source selector
   dash.draw('srcsel', (sel) => {
     const st = dash.data('sources');
     const rows = st.status === 'ok' ? st.data.filter((r) => r.screened).sort((a, b) => a.p_value - b.p_value) : [];
+    if (rows.length && !rows.some(r => r.source_id === RL.state.src)) RL.selectSource(1272);
     sel.replaceChildren(...rows.map((r) => new Option(r.source_id + '  (p ' + F.sci(r.p_value) + ')', String(r.source_id))));
     sel.value = String(RL.state.src);
-    sel.onchange = () => { RL.state.src = +sel.value; dash.draw('sky'); dash.draw('lc'); dash.draw('srcinfo'); };
+    sel.onchange = () => { RL.selectSource(+sel.value); };
   });
   dash.draw('srcinfo', (el) => {
     const st = dash.data('sources');
     const r = st.status === 'ok' && st.data.find((d) => d.source_id === RL.state.src);
-    el.textContent = r ? String(r.status).replace(/_/g, ' ') + ' · peak z ' + F.f2(r.peak_z) + (r.neighbor_id ? ' · nearest neighbour ' + r.neighbor_id : '') : '—';
-  });
-
-  // light curve
-  dash.draw('lc', (el) => {
-    const st = dash.data('lightcurves');
-    if (st.status !== 'ok') return RL.placeholder(el, st);
-    el.classList.remove('dash-skeleton'); el.replaceChildren();
-    RL.setColorVars(el.closest('.rl'));
-    const rows = st.data.filter((r) => r.source_id === RL.state.src).sort((a, b) => a.index - b.index);
-    if (!rows.length) { el.textContent = 'No measurements for this source.'; return; }
-    const vs = dash.data('visits');
-    const vmap = new Map((vs.status === 'ok' ? vs.data : []).map((v) => [v.index, v]));
-    const W = el.clientWidth || 600, H = 240;
-    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
-    const basis = rows.some((r) => r.usable) ? rows.filter((r) => r.usable) : rows;
-    const y = d3.scaleLinear().domain([d3.min(basis, (r) => r.scaled_flux - r.flux_err), d3.max(basis, (r) => r.scaled_flux + r.flux_err)]).nice(5);
-    const ml = RL.measure(svg, y.ticks(5).map(String)) + 10;
-    const m = { l: ml, r: 10, t: 8, b: 26 };
-    y.range([H - m.b, m.t]);
-    const x = d3.scaleLinear().domain([0.5, 33.5]).range([m.l, W - m.r]);
-    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(''));
-    svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5));
-    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.min(11, Math.floor(W / 50))).tickFormat((d) => 'v' + d));
-    const yc = (v) => Math.max(m.t, Math.min(H - m.b, y(v)));
-    svg.append('g').selectAll('line').data(rows).join('line').attr('x1', (r) => x(r.index)).attr('x2', (r) => x(r.index))
-      .attr('y1', (r) => yc(r.scaled_flux - r.flux_err)).attr('y2', (r) => yc(r.scaled_flux + r.flux_err)).style('stroke', (r) => RL.col(r.block - 1)).attr('stroke-width', 1.5).style('opacity', (r) => (r.usable ? 1 : 0.4));
-    const T = RL.tip(el);
-    svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx', (r) => x(r.index)).attr('cy', (r) => yc(r.scaled_flux)).attr('r', 4.5)
-      .style('fill', (r) => (r.usable ? RL.col(r.block - 1) : 'var(--color-panel)')).style('stroke', (r) => (r.usable ? 'var(--color-panel)' : RL.col(r.block - 1))).attr('stroke-width', 2)
-      .on('pointermove', (ev, r) => { const v = vmap.get(r.index); T.show(ev, ['Visit ' + r.index + ' · block ' + r.block, ['UTC', v ? F.dt(new Date(v.utc)) : '?'], ['Scaled flux', F.f2(r.scaled_flux) + ' ± ' + F.f2(r.flux_err)], ['Reduced χ²', F.f2(r.reduced_chi2)], ['Usable', r.usable ? 'yes' : 'no']]); })
-      .on('pointerleave', () => T.hide());
+    const labels = { neighbor_not_measurable: 'Held for blend review', neighbor_coincident: 'Coincident neighbor excursion', below_screen: 'Below variability threshold' };
+    el.textContent = r ? 'Baseline · ' + (labels[r.status] || r.status) + ' · peak z ' + F.f2(r.peak_z) + (r.neighbor_id ? ' · nearest neighbour ' + r.neighbor_id : '') : '—';
   });
 
   // storage by folder
@@ -862,14 +782,18 @@ dash.calc('file_totals', {
     const W = el.clientWidth || 600, bh = 14, gap = 6, H = g.length * (bh + gap) + 6;
     const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
     const ml = RL.measure(svg, g.map((r) => r.folder)) + 10;
-    const x = d3.scaleLinear().domain([0, d3.max(g, (r) => r.mb)]).range([ml, W - 120]);
+    const compact = W < ml + 215;
+    const stride = compact ? 36 : bh + gap;
+    const labelWidth = compact ? 0 : ml;
+    svg.attr('height', g.length * stride + 6).attr('viewBox', [0, 0, W, g.length * stride + 6]);
+    const x = d3.scaleLinear().domain([0, d3.max(g, (r) => r.mb)]).range([labelWidth, W - 120]);
     const T = RL.tip(el);
     g.forEach((r, i) => {
-      const yy = i * (bh + gap);
-      svg.append('text').attr('x', ml - 8).attr('y', yy + bh - 3).attr('text-anchor', 'end').text(r.folder);
-      svg.append('rect').attr('x', ml).attr('y', yy).attr('height', bh).attr('rx', 2).attr('width', Math.max(2, x(r.mb) - ml)).style('fill', RL.col(0))
+      const yy = i * stride + (compact ? 14 : 0);
+      svg.append('text').attr('x', compact ? 0 : ml - 8).attr('y', compact ? yy - 2 : yy + bh - 3).attr('text-anchor', compact ? 'start' : 'end').text(r.folder);
+      svg.append('rect').attr('x', labelWidth).attr('y', yy).attr('height', bh).attr('rx', 2).attr('width', Math.max(2, x(r.mb) - labelWidth)).style('fill', RL.col(0))
         .on('pointermove', (ev) => T.show(ev, [r.folder, ['Size', mb(r.mb)], ['Files', r.n]])).on('pointerleave', () => T.hide());
-      svg.append('text').attr('x', Math.max(ml + 2, x(r.mb)) + 4).attr('y', yy + bh - 3).text(mb(r.mb) + ' · ' + r.n + ' files');
+      svg.append('text').attr('x', Math.max(labelWidth + 2, x(r.mb)) + 4).attr('y', yy + bh - 3).text(mb(r.mb) + ' · ' + r.n + ' files');
     });
   });
 
@@ -891,7 +815,7 @@ dash.calc('file_totals', {
   }
   dash.draw('fcount', (el) => {
     const f = ffiltered();
-    el.textContent = f == null ? '—' : F.int(f.length) + ' files, ' + mb(d3.sum(f, (r) => r.size_mb));
+    el.textContent = f == null ? '—' : !f.length ? 'No matching files. Change or clear the filters.' : F.int(f.length) + ' files, ' + mb(d3.sum(f, (r) => r.size_mb));
   });
   dash.draw('ftable', (tb) => {
     const f = ffiltered();
@@ -965,9 +889,39 @@ dash.calc('file_totals', {
       .attr('stroke-width', (r) => (r.source_id === RL.state.src ? 2.5 : 1.2)).attr('vector-effect', 'non-scaling-stroke').style('cursor', 'pointer')
       .on('pointermove', (ev, r) => T.show(ev, ['Source ' + r.source_id, ['Detector x, y', F.f2(r[xf]) + ', ' + F.f2(r[yf])], ['Status', String(r.status).replace(/_/g, ' ')], ['Median flux', r.median_flux == null ? 'n/a' : F.f2(r.median_flux)]]))
       .on('pointerleave', () => T.hide())
-      .on('click', (ev, r) => { RL.state.src = r.source_id; ['imgpatch', 'sky', 'lc', 'srcsel', 'srcinfo'].forEach((n) => dash.draw(n)); });
+      .on('click', (ev, r) => { RL.selectSource(r.source_id); });
   });
   document.querySelectorAll('#rl-pb').forEach((s) => s.addEventListener('change', () => { RL.state.pb = +s.value; dash.draw('imgpatch'); }));
+
+  function stampImage(r, nrows) {
+    const box = document.createElement('div');
+    box.className = 'stampimg';
+    const D = 96, cols = 11;
+    box.style.backgroundImage = `url(${IMG.stamps})`;
+    box.style.backgroundSize = `${cols * D}px ${nrows * D}px`;
+    box.style.backgroundPosition = `${-r.col * D}px ${-r.row * D}px`;
+    box.style.borderColor = RL.col(r.block - 1);
+    const s = d3.select(box).append('svg').attr('viewBox', `0 0 ${r.stamp_px} ${r.stamp_px}`);
+    const fy = (v) => r.stamp_px - v - 0.5, fx = (v) => v + 0.5;
+    s.append('circle').attr('cx', fx(r.dx_1272)).attr('cy', fy(r.dy_1272)).attr('r', 2.6).attr('fill', 'none').style('stroke', RL.col(2)).attr('stroke-width', 1).attr('vector-effect', 'non-scaling-stroke');
+    if (r.dx_1252 != null) s.append('circle').attr('cx', fx(r.dx_1252)).attr('cy', fy(r.dy_1252)).attr('r', 2.6).attr('fill', 'none').style('stroke', 'var(--cds-chart-muted)').attr('stroke-dasharray', '2 2').attr('stroke-width', 1).attr('vector-effect', 'non-scaling-stroke');
+    box.setAttribute('role', 'img');
+    box.setAttribute('aria-label', 'Visit ' + r.index + ' cutout. Solid ring marks 1272, dashed ring marks 1252.');
+    return box;
+  }
+
+  dash.draw('selected-stamp', (el) => {
+    const st = dash.data('stamps_1272');
+    if (st.status !== 'ok') return RL.placeholder(el, st);
+    el.classList.remove('dash-skeleton');
+    el.replaceChildren();
+    const row = st.data.find(r => r.index === RL.state.visit);
+    if (row) {
+      const caption = document.createElement('small');
+      caption.textContent = '1272 solid · 1252 dashed';
+      el.append(stampImage(row, Math.ceil(st.data.length / 11)), caption);
+    }
+  });
 
   dash.draw('stamps', (el) => {
     const st = dash.data('stamps_1272');
@@ -977,25 +931,14 @@ dash.calc('file_totals', {
     el.replaceChildren();
     const rows = st.data.slice().sort((a, b) => a.index - b.index);
     const T = RL.tip(el);
-    const D = 96;
     rows.forEach((r) => {
       const fig = document.createElement('figure');
       fig.className = 'stamp';
-      const box = document.createElement('div');
-      box.className = 'stampimg';
-      const k = D / r.tile_px, cols = 11, nrows = Math.ceil(rows.length / cols);
-      box.style.backgroundImage = `url(${IMG.stamps})`;
-      box.style.backgroundSize = `${cols * D}px ${nrows * D}px`;
-      box.style.backgroundPosition = `${-r.col * D}px ${-r.row * D}px`;
-      box.style.borderColor = RL.col(r.block - 1);
-      const s = d3.select(box).append('svg').attr('viewBox', `0 0 ${r.stamp_px} ${r.stamp_px}`);
-      const fy = (v) => r.stamp_px - v - 0.5, fx = (v) => v + 0.5;
-      s.append('circle').attr('cx', fx(r.dx_1272)).attr('cy', fy(r.dy_1272)).attr('r', 2.6).attr('fill', 'none').style('stroke', RL.col(2)).attr('stroke-width', 1).attr('vector-effect', 'non-scaling-stroke');
-      if (r.dx_1252 != null) s.append('circle').attr('cx', fx(r.dx_1252)).attr('cy', fy(r.dy_1252)).attr('r', 2.6).attr('fill', 'none').style('stroke', 'var(--cds-chart-muted)').attr('stroke-dasharray', '2 2').attr('stroke-width', 1).attr('vector-effect', 'non-scaling-stroke');
+      const box = stampImage(r, Math.ceil(rows.length / 11));
       const cap = document.createElement('figcaption');
       cap.textContent = 'v' + r.index + ' · ' + F.f2(r.scaled_flux) + (r.usable ? '' : ' (flagged)');
       fig.appendChild(box); fig.appendChild(cap);
-      fig.addEventListener('pointermove', (ev) => T.show(ev, ['Visit ' + r.index + ' · block ' + r.block, ['ID', r.visit], ['UTC', F.dt(new Date(r.utc.replace(' ', 'T').replace('+00:00', 'Z')))], ['Scaled flux', F.f2(r.scaled_flux) + ' ± ' + F.f2(r.flux_err)], ['Usable', r.usable ? 'yes' : 'no']]));
+      fig.addEventListener('pointermove', (ev) => T.show(ev, ['Visit ' + r.index + ' · block ' + r.block, ['ID', r.visit], ['UTC', F.dt(new Date(r.utc.replace(' ', 'T').replace('+00:00', 'Z')))], ['Scaled flux', F.f2(r.scaled_flux)], ['Usable', r.usable ? 'yes' : 'no']]));
       fig.addEventListener('pointerleave', () => T.hide());
       el.appendChild(fig);
     });
@@ -1003,7 +946,8 @@ dash.calc('file_totals', {
 })();
 </script>
 
-<p class="site-foot">Data snapshot: 9 Dec 2026, 11:33 UTC. Roman WFI Level 2 images from the MAST archive. Built with <a href="https://d3js.org">D3</a>.</p>
+<script src="workspace.js"></script>
+<footer class="site-foot">LMC dashboard snapshot · 9 Dec 2026, 11:33 UTC. Roman WFI Level 2 images from the MAST archive. Built with <a href="https://d3js.org">D3</a>.</footer>
 </div>
 </body>
 </html>

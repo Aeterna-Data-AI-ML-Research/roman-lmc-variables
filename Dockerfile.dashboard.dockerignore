@@ -1,0 +1,15 @@
+**
+!Dockerfile.dashboard
+!index.html
+!scripts/
+!scripts/stage_roman_dashboard.sh
+!site/
+!site/**
+!docs/
+!docs/discoveries/
+!docs/discoveries/variable-stars/
+!docs/discoveries/variable-stars/*/
+!docs/discoveries/variable-stars/*/files/
+!docs/discoveries/variable-stars/*/files/card_*.png
+**/._*
+**/.DS_Store

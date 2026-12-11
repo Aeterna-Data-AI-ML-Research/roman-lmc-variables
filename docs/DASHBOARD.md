@@ -2,18 +2,29 @@
 
 The [photometry dashboard](https://aeterna-data-ai-ml-research.github.io/roman-lmc-variables/site/) opens on the 33-visit LMC snapshot. Source explorer links such as `#field?source=1272&visit=16` restore the source, exposure, light curve, and available image stamp. The overview links to the later blend follow-up and transit studies. Visit diagnostics and Pipeline logs show the underlying archived measurements and run history.
 
-GitHub Pages serves the dashboard under `site/` and the card images under `docs/discoveries/` from the root of `main`.
+The project entry point forwards visitors to `site/` and preserves the selected view, source, and visit. The Pages workflow and the Docker image use the same staging script to copy the dashboard and the verified cards to their public paths.
 
 Open [Discoveries](https://aeterna-data-ai-ml-research.github.io/roman-lmc-variables/site/#discoveries) for the three publication cards and source reports. The cards are served from their original files in the [discovery records](discoveries/README.md). Select a card to view the full-resolution image.
 
-## Run locally
+## Serve with Docker
 
 ```sh
-python3 -m http.server --bind 127.0.0.1 8000
-# open http://127.0.0.1:8000/site/
+docker build -f Dockerfile.dashboard -t roman-lmc-dashboard .
+docker run --rm --cpus 1.5 --memory 2g --memory-swap 2g \
+  -p 127.0.0.1:8000:80 roman-lmc-dashboard
 ```
 
-(Opening `index.html` directly from disk will not load the data, because browsers block `fetch` from `file://`.)
+Open `http://127.0.0.1:8000/site/#discoveries`. The image contains the dashboard, its data snapshot, and the three cards. Report links open the source documentation on GitHub.
+
+On a macOS volume where Docker reports an `xattr` error, build from a tar stream with the same dashboard files:
+
+```sh
+set -o pipefail
+COPYFILE_DISABLE=1 tar --no-xattrs --exclude='._*' --exclude='.DS_Store' -cf - \
+  Dockerfile.dashboard Dockerfile.dashboard.dockerignore index.html site \
+  scripts/stage_roman_dashboard.sh docs/discoveries/variable-stars/*/files/card_*.png \
+  | docker build --network none -f Dockerfile.dashboard -t roman-lmc-dashboard -
+```
 
 ## Update the data
 

@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - "site/**"
+      - "index.html"
+      - "docs/discoveries/variable-stars/**/card_*.png"
+      - "scripts/stage_roman_dashboard.sh"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -28,8 +31,10 @@ jobs:
       - uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Stage the dashboard and discovery images
+        run: sh scripts/stage_roman_dashboard.sh _pages
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: _pages
       - id: deployment
         uses: actions/deploy-pages@v4

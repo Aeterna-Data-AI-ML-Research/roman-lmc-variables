@@ -1,6 +1,6 @@
 """Extract dashboard datasets from the pipeline's progress.sqlite3 logs.
 Usage: python3 extract.py <roman_root> <out_dir>"""
-import sqlite3, json, glob, os, sys
+import csv, math, sqlite3, json, glob, os, sys
 from datetime import datetime, timezone
 ROOT, OUT = sys.argv[1], sys.argv[2]
 CODE = open(__file__).read()
@@ -62,7 +62,17 @@ for _, d in events(p, "read_visit_pointing", pr):
         vis[d["visit"]].update(jitter_major=d["jitter_major"], jitter_minor=d["jitter_minor"],
             registration_scatter=d["registration_scatter"], guide_quality=d["guide_quality"])
 for i, k in enumerate(order): vis[k]["index"] = i + 1
-write("visits", [vis[k] for k in order], ["outputs/lmc-33/progress.sqlite3", "outputs/lmc-pointing/progress.sqlite3"])
+P = os.path.join(ROOT, "outputs/lmc-33/")
+ph = list(csv.DictReader(open(P + "photometry.csv")))
+# Flux and its formal fit error share one throughput correction per exposure.
+for row in ph:
+    visit = vis.get(row["visit"])
+    if visit is None or "flux_to_scaled" in visit:
+        continue
+    flux, scaled = float(row["flux"]), float(row["scaled_flux"])
+    if flux and math.isfinite(flux) and math.isfinite(scaled):
+        visit["flux_to_scaled"] = scaled / flux
+write("visits", [vis[k] for k in order], ["outputs/lmc-33/progress.sqlite3", "outputs/lmc-pointing/progress.sqlite3", "outputs/lmc-33/photometry.csv"])
 
 # 3. source 1272 local blend fits
 fits = []
@@ -126,9 +136,7 @@ write("resources", res, dbs)
 print({n: len(x) for n, x in [("runs", runs), ("events", evs), ("visits", vis), ("fits", fits), ("mc", mc), ("sc", sc), ("tr", tr), ("sites", sites), ("res", res)]})
 
 # ---- v2: files and work area (needs outputs/lmc-33/{photometry,variability}.csv and outputs/dashboard/inventory.json)
-import csv, math
 from collections import defaultdict
-P = os.path.join(ROOT, "outputs/lmc-33/")
 inv = json.load(open(os.path.join(ROOT, "outputs/dashboard/inventory.json")))
 def kind(p):
     n = os.path.basename(p)
@@ -161,7 +169,6 @@ for p, size, mt in inv:
 write("files", files, ["outputs/dashboard/inventory.json (file listing of data/ and outputs/)"])
 
 # sources: mean detector position per block, sky position for screened sources, affine sky fit for the rest
-ph = list(csv.DictReader(open(P + "photometry.csv")))
 va = {r["source_id"]: r for r in csv.DictReader(open(P + "variability.csv"))}
 pos = defaultdict(lambda: {1: [], 2: []})
 for r in ph:
@@ -195,6 +202,9 @@ for s in srcs:
 srcs.sort(key=lambda r: r["source_id"])
 write("sources", srcs, ["outputs/lmc-33/photometry.csv", "outputs/lmc-33/variability.csv",
       f"RA/Dec of unscreened sources: affine fit from block-1 detector x,y on {len(fit_rows)} screened sources, rms {resid.std():.3f} arcsec"])
+summary = {"measured": len(srcs), "screened": sum(row["screened"] for row in srcs),
+           "visits": len(vis), "blend_review": sum(row["status"] in ("neighbor_not_measurable", "neighbor_coincident") for row in srcs)}
+write("field_summary", [summary], ["outputs/lmc-33/photometry.csv", "outputs/lmc-33/variability.csv"])
 print("sky fit rms arcsec", resid.std(), resid.max())
 
 # light curves for screened sources

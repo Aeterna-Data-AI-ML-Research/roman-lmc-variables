@@ -42,7 +42,7 @@
 
   function runOne(name, el) {
     const d = draws[name];
-    if (!d) return;
+    if (!d || el.closest('[hidden]')) return;
     try {
       if (typeof d === 'function') d(el);
       else {
@@ -81,7 +81,7 @@
     setParams() {},
     resetParams() {},
     setLink() {},
-    refresh() {},
+    refresh: changed,
   };
 
   document.addEventListener('DOMContentLoaded', () => {
