@@ -4,6 +4,7 @@
 !scripts/
 !scripts/stage_roman_dashboard.sh
 !scripts/render_dashboard_articles.py
+!scripts/render_dashboard_plate.mjs
 !site/
 !site/**
 !docs/

@@ -100,7 +100,7 @@ def render_article(markdown, slug, name, card):
 <body>
   <a class="skip" href="#article">Skip to article</a>
   <header class="mast"><div class="mast-inner">
-    <a class="brand" href="../../#overview"><span class="aperture" aria-hidden="true"></span>Roman photometry</a>
+    <a class="brand" href="../../"><span class="aperture" aria-hidden="true"></span>Roman LMC</a>
     <a class="repo" href="{REPOSITORY}">Repository <span aria-hidden="true">↗</span></a>
   </div></header>
   <main class="article-page" id="article" tabindex="-1">

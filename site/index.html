@@ -3,37 +3,81 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Field overview · Roman photometry</title>
+<title>Roman LMC · Discoveries and photometry</title>
 <meta name="description" content="Explore the Roman LMC source catalog, inspect individual observations, and review Roman and TESS transit benchmarks.">
 <link rel="stylesheet" href="dashboard.css">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
-<link rel="stylesheet" href="discoveries.css">
+<link rel="stylesheet" href="homepage.css">
 <script src="vendor/d3.v7.min.js"></script>
 <script src="dash-shim.js"></script>
 </head>
-<body>
+<body class="roman-home">
 <a class="skip" href="#main-content">Skip to content</a>
-<header class="mast"><div class="mast-inner">
-  <a class="brand" href="#overview"><span class="aperture" aria-hidden="true"></span>Roman photometry</a>
-  <a class="repo" href="https://github.com/Aeterna-Data-AI-ML-Research/roman-lmc-variables">Repository <span aria-hidden="true">↗</span></a>
+<header class="mast" id="top"><div class="mast-inner">
+  <a class="brand" href="#top"><span class="aperture" aria-hidden="true"></span>Roman LMC</a>
+  <nav class="site-links" aria-label="Main navigation">
+    <a href="#discoveries">Discoveries</a>
+    <a href="#dashboard">Dashboard</a>
+    <a class="repo" href="https://github.com/Aeterna-Data-AI-ML-Research/roman-lmc-variables">Repository <span aria-hidden="true">↗</span></a>
+  </nav>
 </div></header>
 <div id="dash-root">
-
-<nav class="views" aria-label="Research dashboard">
-  <a href="#overview" aria-current="page">Overview</a><a href="#discoveries">Discoveries</a><a href="#field">Source explorer</a><a href="#observations">Visit diagnostics</a><a href="#operations">Pipeline logs</a>
-</nav>
-<main class="rl" id="main-content" tabindex="-1">
-  <section id="overview" data-view="overview" aria-labelledby="overview-title">
-    <div class="field-hero">
-      <div class="hero-copy">
-        <div class="instrument">Roman WFI <span>/</span> Program 1018</div>
-        <h1 id="overview-title">Large Magellanic Cloud</h1>
-        <p>Explore stellar variability across two observing blocks in a crowded field of the LMC.</p>
-        <a class="primary" href="#field?source=1272">Inspect source 1272 <span aria-hidden="true">→</span></a>
-      </div>
-      <figure class="hero-frame"><img src="images/patch_block1.png" alt="Calibrated WFI09 image of the crowded LMC star field in the first observing block."><figcaption>WFI09 / F146 <span>17 Nov 2026 · Block 1</span></figcaption></figure>
+<main id="main-content" tabindex="-1">
+  <div class="home-intro">
+    <div class="home-intro-copy">
+      <p class="home-label">Nancy Grace Roman Space Telescope</p>
+      <h1 id="home-title">Variable stars in the <span>Large Magellanic Cloud</span></h1>
+      <p class="home-deck">Read the evidence for three variable-star candidates observed during Roman commissioning, then explore the photometry behind the findings.</p>
+      <a class="home-jump" href="#dashboard">Explore the dashboard <span aria-hidden="true">↓</span></a>
     </div>
+    <figure class="field-plate">
+      <div class="field-plate-label"><span>WFI09 / F146</span><span>17 Nov 2026</span></div>
+      <div class="field-plate-image">
+        <img src="images/roman-wfi09-ascii.svg" alt="ASCII rendering of a crowded Large Magellanic Cloud star field observed by Roman's Wide Field Instrument" fetchpriority="high">
+      </div>
+      <figcaption>Roman commissioning field <span>ASCII rendering</span></figcaption>
+    </figure>
+  </div>
+  <section id="discoveries" aria-labelledby="discoveries-title">
+    <header class="discovery-header">
+      <h2 id="discoveries-title">Discoveries</h2>
+      <a href="https://github.com/Aeterna-Data-AI-ML-Research/roman-lmc-variables/blob/main/docs/discoveries/variable-stars/GALLERY.md">Figures and data <span aria-hidden="true">↗</span></a>
+    </header>
+    <div class="discovery-grid">
+      <article class="discovery-card">
+        <h3>WFI09-184508</h3>
+        <p class="discovery-measurement">2.641 <span>h</span> / 2.310 <span>h</span></p>
+        <p class="discovery-summary">Two signals support a multiperiodic pulsator candidate. The second repeated at its predicted phase in 133 additional visits.</p>
+        <a class="discovery-report" href="discoveries/wfi09-184508/" aria-label="Read the article for WFI09-184508">Read article <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="discovery-card">
+        <h3>WFI09-212287</h3>
+        <p class="discovery-measurement">10.067 <span>h</span></p>
+        <p class="discovery-summary">A blue variable candidate with a nearly sinusoidal signal. Its subtype and whether the phase holds across detectors remain open.</p>
+        <a class="discovery-report" href="discoveries/wfi09-212287/" aria-label="Read the article for WFI09-212287">Read article <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="discovery-card">
+        <h3>LMC-1272</h3>
+        <p class="discovery-measurement">45 <span>exposures</span></p>
+        <p class="discovery-summary">Native-pixel fits localize the variability near source 1272 in a crowded scene. Its period and variability class remain open.</p>
+        <a class="discovery-report" href="discoveries/lmc-1272/" aria-label="Read the article for LMC-1272">Read article <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </section>
+  <section id="dashboard" aria-labelledby="dashboard-title" tabindex="-1">
+    <header class="dashboard-heading">
+      <h2 id="dashboard-title">Research dashboard</h2>
+      <p class="home-label">Program 1018 · WFI09 / F146</p>
+    </header>
+    <nav class="views" aria-label="Research dashboard">
+      <a href="#overview" aria-current="page">Overview</a>
+      <a href="#field">Source explorer</a>
+      <a href="#observations">Visit diagnostics</a>
+      <a href="#operations">Pipeline logs</a>
+    </nav>
+    <div class="rl">
+  <section id="overview" data-view="overview" aria-label="Observation overview">
     <dl class="metrics" aria-label="33-visit baseline sample">
       <div><dt>Measured sources</dt><dd data-draw="measured-count">—</dd></div>
       <div><dt>Screened sources</dt><dd data-draw="screened-count">—</dd></div>
@@ -44,6 +88,7 @@
       <section class="finding"><div class="section-kicker">Variability review</div><h2>Source 1272</h2>
         <p>The baseline screen flagged the nearby star 1252. In a later 45-visit refit, that neighbor stayed below a 1σ deviation while 1272 showed eight excursions of at least 3σ.</p>
         <a class="text-link" href="https://github.com/Aeterna-Data-AI-ML-Research/roman-lmc-variables/blob/main/docs/BLEND_DIAGNOSIS.md">Read the blend follow-up <span aria-hidden="true">↗</span></a>
+        <a class="text-link inspect-source" href="#field?source=1272">Inspect source 1272 <span aria-hidden="true">→</span></a>
       </section>
       <section class="results"><h2>Transit studies</h2>
         <a href="https://github.com/Aeterna-Data-AI-ML-Research/roman-lmc-variables/blob/main/docs/M13_CADENCE_SPREAD.md#depth-sweep-on-52-exposures"><strong>M13 depth sweep</strong><span>52 Roman exposures · injected transits</span><span aria-hidden="true">↗</span></a>
@@ -52,51 +97,13 @@
       </section>
     </div>
   </section>
-  <section id="discoveries" data-view="discoveries" hidden aria-labelledby="discoveries-title">
-    <header class="discovery-header">
-      <h2 id="discoveries-title">Discoveries</h2>
-      <a href="https://github.com/Aeterna-Data-AI-ML-Research/roman-lmc-variables/blob/main/docs/discoveries/variable-stars/GALLERY.md">Publication gallery <span aria-hidden="true">↗</span></a>
-    </header>
-    <div class="discovery-grid">
-      <article class="card discovery-card">
-        <a class="discovery-preview" href="discoveries/wfi09-184508/" aria-label="Read the article for WFI09-184508">
-          <img src="../docs/discoveries/variable-stars/wfi09-184508/files/card_WFI09_184508.png" alt="Finder images, difference map, and photometry for WFI09-184508" width="3720" height="3420" loading="lazy" decoding="async">
-        </a>
-        <div class="discovery-content">
-          <h3>WFI09-184508</h3>
-          <p>Two short-period signals at 2.641 and 2.310 hours.</p>
-          <a class="discovery-report" href="discoveries/wfi09-184508/" aria-label="Read the article for WFI09-184508">Read article <span aria-hidden="true">→</span></a>
-        </div>
-      </article>
-      <article class="card discovery-card">
-        <a class="discovery-preview" href="discoveries/wfi09-212287/" aria-label="Read the article for WFI09-212287">
-          <img src="../docs/discoveries/variable-stars/wfi09-212287/files/card_WFI09_212287.png" alt="Finder images, difference map, and photometry for WFI09-212287" width="3720" height="3420" loading="lazy" decoding="async">
-        </a>
-        <div class="discovery-content">
-          <h3>WFI09-212287</h3>
-          <p>Blue periodic variable candidate with a 10.067-hour signal.</p>
-          <a class="discovery-report" href="discoveries/wfi09-212287/" aria-label="Read the article for WFI09-212287">Read article <span aria-hidden="true">→</span></a>
-        </div>
-      </article>
-      <article class="card discovery-card">
-        <a class="discovery-preview" href="discoveries/lmc-1272/" aria-label="Read the article for LMC-1272">
-          <img src="../docs/discoveries/variable-stars/lmc-1272/files/card_LMC_1272.png" alt="Finder images, difference map, and photometry for LMC-1272" width="3720" height="3420" loading="lazy" decoding="async">
-        </a>
-        <div class="discovery-content">
-          <h3>LMC-1272</h3>
-          <p>F146 variability localized near a resolved source. Its period remains open.</p>
-          <a class="discovery-report" href="discoveries/lmc-1272/" aria-label="Read the article for LMC-1272">Read article <span aria-hidden="true">→</span></a>
-        </div>
-      </article>
-    </div>
-  </section>
   <section id="field" data-view="field" hidden>
-    <div class="section-kicker">WFI09 / F146</div><h1>Source explorer</h1>
+    <div class="section-kicker">WFI09 / F146</div><h3>Source explorer</h3>
     <p class="lede">Select a screened source and inspect its measurements across both observing blocks.</p>
     <nav class="section-links" aria-label="Source explorer sections"><a href="#c-lc">Light curve</a><a href="#area">Field maps</a><a href="#images">Detector images</a><a href="#s1272" data-source-only="1272">Blend evidence</a></nav>
   </section>
-  <section id="observations" data-view="observations" hidden><div class="section-kicker">LMC baseline</div><h1>Visit diagnostics</h1><p class="lede">Trace registration, guiding, and fit quality across the 33 exposures.</p></section>
-  <section id="operations" data-view="operations" hidden><div class="section-kicker">9 Dec 2026 snapshot</div><h1>Pipeline logs</h1><p class="lede">Inspect archived runs, search stage events, and check recorded files and resource usage.</p>
+  <section id="observations" data-view="observations" hidden><div class="section-kicker">LMC baseline</div><h3>Visit diagnostics</h3><p class="lede">Trace registration, guiding, and fit quality across the 33 exposures.</p></section>
+  <section id="operations" data-view="operations" hidden><div class="section-kicker">9 Dec 2026 snapshot</div><h3>Pipeline logs</h3><p class="lede">Inspect archived runs, search stage events, and check recorded files and resource usage.</p>
     <nav class="section-links" aria-label="Pipeline sections"><a href="#timeline">Run timeline</a><a href="#explorer">Event log</a><a href="#files">File inventory</a><a href="#resources">Peak memory</a></nav></section>
     <section id="c-lc" class="card" data-view="field" hidden>
       <div class="row">
@@ -280,6 +287,8 @@
     <summary>How these numbers were made</summary>
     <p class="sub">The pipeline writes a <code>progress.sqlite3</code> log next to each run's outputs, with two tables: <code>runs</code> (job, status, start, finish) and <code>events</code> (stage, status, time, JSON details). <code>src/dashboard/extract.py</code> read the twelve logs, <code>outputs/lmc-33/photometry.csv</code> and <code>variability.csv</code>, and a listing of the local <code>data/</code> and <code>outputs/</code> folders on 9 Dec 2026, and wrote the files in <code>site/data/</code>. <code>src/dashboard/render_images.py</code> rendered the images in <code>site/images/</code> from the Roman L2 ASDF files. Per-visit numbers come from the last successful lmc_33_photometry and lmc_33_pointing_diagnostics runs. RA/Dec of sources that were not screened is fitted from their detector positions. This page is a snapshot; rerun the scripts and commit the new files to update it.</p>
   </details>
+    </div>
+  </section>
 </main>
 
 <script>

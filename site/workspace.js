@@ -2,6 +2,8 @@
 (() => {
   const views = [...document.querySelectorAll('[data-view]')];
   const links = [...document.querySelectorAll('.views a')];
+  const dashboard = document.getElementById('dashboard');
+  const homeTitle = document.title;
   const state = RL.state;
   state.visit = 1;
   let view = 'overview';
@@ -45,7 +47,8 @@
     const [anchor, query] = location.hash.slice(1).split('?');
     if (anchor === 'main-content') return;
     const target = document.getElementById(anchor);
-    view = target?.closest('[data-view]')?.dataset.view || 'overview';
+    const requestedView = target?.closest('[data-view]')?.dataset.view;
+    view = requestedView || 'overview';
     if (view === 'field') {
       const params = new URLSearchParams(query);
       // A plain link to the field always opens the baseline follow-up source.
@@ -59,12 +62,16 @@
       else link.removeAttribute('aria-current');
     }
     const active = links.find(link => link.hasAttribute('aria-current'));
-    document.title = active.textContent + ' · Roman photometry';
+    document.title = requestedView ? active.textContent + ' · Roman photometry' : homeTitle;
     dash.refresh();
-    if (focus) {
-      document.getElementById('main-content').focus({ preventScroll: true });
-      if (target && target.id !== view) target.scrollIntoView();
-      else window.scrollTo(0, 0);
+    if (target) {
+      const destination = requestedView && anchor === view ? dashboard : target;
+      if (focus && destination === dashboard && !dashboard.contains(document.activeElement)) {
+        dashboard.focus({ preventScroll: true });
+      }
+      destination.scrollIntoView();
+    } else if (focus) {
+      window.scrollTo(0, 0);
     }
   }
 

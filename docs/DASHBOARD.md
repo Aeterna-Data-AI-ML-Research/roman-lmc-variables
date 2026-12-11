@@ -1,10 +1,10 @@
 # Pipeline data explorer
 
-The [photometry dashboard](https://aeterna-data-ai-ml-research.github.io/roman-lmc-variables/site/) opens on the 33-visit LMC snapshot. Source explorer links such as `#field?source=1272&visit=16` restore the source, exposure, light curve, and available image stamp. The overview links to the later blend follow-up and transit studies. Visit diagnostics and Pipeline logs show the underlying archived measurements and run history.
+The [Roman LMC homepage](https://aeterna-data-ai-ml-research.github.io/roman-lmc-variables/site/) presents three discovery summaries above the 33-visit research dashboard. `#dashboard` jumps to the dashboard and `#discoveries` jumps to the article summaries. Source explorer links such as `#field?source=1272&visit=16` restore the source, exposure, light curve, and available image stamp. The overview links to the later blend follow-up and transit studies. Visit diagnostics and Pipeline logs show the underlying archived measurements and run history.
 
 The project entry point forwards visitors to `site/` and preserves the selected view, source, and visit. The Pages workflow and the Docker image use the same staging script to publish the dashboard, articles, and their data files.
 
-Open [Discoveries](https://aeterna-data-ai-ml-research.github.io/roman-lmc-variables/site/#discoveries) to find the articles for WFI09-184508, WFI09-212287, and LMC-1272. Each card opens its article, where readers can open the full-resolution figure and download the source measurements. The WFI09 articles include the shared period and blend analysis and validation audit in full. The LMC-1272 article includes the complete manuscript draft.
+Open [Discoveries](https://aeterna-data-ai-ml-research.github.io/roman-lmc-variables/site/#discoveries) to find the articles for WFI09-184508, WFI09-212287, and LMC-1272. Each summary links to its full article, where readers can open the original figure and download the source measurements. The WFI09 articles include the shared period and blend analysis and validation audit in full. The LMC-1272 article includes the complete manuscript draft.
 
 ## Serve with Docker
 
@@ -14,7 +14,7 @@ docker run --rm --cpus 1.5 --memory 2g --memory-swap 2g \
   -p 127.0.0.1:8000:80 roman-lmc-dashboard
 ```
 
-Open `http://127.0.0.1:8000/site/#discoveries`. All three articles, cards, and linked measurement downloads are served by the container. Links to supplementary references outside the dashboard require network access.
+Open `http://127.0.0.1:8000/site/`. The container serves the ASCII artwork, full articles, figures, and measurement downloads. Links to supplementary references outside the dashboard require network access.
 
 On a macOS volume where Docker reports an `xattr` error, build from a tar stream with the same dashboard files:
 
@@ -22,10 +22,22 @@ On a macOS volume where Docker reports an `xattr` error, build from a tar stream
 set -o pipefail
 COPYFILE_DISABLE=1 tar --no-xattrs --exclude='._*' --exclude='.DS_Store' -cf - \
   Dockerfile.dashboard Dockerfile.dashboard.dockerignore index.html site \
-  scripts/stage_roman_dashboard.sh scripts/render_dashboard_articles.py \
+  scripts/stage_roman_dashboard.sh scripts/render_dashboard_articles.py scripts/render_dashboard_plate.mjs \
   docs/discoveries/variable-stars \
   | docker build --network none -f Dockerfile.dashboard -t roman-lmc-dashboard -
 ```
+
+## Regenerate the ASCII field image
+
+The homepage artwork is a still ASCII rendering of the archived `site/images/patch_block1.png` using [ASCII REST](https://ascii.rest/docs/kit-image/). The finished asset is bundled with the site and requires no external requests.
+
+```sh
+docker build -f Dockerfile.dashboard --target dashboard-plate \
+  --output type=local,dest=tmp/dashboard-home/plate .
+cp tmp/dashboard-home/plate/roman-wfi09-ascii.svg site/images/
+```
+
+For macOS volumes that require a tar context, use the tar stream above with the `dashboard-plate` target and a final `-` in place of `.`. The generator downloads the pinned package during its build.
 
 ## Update the articles
 
