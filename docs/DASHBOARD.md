@@ -33,7 +33,7 @@ COPYFILE_DISABLE=1 tar --no-xattrs --exclude='._*' --exclude='.DS_Store' -cf - \
 
 ## Homepage exposure
 
-The homepage shows a detail of Figure 1B from the [discovery graphics](discoveries/variable-stars/GALLERY.md#location-map). The figure uses the calibrated WFI09/F146 exposure from visit `0101802001001001001` and labels all three candidates. The homepage frames the star field in CSS, and the **Full figure** link opens the original PNG with its axes and footprint map.
+The homepage shows a detail of Figure 1B from the [discovery graphics](discoveries/variable-stars/GALLERY.md#location-map). The figure uses the calibrated WFI09/F146 exposure from visit `0101802001001001001`. The three labels link to their articles using positions in the original PNG's pixel coordinates. The **Full figure** link opens the original PNG with its axes and footprint map.
 
 ## Update the articles
 

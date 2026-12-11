@@ -40,19 +40,37 @@
 .field-plate figcaption { border-top: 1px solid var(--hairline); }
 .field-plate figcaption a { color: var(--sea); }
 .field-plate-image {
+  /* The image crop and link positions use the original Figure 1 PNG pixels. */
+  --crop-left: 2500;
+  --crop-top: 540;
+  --crop-width: 1640;
+  --crop-height: 1250;
   position: relative;
-  aspect-ratio: 1640 / 1250;
+  aspect-ratio: var(--crop-width) / var(--crop-height);
   overflow: hidden;
   background: #0b1425;
 }
 .field-plate-image img {
-  /* Figure 1B detail, x=2500…4140 and y=540…1790 in the original PNG. */
   display: block;
   position: absolute;
-  width: calc(100% * 4260 / 1640);
+  width: calc(100% * 4260 / var(--crop-width));
   height: auto;
-  left: calc(-100% * 2500 / 1640);
-  top: calc(-100% * 540 / 1250);
+  left: calc(-100% * var(--crop-left) / var(--crop-width));
+  top: calc(-100% * var(--crop-top) / var(--crop-height));
+}
+.field-plate-star {
+  position: absolute;
+  left: calc(100% * (var(--label-left) - var(--crop-left)) / var(--crop-width));
+  top: clamp(22px, calc(100% * (var(--label-center-y) - var(--crop-top)) / var(--crop-height)), calc(100% - 22px));
+  width: calc(100% * var(--label-width) / var(--crop-width));
+  min-width: 44px;
+  height: 44px;
+  transform: translateY(-50%);
+  border-radius: 4px;
+}
+.field-plate-star:hover, .field-plate-star:focus-visible {
+  outline: 2px solid var(--sea);
+  outline-offset: -2px;
 }
 
 #discoveries, #dashboard, .roman-home [data-view] { scroll-margin-top: 18px; }
