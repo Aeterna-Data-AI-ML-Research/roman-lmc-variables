@@ -2,13 +2,15 @@
 
 The [photometry dashboard](https://aeterna-data-ai-ml-research.github.io/roman-lmc-variables/site/) opens on the 33-visit LMC snapshot. Source explorer links such as `#field?source=1272&visit=16` restore the source, exposure, light curve, and available image stamp. The overview links to the later blend follow-up and transit studies. Visit diagnostics and Pipeline logs show the underlying archived measurements and run history.
 
-The root `index.html` forwards project Pages traffic to `site/` and preserves deep links. The Pages workflow stages the same public layout when dashboard files change on `main`.
+GitHub Pages serves the dashboard under `site/` and the card images under `docs/discoveries/` from the root of `main`.
+
+Open [Discoveries](https://aeterna-data-ai-ml-research.github.io/roman-lmc-variables/site/#discoveries) for the three publication cards and source reports. The cards are served from their original files in the [discovery records](discoveries/README.md). Select a card to view the full-resolution image.
 
 ## Run locally
 
 ```sh
-python3 -m http.server -d site 8000
-# open http://localhost:8000
+python3 -m http.server --bind 127.0.0.1 8000
+# open http://127.0.0.1:8000/site/
 ```
 
 (Opening `index.html` directly from disk will not load the data, because browsers block `fetch` from `file://`.)
