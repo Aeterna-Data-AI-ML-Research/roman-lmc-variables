@@ -1,6 +1,6 @@
 # Roman LMC discovery graphics
 
-Roman WFI commissioning data, 11 December 2026. All finder, difference, and color panels use calibrated pixels.
+Roman WFI commissioning data. All finder, difference, and color panels use calibrated pixels.
 
 ## Location map
 
@@ -48,6 +48,12 @@ The target lies at local finder pixel (24.55689, 24.95674). Marked neighbors are
 The two light-curve panels use separate time origins, block 1 at MJD 61361.67598699, block 2 at MJD 61373.97412916.
 
 The worst calibrated WCS round-trip residual across 1,121 checks was 1.12e-09 px. The renderer refines the serialized inverse against the calibrated forward WCS. [Checksums](SHA256SUMS) · The SQLite ledger is in the verified local run at `outputs/roman-lmc-graphics/20261211T080254Z/progress.sqlite3`.
+
+## WFI01-820
+
+![Calibrated WFI01 F146 finder image of source 820 and its 1.591-hour phase fold](wfi01-820/files/card_WFI01_820.png)
+
+The finder marks source 820, neighbor 806, and the long-period variable OGLE-LMC-LPV-45339. Flagged pixels in the bright star’s core are masked. The phase fold shows 114 usable visits from the independent timing sequence, repeated over two plotted cycles. [Discovery record](wfi01-820/README.md) · [Manuscript](wfi01-820/MANUSCRIPT_ROMAN_WFI01_SOURCE_820.md)
 
 ## Reproduce
 

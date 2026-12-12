@@ -84,7 +84,7 @@
 }
 .discovery-header a { display: inline-flex; gap: 5px; align-items: center; min-height: 44px; font-size: 14px; text-decoration: none; }
 .discovery-header a:hover, .discovery-report:hover { text-decoration: underline; }
-.discovery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.discovery-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .discovery-card {
   display: flex;
   flex-direction: column;
@@ -112,6 +112,9 @@
 }
 .roman-home .inspect-source { display: inline-block; margin-left: 15px; }
 
+@media (max-width: 1100px) {
+  .discovery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 720px) {
   .home-intro { grid-template-columns: minmax(0, 1fr); }
   .home-intro h1 { font-size: clamp(40px, 9vw, 63px); }
