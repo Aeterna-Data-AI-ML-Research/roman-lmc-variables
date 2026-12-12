@@ -55,7 +55,18 @@ The worst calibrated WCS round-trip residual across 1,121 checks was 1.12e-09 px
 
 The finder marks source 820, neighbor 806, and the long-period variable OGLE-LMC-LPV-45339. Flagged pixels in the bright star’s core are masked. The phase fold shows 114 usable visits from the independent timing sequence, repeated over two plotted cycles. [Discovery record](wfi01-820/README.md) · [Manuscript](wfi01-820/MANUSCRIPT_ROMAN_WFI01_SOURCE_820.md)
 
-The [homepage finder](../../../site/images/wfi01-820-finder.png) shows a 96 × 54 native-pixel crop of the same calibrated WFI01/F146 product, `r0101802001001001081_0001_wfi01_f146_cal.asdf`. It uses a power-law stretch with exponent 0.4, masks nonzero `DQ`, and enlarges the native grid with nearest-neighbor interpolation. The clickable marker uses the product WCS at RA 80.3740844430°, Dec −69.5322668474°. The PNG metadata records the parent cutout checksum and marker position. The supplied animation and still next to the finder are artist’s illustrations.
+The [article finder](../../../site/images/wfi01-820-finder.png) shows a 96 × 54 native-pixel crop of the same calibrated WFI01/F146 product, `r0101802001001001081_0001_wfi01_f146_cal.asdf`. It uses a power-law stretch with exponent 0.4, masks nonzero `DQ`, and enlarges the native grid with nearest-neighbor interpolation. The clickable marker uses the product WCS at RA 80.3740844430°, Dec −69.5322668474°. The PNG metadata records the parent cutout checksum and marker position.
+
+## Artist’s illustrations
+
+The homepage discovery cards show the supplied still illustrations. The articles present the closer views and play the animations on request.
+
+| Source | Still | Animation |
+| --- | --- | --- |
+| WFI01-820 | [JPEG](../../../site/images/wfi01-820-illustration.jpg) | [GIF](../../../site/images/wfi01-820-illustration.gif) |
+| WFI09-184508 | [JPEG](wfi09-184508/files/illustration.jpg) | [GIF](wfi09-184508/files/illustration.gif) |
+| WFI09-212287 | [JPEG](wfi09-212287/files/illustration.jpg) | [GIF](wfi09-212287/files/illustration.gif) |
+| LMC-1272 | [JPEG](lmc-1272/files/illustration.jpg) | [GIF](lmc-1272/files/illustration.gif) |
 
 ## Reproduce
 

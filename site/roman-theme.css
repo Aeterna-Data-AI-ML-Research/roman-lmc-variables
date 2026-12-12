@@ -42,3 +42,19 @@
   .roman-site .brand { min-height: 44px; }
   .site-links { flex-basis: 100%; justify-content: space-between; }
 }
+.source-animation-control {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-inline-start: auto;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--sea);
+  font: inherit;
+  cursor: pointer;
+}
+.source-animation-control[hidden] { display: none; }
+.source-animation-control:hover { background: var(--wash); }
+.source-animation-control:focus-visible { outline: 2px solid #a9d9ff; outline-offset: 2px; }

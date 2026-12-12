@@ -18,5 +18,7 @@
 !docs/discoveries/variable-stars/*/files/card_*.png
 !docs/discoveries/variable-stars/*/files/measurements.json
 !docs/discoveries/variable-stars/*/files/light_curves.csv
+!docs/discoveries/variable-stars/*/files/illustration.jpg
+!docs/discoveries/variable-stars/*/files/illustration.gif
 **/._*
 **/.DS_Store

@@ -12,7 +12,6 @@
 <link rel="stylesheet" href="homepage.css">
 <script src="vendor/d3.v7.min.js"></script>
 <script src="dash-shim.js"></script>
-<script src="finder-animation.js" defer></script>
 </head>
 <body class="roman-site roman-home">
 <a class="skip" href="#main-content">Skip to content</a>
@@ -51,54 +50,42 @@
     </header>
     <div class="discovery-grid">
       <article class="discovery-card">
-        <h3>WFI01-820</h3>
-        <p class="discovery-measurement">1.591 <span>h</span></p>
-        <p class="discovery-summary">An uncataloged blue variable with an independently repeated cycle. Its colors and waveform favor a δ Scuti-like pulsator.</p>
-        <a class="discovery-report" href="discoveries/wfi01-820/" aria-label="Read the article for WFI01-820">Read article <span aria-hidden="true">→</span></a>
+        <img class="discovery-thumbnail" src="images/wfi01-820-illustration.jpg" alt="Artist’s illustration of WFI01-820" width="2720" height="1530" loading="lazy">
+        <div class="discovery-card-copy">
+          <h3>WFI01-820</h3>
+          <p class="discovery-measurement">1.591 <span>h</span></p>
+          <p class="discovery-summary">An uncataloged blue variable with an independently repeated cycle. Its colors and waveform favor a δ Scuti-like pulsator.</p>
+          <a class="discovery-report" href="discoveries/wfi01-820/" aria-label="Read the article for WFI01-820">Read article <span aria-hidden="true">→</span></a>
+        </div>
       </article>
       <article class="discovery-card">
-        <h3>WFI09-184508</h3>
-        <p class="discovery-measurement">2.641 <span>h</span> / 2.310 <span>h</span></p>
-        <p class="discovery-summary">Two signals support a multiperiodic pulsator candidate. The second repeated at its predicted phase in 133 additional visits.</p>
-        <a class="discovery-report" href="discoveries/wfi09-184508/" aria-label="Read the article for WFI09-184508">Read article <span aria-hidden="true">→</span></a>
+        <img class="discovery-thumbnail" src="../docs/discoveries/variable-stars/wfi09-184508/files/illustration.jpg" alt="Artist’s illustration of WFI09-184508" width="2720" height="1530" loading="lazy">
+        <div class="discovery-card-copy">
+          <h3>WFI09-184508</h3>
+          <p class="discovery-measurement">2.641 / 2.310&nbsp;<span>h</span></p>
+          <p class="discovery-summary">Two signals support a multiperiodic pulsator candidate. The second repeated at its predicted phase in 133 additional visits.</p>
+          <a class="discovery-report" href="discoveries/wfi09-184508/" aria-label="Read the article for WFI09-184508">Read article <span aria-hidden="true">→</span></a>
+        </div>
       </article>
       <article class="discovery-card">
-        <h3>WFI09-212287</h3>
-        <p class="discovery-measurement">10.067 <span>h</span></p>
-        <p class="discovery-summary">A blue variable candidate with a nearly sinusoidal signal. Its subtype and whether the phase holds across detectors remain open.</p>
-        <a class="discovery-report" href="discoveries/wfi09-212287/" aria-label="Read the article for WFI09-212287">Read article <span aria-hidden="true">→</span></a>
+        <img class="discovery-thumbnail" src="../docs/discoveries/variable-stars/wfi09-212287/files/illustration.jpg" alt="Artist’s illustration of WFI09-212287" width="2720" height="1530" loading="lazy">
+        <div class="discovery-card-copy">
+          <h3>WFI09-212287</h3>
+          <p class="discovery-measurement">10.067 <span>h</span></p>
+          <p class="discovery-summary">A blue variable candidate with a nearly sinusoidal signal. Its subtype and whether the phase holds across detectors remain open.</p>
+          <a class="discovery-report" href="discoveries/wfi09-212287/" aria-label="Read the article for WFI09-212287">Read article <span aria-hidden="true">→</span></a>
+        </div>
       </article>
       <article class="discovery-card">
-        <h3>LMC-1272</h3>
-        <p class="discovery-measurement">45 <span>exposures</span></p>
-        <p class="discovery-summary">Native-pixel fits localize the variability near source 1272 in a crowded scene. Its period and variability class remain open.</p>
-        <a class="discovery-report" href="discoveries/lmc-1272/" aria-label="Read the article for LMC-1272">Read article <span aria-hidden="true">→</span></a>
+        <img class="discovery-thumbnail" src="../docs/discoveries/variable-stars/lmc-1272/files/illustration.jpg" alt="Artist’s illustration of LMC-1272" width="2720" height="1530" loading="lazy">
+        <div class="discovery-card-copy">
+          <h3>LMC-1272</h3>
+          <p class="discovery-measurement">45 <span>exposures</span></p>
+          <p class="discovery-summary">Native-pixel fits localize the variability near source 1272 in a crowded scene. Its period and variability class remain open.</p>
+          <a class="discovery-report" href="discoveries/lmc-1272/" aria-label="Read the article for LMC-1272">Read article <span aria-hidden="true">→</span></a>
+        </div>
       </article>
     </div>
-    <section class="source-gallery" id="wfi01-820-finder" aria-labelledby="source-gallery-title">
-      <h3 id="source-gallery-title">A closer look at WFI01-820</h3>
-      <div class="source-gallery-grid">
-        <figure class="field-plate">
-          <div class="field-plate-label"><span>WFI01 / F146</span><span>Roman observation</span></div>
-          <div class="source-finder">
-            <img src="images/wfi01-820-finder.png" width="960" height="540" loading="lazy" alt="Calibrated Roman near-infrared image showing source 820 and surrounding stars in the Large Magellanic Cloud">
-            <a class="source-finder-link" href="discoveries/wfi01-820/" aria-label="Open discovery article for WFI01-820">
-              <span class="source-finder-ring" aria-hidden="true"></span>
-              <span class="source-finder-tag">WFI01-820 <span aria-hidden="true">→</span></span>
-            </a>
-          </div>
-          <figcaption><span>Native-pixel finder</span><a href="images/wfi01-820-finder.png">Full image <span aria-hidden="true">↗</span></a></figcaption>
-        </figure>
-        <figure class="field-plate">
-          <div class="field-plate-label"><span>Stellar pulsation</span><span>Artist’s illustration</span></div>
-          <img class="source-illustration" id="source-820-illustration" src="images/wfi01-820-illustration.jpg" data-animation-src="images/wfi01-820-illustration.gif" width="2720" height="1530" loading="lazy" alt="Illustration of a blue-white star with luminous arcs around it">
-          <figcaption>
-            <span id="source-820-animation-status" role="status"></span>
-            <button class="source-animation-control" type="button" aria-controls="source-820-illustration" hidden>Play animation</button>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
   </section>
   <section id="dashboard" aria-labelledby="dashboard-title" tabindex="-1">
     <header class="dashboard-heading">

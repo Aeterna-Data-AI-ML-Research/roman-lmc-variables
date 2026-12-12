@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../../dashboard.css">
   <link rel="stylesheet" href="../../roman-theme.css">
   <link rel="stylesheet" href="../../article.css">
+  <script src="../../finder-animation.js" defer></script>
 </head>
 <body class="roman-site">
   <a class="skip" href="#article">Skip to article</a>
@@ -26,11 +27,32 @@
       <header class="article-head">
         <h1 id="article-title">WFI01-820</h1>
         <nav class="article-contents" aria-label="Article sections">
+          <a href="#closer-look">Closer look</a>
           <a href="#discovery-card">Discovery card</a>
           <a href="#manuscript">Manuscript</a>
           <a href="#files">Files</a>
         </nav>
       </header>
+      <div class="article-media article-media-pair" id="closer-look">
+        <figure class="article-media-figure" id="wfi01-820-finder">
+          <div class="source-finder">
+            <img src="../../images/wfi01-820-finder.png" width="960" height="540" loading="lazy" alt="Calibrated Roman near-infrared image showing source 820 and surrounding stars in the Large Magellanic Cloud">
+            <a class="source-finder-link" href="#discovery-card" aria-label="See the WFI01-820 discovery card">
+              <span class="source-finder-ring" aria-hidden="true"></span>
+              <span class="source-finder-tag">WFI01-820 <span aria-hidden="true">→</span></span>
+            </a>
+          </div>
+          <figcaption><span>Roman WFI01 / F146 finder</span><a href="../../images/wfi01-820-finder.png">Full image <span aria-hidden="true">↗</span></a></figcaption>
+        </figure>
+        <figure class="article-media-figure" id="illustration">
+          <img id="illustration-image" src="../../images/wfi01-820-illustration.jpg" data-animation-src="../../images/wfi01-820-illustration.gif" alt="Artist’s illustration of WFI01-820. Blue-white star with luminous arcs around it." width="2720" height="1530" loading="lazy">
+          <figcaption>
+            <span>Artist’s illustration of WFI01-820</span>
+            <span role="status"></span>
+            <button class="source-animation-control" type="button" aria-controls="illustration-image" hidden>Play animation</button>
+          </figcaption>
+        </figure>
+      </div>
       <div class="article-summary">
         <div class="article-summary-copy">
           <p><strong>Status</strong> Confirmed periodic variable. Its colors and waveform favor a δ Scuti-like pulsator. Its subtype and LMC membership remain open.</p>

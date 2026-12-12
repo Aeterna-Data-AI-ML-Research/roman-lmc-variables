@@ -19,7 +19,9 @@ cp index.html "$output/"
 cp -R site "$output/site"
 for asset in "$@" docs/discoveries/variable-stars/files/fig1_lmc_sky_and_detector_locations.png \
   docs/discoveries/variable-stars/*/files/measurements.json \
-  docs/discoveries/variable-stars/*/files/light_curves.csv; do
+  docs/discoveries/variable-stars/*/files/light_curves.csv \
+  docs/discoveries/variable-stars/*/files/illustration.jpg \
+  docs/discoveries/variable-stars/*/files/illustration.gif; do
   test -f "$asset"
   mkdir -p "$output/$(dirname "$asset")"
   cp "$asset" "$output/$asset"

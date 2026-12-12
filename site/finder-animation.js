@@ -1,7 +1,7 @@
-(() => {
-  const image = document.querySelector('#source-820-illustration');
-  const control = document.querySelector('.source-animation-control');
-  const status = document.querySelector('#source-820-animation-status');
+for (const image of document.querySelectorAll('[data-animation-src]')) {
+  const figure = image.closest('figure');
+  const control = figure.querySelector('.source-animation-control');
+  const status = figure.querySelector('[role="status"]');
   const poster = image.getAttribute('src');
 
   function stop() {
@@ -27,4 +27,4 @@
   });
 
   control.hidden = false;
-})();
+}
