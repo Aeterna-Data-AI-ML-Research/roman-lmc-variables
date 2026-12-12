@@ -74,27 +74,6 @@
   outline: 2px solid var(--sea);
   outline-offset: -2px;
 }
-.field-plate-companion {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 12px;
-  align-items: center;
-  padding: 8px 14px;
-  border-top: 1px solid var(--hairline);
-  color: var(--sea);
-  font: 500 11px/1.4 var(--mono);
-  letter-spacing: .04em;
-}
-.field-plate-companion .source-finder {
-  width: min(100%, 224px);
-  justify-self: end;
-  border: 1px solid var(--hairline);
-  border-radius: 5px;
-}
-.field-plate-companion img { display: block; width: 100%; height: auto; border-radius: 4px; }
-.field-plate-companion .source-finder-link { padding-inline-start: 39px; }
-.field-plate-companion .source-finder-ring { width: 18px; }
-
 .sky-map-dialog {
   width: min(1180px, calc(100% - 24px));
   max-height: calc(100dvh - 24px);
