@@ -1,0 +1,527 @@
+{
+  "source": 820,
+  "input_sha256": {
+    "lc_wfi01-cadence_820.csv": "f5bf8b968d216aff0e1c84799e846c239cc95732776ecb1b4533047bf4da5dd4",
+    "independent_light_curves.csv": "4477927c5112721c1fdc7e63fa482d96b1ea339cdf243d71cd269498f9fef854",
+    "independent_period_report.json": "ef9acb9f218d2fb2cdcf64a6c7be07761aa1fd515b836cfb0c7a136732efc08a"
+  },
+  "primary_period_hours": 1.5909585440661265,
+  "ratio_range": [
+    0.755,
+    0.785
+  ],
+  "frequency_range_per_hour": [
+    0.25,
+    1.43
+  ],
+  "wild_bootstrap_draws": 4096,
+  "wild_block_minutes": 25.0,
+  "cohorts": {
+    "original": {
+      "visits": 241,
+      "excluded_short_fragment": 1,
+      "baseline_hours": 315.66209027773806,
+      "observations_per_segment": [
+        110,
+        60,
+        71
+      ],
+      "continuous_segment_hours": [
+        5.767224722239706,
+        2.5938752777709055,
+        2.965291944411092
+      ],
+      "primary_period_hours": 1.5787919685653513,
+      "residual_rms_percent": 1.4518683409876054,
+      "secondary_phase_groups": 2
+    },
+    "independent": {
+      "visits": 114,
+      "excluded_short_fragment": 0,
+      "baseline_hours": 15.545904444414191,
+      "observations_per_segment": [
+        114
+      ],
+      "continuous_segment_hours": [
+        15.545904444414191
+      ],
+      "primary_period_hours": 1.5934143104555187,
+      "residual_rms_percent": 1.4127596786335717,
+      "secondary_phase_groups": 1
+    }
+  },
+  "tests": {
+    "candidate_first_overtone": {
+      "original_peak": {
+        "period_hours": 1.2489024570919094,
+        "frequency_per_hour": 0.8007030447586091,
+        "shorter_over_longer": 0.785,
+        "delta_chi2": 7.220150728391388,
+        "bootstrap_p": 0.13107151574322676,
+        "fit_by_epoch": [
+          {
+            "semiamplitude_percent": 0.3006049539053825,
+            "formal_error_pp": 0.21761969491070615
+          },
+          {
+            "semiamplitude_percent": 0.6176731703636182,
+            "formal_error_pp": 0.2852240151123988
+          }
+        ],
+        "primary_window_alias_power": {
+          "0": 0.0024198073985226593,
+          "1": 0.40255320710205195
+        }
+      },
+      "independent_peak": {
+        "period_hours": 1.2489024570919094,
+        "frequency_per_hour": 0.8007030447586091,
+        "shorter_over_longer": 0.785,
+        "delta_chi2": 3.438024291887596,
+        "bootstrap_p": 0.1464486209421528,
+        "fit_by_epoch": [
+          {
+            "semiamplitude_percent": 0.4303789640426358,
+            "formal_error_pp": 0.23222439726565408
+          }
+        ],
+        "primary_window_alias_power": {
+          "0": 0.009868776083659674
+        }
+      },
+      "independent_at_original_freq": {
+        "period_hours": 1.2489024570919094,
+        "frequency_per_hour": 0.8007030447586091,
+        "shorter_over_longer": 0.785,
+        "delta_chi2": 3.438024291887596,
+        "bootstrap_p": 0.04027337075909202,
+        "fit_by_epoch": [
+          {
+            "semiamplitude_percent": 0.4303789640426358,
+            "formal_error_pp": 0.23222439726565408
+          }
+        ],
+        "primary_window_alias_power": {
+          "0": 0.009868776083659674
+        }
+      },
+      "original_at_independent_freq": {
+        "period_hours": 1.2489024570919094,
+        "frequency_per_hour": 0.8007030447586091,
+        "shorter_over_longer": 0.785,
+        "delta_chi2": 7.220150728391388,
+        "bootstrap_p": 0.04954845008542836,
+        "fit_by_epoch": [
+          {
+            "semiamplitude_percent": 0.3006049539053825,
+            "formal_error_pp": 0.21761969491070615
+          },
+          {
+            "semiamplitude_percent": 0.6176731703636182,
+            "formal_error_pp": 0.2852240151123988
+          }
+        ],
+        "primary_window_alias_power": {
+          "0": 0.0024198073985226593,
+          "1": 0.40255320710205195
+        }
+      },
+      "holdout_half_rayleigh_per_hour": 0.032162811870341534,
+      "frequency_difference_per_hour": 0.0,
+      "meets_two_sample_gate": false,
+      "locked_robustness": {
+        "independent_fixed_primary": [
+          {
+            "semiamplitude_percent": 0.42818797544531395,
+            "formal_error_pp": 0.23207430110175728
+          }
+        ],
+        "independent_three_primary_harmonics": [
+          {
+            "semiamplitude_percent": 0.4385424103702459,
+            "formal_error_pp": 0.21832227969982698
+          }
+        ],
+        "independent_raw_aperture": [
+          {
+            "semiamplitude_percent": 0.2860395076190693,
+            "formal_error_pp": 0.2080124920737885
+          }
+        ]
+      },
+      "neighbor_checks_at_original_period": {
+        "source_791": {
+          "p_at_trial_period": 0.8110812789846229,
+          "fit_by_epoch": [
+            {
+              "semiamplitude_percent": 0.08976332433734108,
+              "formal_error_pp": 0.1575527233678379
+            }
+          ]
+        },
+        "source_794": {
+          "p_at_trial_period": 0.4444715645594337,
+          "fit_by_epoch": [
+            {
+              "semiamplitude_percent": 2.598812784824986,
+              "formal_error_pp": 2.660054189434716
+            }
+          ]
+        },
+        "source_806": {
+          "p_at_trial_period": 0.002196729314132292,
+          "fit_by_epoch": [
+            {
+              "semiamplitude_percent": 1.7346119655074317,
+              "formal_error_pp": 0.4701156865955227
+            }
+          ]
+        }
+      },
+      "engineering_checks_p_at_original_period": {
+        "gain": 0.045399072492067365,
+        "dx_px": 0.7041737856968514,
+        "dy_px": 0.46497437149133514
+      }
+    },
+    "candidate_fundamental": {
+      "original_peak": {
+        "period_hours": 2.107229859690234,
+        "frequency_per_hour": 0.4745566770523087,
+        "shorter_over_longer": 0.7549999999999999,
+        "delta_chi2": 6.240415528625684,
+        "bootstrap_p": 0.21210641933121796,
+        "fit_by_epoch": [
+          {
+            "semiamplitude_percent": 0.48219992636876774,
+            "formal_error_pp": 0.2548812504468956
+          },
+          {
+            "semiamplitude_percent": 0.4146079402843547,
+            "formal_error_pp": 0.29512004208509224
+          }
+        ],
+        "primary_window_alias_power": {
+          "0": 0.009091665309858856,
+          "1": 0.4664856741797972
+        }
+      },
+      "independent_peak": {
+        "period_hours": 2.107229859690234,
+        "frequency_per_hour": 0.4745566770523087,
+        "shorter_over_longer": 0.7549999999999999,
+        "delta_chi2": 0.7903283797463384,
+        "bootstrap_p": 0.8960214791310716,
+        "fit_by_epoch": [
+          {
+            "semiamplitude_percent": 0.2055748325754243,
+            "formal_error_pp": 0.2313097432933976
+          }
+        ],
+        "primary_window_alias_power": {
+          "0": 0.014799009244468302
+        }
+      },
+      "independent_at_original_freq": {
+        "period_hours": 2.107229859690234,
+        "frequency_per_hour": 0.4745566770523087,
+        "shorter_over_longer": 0.7549999999999999,
+        "delta_chi2": 0.7903283797463384,
+        "bootstrap_p": 0.49694898706370516,
+        "fit_by_epoch": [
+          {
+            "semiamplitude_percent": 0.2055748325754243,
+            "formal_error_pp": 0.2313097432933976
+          }
+        ],
+        "primary_window_alias_power": {
+          "0": 0.014799009244468302
+        }
+      },
+      "original_at_independent_freq": {
+        "period_hours": 2.107229859690234,
+        "frequency_per_hour": 0.4745566770523087,
+        "shorter_over_longer": 0.7549999999999999,
+        "delta_chi2": 6.240415528625684,
+        "bootstrap_p": 0.04002928972418843,
+        "fit_by_epoch": [
+          {
+            "semiamplitude_percent": 0.48219992636876774,
+            "formal_error_pp": 0.2548812504468956
+          },
+          {
+            "semiamplitude_percent": 0.4146079402843547,
+            "formal_error_pp": 0.29512004208509224
+          }
+        ],
+        "primary_window_alias_power": {
+          "0": 0.009091665309858856,
+          "1": 0.4664856741797972
+        }
+      },
+      "holdout_half_rayleigh_per_hour": 0.032162811870341534,
+      "frequency_difference_per_hour": 0.0,
+      "meets_two_sample_gate": false,
+      "locked_robustness": {
+        "independent_fixed_primary": [
+          {
+            "semiamplitude_percent": 0.2067418393262938,
+            "formal_error_pp": 0.23136725090786509
+          }
+        ],
+        "independent_three_primary_harmonics": [
+          {
+            "semiamplitude_percent": 0.18910898015187663,
+            "formal_error_pp": 0.217465138843585
+          }
+        ],
+        "independent_raw_aperture": [
+          {
+            "semiamplitude_percent": 0.2288147240059512,
+            "formal_error_pp": 0.20949240289381094
+          }
+        ]
+      },
+      "neighbor_checks_at_original_period": {
+        "source_791": {
+          "p_at_trial_period": 0.3651452282157676,
+          "fit_by_epoch": [
+            {
+              "semiamplitude_percent": 0.17955427610355698,
+              "formal_error_pp": 0.157845403258013
+            }
+          ]
+        },
+        "source_794": {
+          "p_at_trial_period": 0.07761776909934098,
+          "fit_by_epoch": [
+            {
+              "semiamplitude_percent": 4.670763410293527,
+              "formal_error_pp": 2.6827328224767113
+            }
+          ]
+        },
+        "source_806": {
+          "p_at_trial_period": 0.9465462533561142,
+          "fit_by_epoch": [
+            {
+              "semiamplitude_percent": 0.15617850735605238,
+              "formal_error_pp": 0.5060140620360668
+            }
+          ]
+        }
+      },
+      "engineering_checks_p_at_original_period": {
+        "gain": 0.28533072980229435,
+        "dx_px": 0.20209909690017086,
+        "dy_px": 0.11911154503295093
+      }
+    },
+    "exploratory": {
+      "original_peak": {
+        "period_hours": 0.9769865392965699,
+        "frequency_per_hour": 1.0235555555555553,
+        "shorter_over_longer": 0.614086735911808,
+        "delta_chi2": 8.578486594691563,
+        "bootstrap_p": 0.31559677813033926,
+        "fit_by_epoch": [
+          {
+            "semiamplitude_percent": 0.21972144684795553,
+            "formal_error_pp": 0.22284881732259734
+          },
+          {
+            "semiamplitude_percent": 0.6023761534553274,
+            "formal_error_pp": 0.22033938543878392
+          }
+        ],
+        "primary_window_alias_power": {
+          "0": 0.013150016202708444,
+          "1": 0.012451777146919992
+        }
+      },
+      "independent_peak": {
+        "period_hours": 1.2697516930022574,
+        "frequency_per_hour": 0.7875555555555555,
+        "shorter_over_longer": 0.7981048266393305,
+        "delta_chi2": 4.149882647309709,
+        "bootstrap_p": 0.6033683182816695,
+        "fit_by_epoch": [
+          {
+            "semiamplitude_percent": 0.47448500204016225,
+            "formal_error_pp": 0.2329356918885678
+          }
+        ],
+        "primary_window_alias_power": {
+          "0": 0.01591120090231055
+        }
+      },
+      "independent_at_original_freq": {
+        "period_hours": 0.9769865392965699,
+        "frequency_per_hour": 1.0235555555555553,
+        "shorter_over_longer": 0.614086735911808,
+        "delta_chi2": 3.653345027043554,
+        "bootstrap_p": 0.0629729070051257,
+        "fit_by_epoch": [
+          {
+            "semiamplitude_percent": 0.4404785844006176,
+            "formal_error_pp": 0.23045533277363828
+          }
+        ],
+        "primary_window_alias_power": {
+          "0": 0.001518016069836905
+        }
+      },
+      "original_at_independent_freq": {
+        "period_hours": 1.2697516930022574,
+        "frequency_per_hour": 0.7875555555555555,
+        "shorter_over_longer": 0.7981048266393305,
+        "delta_chi2": 6.020145619601134,
+        "bootstrap_p": 0.08420795704173786,
+        "fit_by_epoch": [
+          {
+            "semiamplitude_percent": 0.3168387109269686,
+            "formal_error_pp": 0.21975441069314403
+          },
+          {
+            "semiamplitude_percent": 0.5812579314566498,
+            "formal_error_pp": 0.32862490940650374
+          }
+        ],
+        "primary_window_alias_power": {
+          "0": 0.01566161383588206,
+          "1": 0.4063539513431733
+        }
+      },
+      "holdout_half_rayleigh_per_hour": 0.032162811870341534,
+      "frequency_difference_per_hour": 0.23599999999999988,
+      "meets_two_sample_gate": false,
+      "locked_robustness": {
+        "independent_fixed_primary": [
+          {
+            "semiamplitude_percent": 0.4471640082090218,
+            "formal_error_pp": 0.22999971583593204
+          }
+        ],
+        "independent_three_primary_harmonics": [
+          {
+            "semiamplitude_percent": 0.43618407067051906,
+            "formal_error_pp": 0.21613047527990836
+          }
+        ],
+        "independent_raw_aperture": [
+          {
+            "semiamplitude_percent": 0.475650826276476,
+            "formal_error_pp": 0.20720308642930732
+          }
+        ]
+      },
+      "neighbor_checks_at_original_period": {
+        "source_791": {
+          "p_at_trial_period": 0.4981693922382231,
+          "fit_by_epoch": [
+            {
+              "semiamplitude_percent": 0.16873689518776988,
+              "formal_error_pp": 0.15810526444506806
+            }
+          ]
+        },
+        "source_794": {
+          "p_at_trial_period": 0.6570661459604589,
+          "fit_by_epoch": [
+            {
+              "semiamplitude_percent": 1.876716313714551,
+              "formal_error_pp": 2.6740397805433034
+            }
+          ]
+        },
+        "source_806": {
+          "p_at_trial_period": 0.4210397852086893,
+          "fit_by_epoch": [
+            {
+              "semiamplitude_percent": 0.636167302996005,
+              "formal_error_pp": 0.49188136156907997
+            }
+          ]
+        }
+      },
+      "engineering_checks_p_at_original_period": {
+        "gain": 0.07688552599463022,
+        "dx_px": 0.31413229192091774,
+        "dy_px": 0.1891628020502807
+      }
+    }
+  },
+  "injection_recovery": [
+    {
+      "window": "candidate_first_overtone",
+      "semiamplitude_percent": 0.25,
+      "trials": 512,
+      "independent_ratio_scan_recovered": 93,
+      "transferred_period_recovered": 16
+    },
+    {
+      "window": "candidate_first_overtone",
+      "semiamplitude_percent": 0.5,
+      "trials": 512,
+      "independent_ratio_scan_recovered": 348,
+      "transferred_period_recovered": 219
+    },
+    {
+      "window": "candidate_first_overtone",
+      "semiamplitude_percent": 1.0,
+      "trials": 512,
+      "independent_ratio_scan_recovered": 512,
+      "transferred_period_recovered": 512
+    },
+    {
+      "window": "candidate_first_overtone",
+      "semiamplitude_percent": 1.5,
+      "trials": 512,
+      "independent_ratio_scan_recovered": 512,
+      "transferred_period_recovered": 512
+    },
+    {
+      "window": "candidate_first_overtone",
+      "semiamplitude_percent": 2.0,
+      "trials": 512,
+      "independent_ratio_scan_recovered": 512,
+      "transferred_period_recovered": 512
+    },
+    {
+      "window": "candidate_fundamental",
+      "semiamplitude_percent": 0.25,
+      "trials": 512,
+      "independent_ratio_scan_recovered": 85,
+      "transferred_period_recovered": 11
+    },
+    {
+      "window": "candidate_fundamental",
+      "semiamplitude_percent": 0.5,
+      "trials": 512,
+      "independent_ratio_scan_recovered": 324,
+      "transferred_period_recovered": 200
+    },
+    {
+      "window": "candidate_fundamental",
+      "semiamplitude_percent": 1.0,
+      "trials": 512,
+      "independent_ratio_scan_recovered": 512,
+      "transferred_period_recovered": 511
+    },
+    {
+      "window": "candidate_fundamental",
+      "semiamplitude_percent": 1.5,
+      "trials": 512,
+      "independent_ratio_scan_recovered": 512,
+      "transferred_period_recovered": 512
+    },
+    {
+      "window": "candidate_fundamental",
+      "semiamplitude_percent": 2.0,
+      "trials": 512,
+      "independent_ratio_scan_recovered": 512,
+      "transferred_period_recovered": 512
+    }
+  ],
+  "code_sha256": "2443a8c2b3e02b1065eb310d40a575c32f8afa57fd1c6c6ec1b278358f7c075d"
+}

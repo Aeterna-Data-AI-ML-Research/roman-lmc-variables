@@ -1,0 +1,19 @@
+{
+  "profile": "repository",
+  "source": "WFI01-820",
+  "version": "1.0.0",
+  "coordinate_frame": "ICRS",
+  "ra_deg": 80.37408444303405,
+  "dec_deg": -69.53226684743163,
+  "archive_roots": [
+    "source-820-q/20261212T024718Z",
+    "source-820-independent/20261212T030500Z",
+    "source-820-catalogs/20261212T034700Z",
+    "source-820-pl/20261212T041000Z",
+    "source-820-modes/20261212T050000Z"
+  ],
+  "pipeline_container_image_id": "sha256:9665fba5e966ddf97c20b23ab5e60f09f3c680f648aabf1b05d49bc8ec462d0c",
+  "sqlite_run_min": 78,
+  "sqlite_run_max": 94,
+  "pixel_profile_included": false
+}

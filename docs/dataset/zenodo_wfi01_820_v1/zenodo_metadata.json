@@ -1,0 +1,21 @@
+{
+  "title": "Roman WFI01-820: LMC commissioning time series, multiband photometry, and validation data",
+  "upload_type": "dataset",
+  "description": "Source-specific release of Roman commissioning Dataset M (program 1018) F146 photometry and Dataset Q (program 1006) multiband photometry for WFI01-820. Includes discovery and visit-disjoint timing, calibrated cutouts and timing header prefixes in the full ZIP, catalog cross-match evidence, synthetic period–luminosity and secondary-mode results, data dictionary and offline reproducibility code.",
+  "creators": [
+    {
+      "name": "Zavdi, Moran",
+      "affiliation": "Independent Researcher, Tel Aviv, Israel",
+      "orcid": "0009-0006-0494-9741"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "language": "eng",
+  "keywords": ["WFI01-820", "Roman Space Telescope", "variable stars", "Large Magellanic Cloud", "time series analysis", "photometry", "commissioning"],
+  "related_identifiers": [
+    {"identifier": "https://aeterna-data-ai-ml-research.github.io/roman-lmc-variables/site/discoveries/wfi01-820/", "relation": "isSupplementTo", "scheme": "url"},
+    {"identifier": "https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets", "relation": "isDerivedFrom", "scheme": "url"}
+  ]
+}

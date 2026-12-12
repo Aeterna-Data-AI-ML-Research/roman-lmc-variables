@@ -1,0 +1,266 @@
+[
+  {
+    "archive_path": "catalog_receipts/asas_sn-0.json",
+    "sha256": "47e518b197519e207a01b44968fae756d70d235f84527d05c20eee170ce74df6",
+    "bytes": 10681,
+    "response_body_sha256": "2e283b38f9a3cf97db047310070105bf13d2294def70fd4a37adf9e68c2e5f2a",
+    "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=II%2F366%2Fcatv2021&-c=80.374084443+-69.532266847&-c.rs=5.0&-out.max=300&-out.add=_r%2C_RAJ2000%2C_DEJ2000&-out=%2A%2A",
+    "status": 200
+  },
+  {
+    "archive_path": "catalog_receipts/eros2-0.json",
+    "sha256": "f2346727eda3c8dc12c35f45419dd38f3d1847c59a3855aefe2d2e8aacb8cf48",
+    "bytes": 4689,
+    "response_body_sha256": "7b16e4d1c7f6a900855b8a1caa3ef917541a60412aefc8c178bf1ba6a1084fc4",
+    "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FA%2BA%2F566%2FA43&-c=80.374084443+-69.532266847&-c.rs=5.0&-out.max=300&-out.add=_r%2C_RAJ2000%2C_DEJ2000&-out=%2A%2A",
+    "status": 200
+  },
+  {
+    "archive_path": "catalog_receipts/gaia-vari_cepheid-0.json",
+    "sha256": "487d48268620c31626e2268cd469571693722f8010350d2fa87dd104868b506a",
+    "bytes": 363,
+    "response_body_sha256": "bd6304c73eea641838ac10519971930675a77816931ab6e3c9dce250937df2b0",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2Cpf%2Cp1_o+FROM+gaiadr3.vari_cepheid+WHERE+source_id+IN+%284657986350039991936%2C4657986354395454592%2C4657986354346403456%2C4657986354346403328%2C4657986354395454720%2C4657986354395454336%29",
+    "status": 200
+  },
+  {
+    "archive_path": "catalog_receipts/gaia-vari_classifier_result-0.json",
+    "sha256": "6a0403249a5022b33d556fef4a3e1508fcd0bb8ab6b982a16e07b120a1e48947",
+    "bytes": 458,
+    "response_body_sha256": "499a75bb1ded2b4bb61b9a048ae143b12753c64738be5fd0926b3cd17a8f7819",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2Cbest_class_name%2Cbest_class_score+FROM+gaiadr3.vari_classifier_result+WHERE+source_id+IN+%284657986350039991936%2C4657986354395454592%2C4657986354346403456%2C4657986354346403328%2C4657986354395454720%2C4657986354395454336%29",
+    "status": 200
+  },
+  {
+    "archive_path": "catalog_receipts/gaia-vari_eclipsing_binary-0.json",
+    "sha256": "c0b4d7c74b0c2cdef76a95afba16754f0eedebc1185686065bd60c96f0e92bf5",
+    "bytes": 408,
+    "response_body_sha256": "65f4ba45da00207955382f405b2315230be6007ca5b03805965134751372a084",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2Cfrequency%2Cfrequency_error+FROM+gaiadr3.vari_eclipsing_binary+WHERE+source_id+IN+%284657986350039991936%2C4657986354395454592%2C4657986354346403456%2C4657986354346403328%2C4657986354395454720%2C4657986354395454336%29",
+    "status": 200
+  },
+  {
+    "archive_path": "catalog_receipts/gaia-vari_long_period_variable-0.json",
+    "sha256": "6050e1fd8a4357b71a093ecca3906a9eeb192a2a46e0acf2c412b822e1f86a8a",
+    "bytes": 458,
+    "response_body_sha256": "a4a1a3f6810bfc58bc73286c9d4242a734d6f9dbe0a0ee7f12bf96bc4a667d48",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2Cfrequency%2Cfrequency_error%2Camplitude+FROM+gaiadr3.vari_long_period_variable+WHERE+source_id+IN+%284657986350039991936%2C4657986354395454592%2C4657986354346403456%2C4657986354346403328%2C4657986354395454720%2C4657986354395454336%29",
+    "status": 200
+  },
+  {
+    "archive_path": "catalog_receipts/gaia-vari_ms_oscillator-0.json",
+    "sha256": "7432dd9fb3686615d133c1404cfc28679015677b1f15677220a5ebd028f6711f",
+    "bytes": 437,
+    "response_body_sha256": "20be861799486408490cc52db679664995cb62db4ce90af8176586563d059021",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2Cfrequency1%2Cfap_g_freq1%2Camplitude_g_freq1+FROM+gaiadr3.vari_ms_oscillator+WHERE+source_id+IN+%284657986350039991936%2C4657986354395454592%2C4657986354346403456%2C4657986354346403328%2C4657986354395454720%2C4657986354395454336%29",
+    "status": 200
+  },
+  {
+    "archive_path": "catalog_receipts/gaia-vari_rrlyrae-0.json",
+    "sha256": "4c847f314799b434309626ad283089b8d2cbddd40c6b078932e6d8b7c26d6304",
+    "bytes": 363,
+    "response_body_sha256": "bd6304c73eea641838ac10519971930675a77816931ab6e3c9dce250937df2b0",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2Cpf%2Cp1_o+FROM+gaiadr3.vari_rrlyrae+WHERE+source_id+IN+%284657986350039991936%2C4657986354395454592%2C4657986354346403456%2C4657986354346403328%2C4657986354395454720%2C4657986354395454336%29",
+    "status": 200
+  },
+  {
+    "archive_path": "catalog_receipts/gaia-vari_short_timescale-0.json",
+    "sha256": "a27a7a1bc90ec528dcfd3e0246214d93c430c2cdeab911f837badb9d64f5a9f0",
+    "bytes": 373,
+    "response_body_sha256": "185326c726623085458d5dac645dc0bd191af3f2f96e18f5f0addfd632aa24b6",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2Cfrequency+FROM+gaiadr3.vari_short_timescale+WHERE+source_id+IN+%284657986350039991936%2C4657986354395454592%2C4657986354346403456%2C4657986354346403328%2C4657986354395454720%2C4657986354395454336%29",
+    "status": 200
+  },
+  {
+    "archive_path": "catalog_receipts/gaia_dr3-0.json",
+    "sha256": "61424f17e1caf412936aa25ac211860428f3d3041eac37a2a1729d2ebd37176b",
+    "bytes": 47231,
+    "response_body_sha256": "31341b4112cea22d481c0b71122eb56a1d803b6ea671762d545c2c560579baf4",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+a.source_id%2Ca.ra%2Ca.dec%2Ca.pmra%2Ca.pmdec%2Ca.parallax%2Ca.parallax_error%2Ca.pmra_error%2Ca.pmdec_error%2Ca.ruwe%2Ca.bp_rp%2Ca.phot_g_mean_mag%2Ca.phot_variable_flag%2Cv.source_id+AS+vari_summary_id+FROM+gaiadr3.gaia_source+AS+a+LEFT+OUTER+JOIN+gaiadr3.vari_summary+AS+v+ON+a.source_id%3Dv.source_id+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Ca.ra%2Ca.dec%29%2CCIRCLE%28%27ICRS%27%2C80.374084443%2C-69.532266847%2C0.008333333333%29%29",
+    "status": 200
+  },
+  {
+    "archive_path": "catalog_receipts/macho_eclipsing-0.json",
+    "sha256": "0d8a2a2b678ec2d2d21c9cefc99225ba8d0d0bf46ac508b458aca344e3f1edde",
+    "bytes": 3466,
+    "response_body_sha256": "599a90f9db05fec77a564a18bca40b65378b16ab69cf5b469cd4cd1fcf1854d1",
+    "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FApJ%2F663%2F249&-c=80.374084443+-69.532266847&-c.rs=5.0&-out.max=300&-out.add=_r%2C_RAJ2000%2C_DEJ2000&-out=%2A%2A",
+    "status": 200
+  },
+  {
+    "archive_path": "catalog_receipts/macho_variables-0.json",
+    "sha256": "a8080a203b7ab0ce47a8bf85f2523eca3de9c9eccc462648d8fdfbbfc88de24b",
+    "bytes": 4664,
+    "response_body_sha256": "26bf9b3411198e1398a3c6c85038ed1fb4309a629672d5c3a9ce8e70755e5be3",
+    "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=II%2F247&-c=80.374084443+-69.532266847&-c.rs=5.0&-out.max=300&-out.add=_r%2C_RAJ2000%2C_DEJ2000&-out=%2A%2A",
+    "status": 200
+  },
+  {
+    "archive_path": "catalog_receipts/ogle-iv-acep-ident-0.json",
+    "sha256": "37a771d712781b0719850abfd892821cbd9388ce28bda52a9db7cc117b426351",
+    "bytes": 14769,
+    "response_body_sha256": "14047d9a26bbcead323de8e010e5ec4cfb6a5637cbaf1cafb0da66929e3437c0",
+    "url": "https://www.astrouw.edu.pl/ogle/ogle4/OCVS/lmc/acep/ident.dat",
+    "status": 200
+  },
+  {
+    "archive_path": "catalog_receipts/ogle-iv-cep-ident-0.json",
+    "sha256": "17f702363046268d25406cd724e590f5411693c9ee2a164640c7c81675013efb",
+    "bytes": 499856,
+    "response_body_sha256": "a76880c2e2ed096ac30496a9ca80bdfa4f3471178391440dd97c899984c6ac7a",
+    "url": "https://www.astrouw.edu.pl/ogle/ogle4/OCVS/lmc/cep/ident.dat",
+    "status": 200
+  },
+  {
+    "archive_path": "catalog_receipts/ogle-iv-dsct-ident-0.json",
+    "sha256": "f74c5f584667009d74480db2363580f54df0fa309ed9d7e0dd0d52aa6b2e9936",
+    "bytes": 1679130,
+    "response_body_sha256": "edc19f8101497f694332d8accd2b2fd16a60d980aedbd48da7cdab36fae8e150",
+    "url": "https://www.astrouw.edu.pl/ogle/ogle4/OCVS/lmc/dsct/ident.dat",
+    "status": 200
+  },
+  {
+    "archive_path": "catalog_receipts/ogle-iv-ecl-ident-0.json",
+    "sha256": "85800a39b41a882bb40343e9e96bb310c486ba127c11da3c8e217b1f8251fa11",
+    "bytes": 6360924,
+    "response_body_sha256": "128a21f9875337ccb0fd1d0522736dd04390ae641f42a982bca78d7ee3871269",
+    "url": "https://www.astrouw.edu.pl/ogle/ogle4/OCVS/lmc/ecl/ident.dat",
+    "status": 200
+  },
+  {
+    "archive_path": "catalog_receipts/ogle-iv-hb-ident-0.json",
+    "sha256": "69585a66f9d97d30e0904cb8d0fc2f8f5af20c8d8e50d63c84a161fb8f5849e4",
+    "bytes": 54981,
+    "response_body_sha256": "630633304d4454abc0291f5f651789696bdb4acff435dc71234ffb960794aa53",
+    "url": "https://www.astrouw.edu.pl/ogle/ogle4/OCVS/lmc/hb/ident.dat",
+    "status": 200
+  },
+  {
+    "archive_path": "catalog_receipts/ogle-iv-rrlyr-ident-0.json",
+    "sha256": "0f8c343327fa6602774dc7e0a12bd5d56103333d4d0379ed03321d807bd9be45",
+    "bytes": 4317806,
+    "response_body_sha256": "8f748548eef2c7d15de4bbb16e038543ccaa09755504109270f01b9551a25c74",
+    "url": "https://www.astrouw.edu.pl/ogle/ogle4/OCVS/lmc/rrlyr/ident.dat",
+    "status": 200
+  },
+  {
+    "archive_path": "catalog_receipts/ogle-iv-t2cep-ident-0.json",
+    "sha256": "31421625e59b060884572171dc933351ac8eaa7b652c0c1f18f1ea9f84aaed88",
+    "bytes": 30386,
+    "response_body_sha256": "06467e16fc4f4a8eee48caf659ff384dfa42bf4d78e4bf5c70a0303bf3a83e59",
+    "url": "https://www.astrouw.edu.pl/ogle/ogle4/OCVS/lmc/t2cep/ident.dat",
+    "status": 200
+  },
+  {
+    "archive_path": "catalog_receipts/ogle-ocvs-0.json",
+    "sha256": "33a462b1c56b0876d366d3f7359d6cf76a199794724749662ebdceef9820e68b",
+    "bytes": 441,
+    "response_body_sha256": "8f8e31648e1aef089f409e93680c048ccdf7b974c6c887a2eeedc1e96ef40a52",
+    "url": "https://skvo.science.upjs.sk/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+a.object_id%2Ca.raj2000+AS+ra%2Ca.dej2000+AS+dec%2Ca.ogle_vartype%2Ca.subtype%2Ca.period+FROM+ogle.objects_all+AS+a+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Ca.raj2000%2Ca.dej2000%29%2CCIRCLE%28%27ICRS%27%2C80.374084443%2C-69.532266847%2C0.001388888889%29%29",
+    "status": 200
+  },
+  {
+    "archive_path": "catalog_receipts/ogle_iii_1-0.json",
+    "sha256": "f9f63bdd4124d66556b8c2eff08725315993549fb477d4e09fee3f360e275a7c",
+    "bytes": 5384,
+    "response_body_sha256": "b9d7ce99e6bbc52aa56352b866f612d693f1a6ffec570e3ae312fd749701c6b5",
+    "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FAcA%2F59%2F239&-c=80.374084443+-69.532266847&-c.rs=5.0&-out.max=300&-out.add=_r%2C_RAJ2000%2C_DEJ2000&-out=%2A%2A",
+    "status": 200
+  },
+  {
+    "archive_path": "catalog_receipts/ogle_iii_2-0.json",
+    "sha256": "499d46b64342df4c31879cc2964aae5106f9ece859a1e96a0146f514631c1cb4",
+    "bytes": 4584,
+    "response_body_sha256": "bb91825fbb7ce82a4dd90565d29118478520e428b464e67dc0f4b6b9fdfd7349",
+    "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FAcA%2F61%2F103&-c=80.374084443+-69.532266847&-c.rs=5.0&-out.max=300&-out.add=_r%2C_RAJ2000%2C_DEJ2000&-out=%2A%2A",
+    "status": 200
+  },
+  {
+    "archive_path": "catalog_receipts/ogle_iii_3-0.json",
+    "sha256": "35598d1b5ecf8d9ab74cfbbc26a4c9e2b6251f92104ca8aeef3870fc6fda4460",
+    "bytes": 4147,
+    "response_body_sha256": "e313fe425b74f778435e576108b34efe6623227ed9fe5a0f44cb9dee47edaa11",
+    "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FAcA%2F60%2F1&-c=80.374084443+-69.532266847&-c.rs=5.0&-out.max=300&-out.add=_r%2C_RAJ2000%2C_DEJ2000&-out=%2A%2A",
+    "status": 200
+  },
+  {
+    "archive_path": "catalog_receipts/ogle_iii_4-0.json",
+    "sha256": "27746f49cc96ba1a3114e5645075b8d32a205c46651114a93de06974e99a44af",
+    "bytes": 5256,
+    "response_body_sha256": "2ff373e6d2226a02348c0e688bfbca8c473eea98ddc2667f48ab13a207f3e22b",
+    "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FAcA%2F59%2F1&-c=80.374084443+-69.532266847&-c.rs=5.0&-out.max=300&-out.add=_r%2C_RAJ2000%2C_DEJ2000&-out=%2A%2A",
+    "status": 200
+  },
+  {
+    "archive_path": "catalog_receipts/ogle_iii_5-0.json",
+    "sha256": "d8ad7c650d40df8a9a3aad8114cae199857aad9e9e8277fa1a667cba5ac1a32a",
+    "bytes": 7562,
+    "response_body_sha256": "ed122dc2dac370066d56a0976913061bcdd0fc8766e645b3c370411f4b5ac377",
+    "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FAcA%2F58%2F163&-c=80.374084443+-69.532266847&-c.rs=5.0&-out.max=300&-out.add=_r%2C_RAJ2000%2C_DEJ2000&-out=%2A%2A",
+    "status": 200
+  },
+  {
+    "archive_path": "catalog_receipts/ogle_iii_6-0.json",
+    "sha256": "378ba0d0c143774eea2522e7f3d26da4d97ad71836b000816bcc82ec9baa7597",
+    "bytes": 4470,
+    "response_body_sha256": "c2335beea94b2eeaa8b4f231383c6f4fae3e51e94c97e4d6cd4aeb0e60e8e434",
+    "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FAcA%2F58%2F293&-c=80.374084443+-69.532266847&-c.rs=5.0&-out.max=300&-out.add=_r%2C_RAJ2000%2C_DEJ2000&-out=%2A%2A",
+    "status": 200
+  },
+  {
+    "archive_path": "catalog_receipts/ogle_iii_7-0.json",
+    "sha256": "c4a894190e9eca619e7a8e26e505186d590bde7529f03017d5dc8a4aa991425f",
+    "bytes": 4409,
+    "response_body_sha256": "5709f58f9c98f0a3e2d6dca44613c1157e66852ad45c099e4159a2ffa3082ff2",
+    "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FAcA%2F60%2F179&-c=80.374084443+-69.532266847&-c.rs=5.0&-out.max=300&-out.add=_r%2C_RAJ2000%2C_DEJ2000&-out=%2A%2A",
+    "status": 200
+  },
+  {
+    "archive_path": "catalog_receipts/ogle_iii_8-0.json",
+    "sha256": "08b6e9e8469e80186d4495d48d8bc31770c73a1b0bf629464b57aa1cdcee5ac4",
+    "bytes": 4158,
+    "response_body_sha256": "221eb3a20620dfe6abada7b6efcacf728cffee8d1c0247ed235f41f60ddb2c78",
+    "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FAcA%2F59%2F335&-c=80.374084443+-69.532266847&-c.rs=5.0&-out.max=300&-out.add=_r%2C_RAJ2000%2C_DEJ2000&-out=%2A%2A",
+    "status": 200
+  },
+  {
+    "archive_path": "catalog_receipts/simbad-0.json",
+    "sha256": "c86e6bef6064b6c7cac02eb790a11245229de233dacc946e7ac499410b1c7164",
+    "bytes": 4821,
+    "response_body_sha256": "51be1df4764c42ecc323f3284a3e8014931ddd5a39b59b9e0d88599dc64db88c",
+    "url": "https://simbad.cds.unistra.fr/simbad/sim-tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+a.main_id%2Ca.ra%2Ca.dec%2Ca.otype+FROM+basic+AS+a+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Ca.ra%2Ca.dec%29%2CCIRCLE%28%27ICRS%27%2C80.374084443%2C-69.532266847%2C0.001388888889%29%29",
+    "status": 404
+  },
+  {
+    "archive_path": "catalog_receipts/simbad-1.json",
+    "sha256": "c95cd70c3f05c9adc2052f7732a7a732b9c034bfe60157c84dc42cfe6a99f27a",
+    "bytes": 487,
+    "response_body_sha256": "e29e767392f88aae556cf5b3d793e36e461fd45a5a145b4b1346967425486885",
+    "url": "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+a.main_id%2Ca.ra%2Ca.dec%2Ca.otype+FROM+basic+AS+a+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Ca.ra%2Ca.dec%29%2CCIRCLE%28%27ICRS%27%2C80.374084443%2C-69.532266847%2C0.001388888889%29%29",
+    "status": 200
+  },
+  {
+    "archive_path": "catalog_receipts/vista_vmc-0.json",
+    "sha256": "5260b57eab54195fce65a9450bde514d3df5541a965ab3bc3557223d5ffecac0",
+    "bytes": 18754,
+    "response_body_sha256": "8b32249718924f3d74d8919e923aa41867138dda0373cf921578b1c946b9b853",
+    "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=II%2F375%2Fvmc_dr6&-c=80.374084443+-69.532266847&-c.rs=5.0&-out.max=300&-out.add=_r%2C_RAJ2000%2C_DEJ2000&-out=%2A%2A",
+    "status": 200
+  },
+  {
+    "archive_path": "catalog_receipts/vsx_vizier-0.json",
+    "sha256": "9ab7f05f0dcd0087b15479e4948d0a515fe794e5e17343b7451b9ff18348ee5d",
+    "bytes": 5652,
+    "response_body_sha256": "095a5f06ca873c289086fb6d8cd9fb557e8939e4c49e6d03bd9c7fb561378cf2",
+    "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=B%2Fvsx%2Fvsx&-c=80.374084443+-69.532266847&-c.rs=5.0&-out.max=300&-out.add=_r%2C_RAJ2000%2C_DEJ2000&-out=%2A%2A",
+    "status": 200
+  },
+  {
+    "archive_path": "catalog_receipts/wfi01-cadence-820-aavso.json",
+    "sha256": "90c8258bc7bd1a83e9a83ea6be1635cfa72d88127f395e551c178d69158a48dd",
+    "bytes": 222,
+    "response_body_sha256": "7053e0a8ef355016324421c7275e7b02381b3eaafe5b1f24e98024efdbf79c10",
+    "request": "https://vsx.aavso.org/index.php?view=api.list&ra=80.374084443&dec=-69.532266847&radius=0.000555555556&format=xml",
+    "status": 200
+  }
+]

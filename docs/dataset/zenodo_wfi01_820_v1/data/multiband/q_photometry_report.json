@@ -1,0 +1,716 @@
+{
+  "bands": {
+    "F062": {
+      "status": "measured",
+      "attempted": 3,
+      "detections": 1,
+      "flux_microjy": 27.820265911831196,
+      "error_microjy": 9.004746193902976,
+      "ab_mag": 20.289162430402314,
+      "ab_mag_error": 0.3514265100255793,
+      "dither_difference_sigma": 0.0,
+      "utc": [
+        "2026-11-09 13:46:39.562000+00:00"
+      ]
+    },
+    "F087": {
+      "status": "no_qualified_detection",
+      "attempted": 1,
+      "upper_3sigma_microjy": null
+    },
+    "F106": {
+      "status": "measured",
+      "attempted": 2,
+      "detections": 1,
+      "flux_microjy": 19.812882301140718,
+      "error_microjy": 2.0321871749584886,
+      "ab_mag": 20.657696473261073,
+      "ab_mag_error": 0.11136285761766931,
+      "dither_difference_sigma": 0.0,
+      "utc": [
+        "2026-11-10 04:25:00.525000+00:00"
+      ]
+    },
+    "F129": {
+      "status": "no_qualified_detection",
+      "attempted": 1,
+      "upper_3sigma_microjy": null
+    },
+    "F146": {
+      "status": "no_qualified_detection",
+      "attempted": 1,
+      "upper_3sigma_microjy": null
+    },
+    "F158": {
+      "status": "measured",
+      "attempted": 2,
+      "detections": 1,
+      "flux_microjy": 15.177314207485239,
+      "error_microjy": 2.6742343401234097,
+      "ab_mag": 20.94707830933688,
+      "ab_mag_error": 0.1913061167072287,
+      "dither_difference_sigma": 0.0,
+      "utc": [
+        "2026-11-10 07:22:29.784000+00:00"
+      ]
+    },
+    "F184": {
+      "status": "no_qualified_detection",
+      "attempted": 1,
+      "upper_3sigma_microjy": null
+    },
+    "F213": {
+      "status": "measured",
+      "attempted": 3,
+      "detections": 2,
+      "flux_microjy": 5.579891993571886,
+      "error_microjy": 0.6439869097730178,
+      "ab_mag": 22.033501140641558,
+      "ab_mag_error": 0.12530706761642704,
+      "dither_difference_sigma": 1.0338871641322698,
+      "utc": [
+        "2026-11-09 12:11:34.978000+00:00",
+        "2026-11-10 01:29:07.275000+00:00"
+      ]
+    }
+  },
+  "ab_colors": {
+    "F062-F106": {
+      "ab_color": -0.3685340428587587,
+      "measurement_error": 0.3686492615014058,
+      "error_with_phase_scale": 0.3783707411415848
+    },
+    "F062-F158": {
+      "ab_color": -0.6579158789345669,
+      "measurement_error": 0.4001232588070311,
+      "error_with_phase_scale": 0.4090974969183491
+    },
+    "F062-F213": {
+      "ab_color": -1.7443387102392443,
+      "measurement_error": 0.3730984496662863,
+      "error_with_phase_scale": 0.3827069281968732
+    },
+    "F106-F158": {
+      "ab_color": -0.28938183607580825,
+      "measurement_error": 0.22135879550262533,
+      "error_with_phase_scale": 0.23719581803411585
+    },
+    "F106-F213": {
+      "ab_color": -1.3758046673804856,
+      "measurement_error": 0.16764112637238246,
+      "error_with_phase_scale": 0.18805766934082055
+    },
+    "F158-F213": {
+      "ab_color": -1.0864228313046773,
+      "measurement_error": 0.2286916952672913,
+      "error_with_phase_scale": 0.24405333685636818
+    }
+  },
+  "phase_scale_per_band_mag": 0.06025835936407618,
+  "continuum_check": {
+    "status": "approximate_color_check",
+    "bands": [
+      "F062",
+      "F106",
+      "F158",
+      "F213"
+    ],
+    "unreddened_color_temperature_kelvin": 12400.0,
+    "unreddened_chi2": 5.580985707084979,
+    "unreddened_dof": 2,
+    "free_reddening_temperature_kelvin": 14000.0,
+    "free_reddening_av": 0.24,
+    "free_reddening_chi2": 5.467327543960325,
+    "cool_below_4500K_min_chi2": 41.786631685419266,
+    "warm_6500_to_8500K_min_chi2": 7.575588524802097,
+    "wavelength_source": "https://roman-docs.stsci.edu/roman-instruments/the-wide-field-instrument/observing-with-the-wfi/wfi-optical-elements",
+    "approximation": "Blackbody at published pivots, free normalization, model extinction A\u03bb \u221d \u03bb^-1.7."
+  },
+  "measurements": [
+    {
+      "product": "r0100601002001002013_0001_wfi14_f062_cal.asdf",
+      "filter": "F062",
+      "utc": "2026-11-10 02:27:19.077000+00:00",
+      "status": "fit_requires_review",
+      "reason": "too many flagged scene pixels",
+      "detector": "WFI14",
+      "cutout_path": "cutouts/r0100601002001002013_0001_wfi14_f062_cal.asdf",
+      "psf_result": {
+        "product": "r0100601002001002013_0001_wfi14_f062_cal.asdf",
+        "filter": "F062",
+        "utc": "2026-11-10 02:27:19.077000+00:00",
+        "status": "fit_requires_review",
+        "reason": "too many flagged scene pixels",
+        "detector": "WFI14",
+        "cutout_path": "cutouts/r0100601002001002013_0001_wfi14_f062_cal.asdf"
+      },
+      "growth_result": {
+        "status": "fit_requires_review",
+        "reason": "no catalog detection at the registered target position",
+        "target_detection_distance_px": 10.082702244470255
+      }
+    },
+    {
+      "status": "measured",
+      "reason": null,
+      "method": "registered_growth_corrected_aperture",
+      "flux_microjy": 27.820265911831196,
+      "error_microjy": 9.004746193902976,
+      "ab_mag": 20.289162430402314,
+      "upper_3sigma_microjy": null,
+      "registration_stars": 11,
+      "registration_shift_px": [
+        0.0038805553975862495,
+        0.1381560508697035
+      ],
+      "target_detection_distance_px": 0.2075605830773426,
+      "growth_stars": 13,
+      "growth_factors": [
+        0.7631015323096385,
+        0.8632243200812177
+      ],
+      "growth_scatter": [
+        0.3069707788979266,
+        0.16322835342917572
+      ],
+      "four_pixel_flux_microjy": 26.302827472043884,
+      "aperture_reference_radius_px": 6.0,
+      "product": "r0100601001001002008_0001_wfi11_f062_cal.asdf",
+      "filter": "F062",
+      "detector": "WFI11",
+      "utc": "2026-11-09 13:46:39.562000+00:00",
+      "cutout_path": "cutouts/r0100601001001002008_0001_wfi11_f062_cal.asdf",
+      "psf_result": {
+        "filter": "F062",
+        "product": "r0100601001001002008_0001_wfi11_f062_cal.asdf",
+        "utc": "2026-11-09 13:46:39.562000+00:00",
+        "status": "nondetection",
+        "flux_microjy": 27.694459665859913,
+        "error_microjy": 20.194513775329714,
+        "upper_3sigma_microjy": 88.27800099184905,
+        "ab_mag": null,
+        "ab_mag_error": null,
+        "heldout_core_floor_fraction": 0.7223631000225507,
+        "core_calibrators": 14,
+        "core_floor_microjy": 20.082218194023127,
+        "psf_split_microjy": 3.6702278937029327,
+        "rate": 210.1387709300635,
+        "formal": 1.6534662364700554,
+        "contamination": -0.8063184583754334,
+        "throughput": 0.7700940005341161,
+        "core_inflation": 7.300827003357314,
+        "full_scene_chi2": 21.31910998505238,
+        "shift": [
+          0.3055699090927615,
+          0.023840723676768615
+        ],
+        "detector": "WFI11",
+        "cutout_path": "cutouts/r0100601001001002008_0001_wfi11_f062_cal.asdf"
+      },
+      "growth_result": {
+        "status": "measured",
+        "reason": null,
+        "method": "registered_growth_corrected_aperture",
+        "flux_microjy": 27.820265911831196,
+        "error_microjy": 9.004746193902976,
+        "ab_mag": 20.289162430402314,
+        "upper_3sigma_microjy": null,
+        "registration_stars": 11,
+        "registration_shift_px": [
+          0.0038805553975862495,
+          0.1381560508697035
+        ],
+        "target_detection_distance_px": 0.2075605830773426,
+        "growth_stars": 13,
+        "growth_factors": [
+          0.7631015323096385,
+          0.8632243200812177
+        ],
+        "growth_scatter": [
+          0.3069707788979266,
+          0.16322835342917572
+        ],
+        "four_pixel_flux_microjy": 26.302827472043884,
+        "aperture_reference_radius_px": 6.0
+      }
+    },
+    {
+      "product": "r0100601002001008013_0001_wfi14_f087_cal.asdf",
+      "filter": "F087",
+      "utc": "2026-11-10 11:11:40.302000+00:00",
+      "status": "fit_requires_review",
+      "reason": "Only 7 suitable isolated training stars in the retained Q patch",
+      "detector": "WFI14",
+      "cutout_path": "cutouts/r0100601002001008013_0001_wfi14_f087_cal.asdf",
+      "psf_result": {
+        "product": "r0100601002001008013_0001_wfi14_f087_cal.asdf",
+        "filter": "F087",
+        "utc": "2026-11-10 11:11:40.302000+00:00",
+        "status": "fit_requires_review",
+        "reason": "Only 7 suitable isolated training stars in the retained Q patch",
+        "detector": "WFI14",
+        "cutout_path": "cutouts/r0100601002001008013_0001_wfi14_f087_cal.asdf"
+      },
+      "growth_result": {
+        "status": "fit_requires_review",
+        "reason": "no coherent local source registration"
+      }
+    },
+    {
+      "product": "r0100601002001003013_0001_wfi14_f106_cal.asdf",
+      "filter": "F106",
+      "utc": "2026-11-10 03:55:25.224000+00:00",
+      "status": "fit_requires_review",
+      "reason": "Only 5 suitable isolated training stars in the retained Q patch",
+      "detector": "WFI14",
+      "cutout_path": "cutouts/r0100601002001003013_0001_wfi14_f106_cal.asdf",
+      "psf_result": {
+        "product": "r0100601002001003013_0001_wfi14_f106_cal.asdf",
+        "filter": "F106",
+        "utc": "2026-11-10 03:55:25.224000+00:00",
+        "status": "fit_requires_review",
+        "reason": "Only 5 suitable isolated training stars in the retained Q patch",
+        "detector": "WFI14",
+        "cutout_path": "cutouts/r0100601002001003013_0001_wfi14_f106_cal.asdf"
+      },
+      "growth_result": {
+        "status": "fit_requires_review",
+        "reason": "no coherent local source registration"
+      }
+    },
+    {
+      "product": "r0100601002001004013_0001_wfi14_f129_cal.asdf",
+      "filter": "F129",
+      "utc": "2026-11-10 05:25:17.917000+00:00",
+      "status": "fit_requires_review",
+      "reason": "Only 6 suitable isolated training stars in the retained Q patch",
+      "detector": "WFI14",
+      "cutout_path": "cutouts/r0100601002001004013_0001_wfi14_f129_cal.asdf",
+      "psf_result": {
+        "product": "r0100601002001004013_0001_wfi14_f129_cal.asdf",
+        "filter": "F129",
+        "utc": "2026-11-10 05:25:17.917000+00:00",
+        "status": "fit_requires_review",
+        "reason": "Only 6 suitable isolated training stars in the retained Q patch",
+        "detector": "WFI14",
+        "cutout_path": "cutouts/r0100601002001004013_0001_wfi14_f129_cal.asdf"
+      },
+      "growth_result": {
+        "status": "fit_requires_review",
+        "reason": "no coherent local source registration"
+      }
+    },
+    {
+      "product": "r0100601002001007013_0001_wfi14_f146_cal.asdf",
+      "filter": "F146",
+      "utc": "2026-11-10 09:47:06.388000+00:00",
+      "status": "fit_requires_review",
+      "reason": "Only 6 suitable isolated training stars in the retained Q patch",
+      "detector": "WFI14",
+      "cutout_path": "cutouts/r0100601002001007013_0001_wfi14_f146_cal.asdf",
+      "psf_result": {
+        "product": "r0100601002001007013_0001_wfi14_f146_cal.asdf",
+        "filter": "F146",
+        "utc": "2026-11-10 09:47:06.388000+00:00",
+        "status": "fit_requires_review",
+        "reason": "Only 6 suitable isolated training stars in the retained Q patch",
+        "detector": "WFI14",
+        "cutout_path": "cutouts/r0100601002001007013_0001_wfi14_f146_cal.asdf"
+      },
+      "growth_result": {
+        "status": "fit_requires_review",
+        "reason": "no catalog detection at the registered target position",
+        "target_detection_distance_px": 11.858079736187632
+      }
+    },
+    {
+      "product": "r0100601002001005013_0001_wfi14_f158_cal.asdf",
+      "filter": "F158",
+      "utc": "2026-11-10 06:52:51.829000+00:00",
+      "status": "fit_requires_review",
+      "reason": "Only 4 suitable isolated training stars in the retained Q patch",
+      "detector": "WFI14",
+      "cutout_path": "cutouts/r0100601002001005013_0001_wfi14_f158_cal.asdf",
+      "psf_result": {
+        "product": "r0100601002001005013_0001_wfi14_f158_cal.asdf",
+        "filter": "F158",
+        "utc": "2026-11-10 06:52:51.829000+00:00",
+        "status": "fit_requires_review",
+        "reason": "Only 4 suitable isolated training stars in the retained Q patch",
+        "detector": "WFI14",
+        "cutout_path": "cutouts/r0100601002001005013_0001_wfi14_f158_cal.asdf"
+      },
+      "growth_result": {
+        "status": "fit_requires_review",
+        "reason": "no catalog detection at the registered target position",
+        "target_detection_distance_px": 4.845352069206296
+      }
+    },
+    {
+      "product": "r0100601002001006013_0001_wfi14_f184_cal.asdf",
+      "filter": "F184",
+      "utc": "2026-11-10 08:20:38.307000+00:00",
+      "status": "fit_requires_review",
+      "reason": "Only 3 suitable isolated training stars in the retained Q patch",
+      "detector": "WFI14",
+      "cutout_path": "cutouts/r0100601002001006013_0001_wfi14_f184_cal.asdf",
+      "psf_result": {
+        "product": "r0100601002001006013_0001_wfi14_f184_cal.asdf",
+        "filter": "F184",
+        "utc": "2026-11-10 08:20:38.307000+00:00",
+        "status": "fit_requires_review",
+        "reason": "Only 3 suitable isolated training stars in the retained Q patch",
+        "detector": "WFI14",
+        "cutout_path": "cutouts/r0100601002001006013_0001_wfi14_f184_cal.asdf"
+      },
+      "growth_result": {
+        "status": "fit_requires_review",
+        "reason": "no catalog detection at the registered target position",
+        "target_detection_distance_px": 12.793466405359696
+      }
+    },
+    {
+      "product": "r0100601002001001013_0001_wfi14_f213_cal.asdf",
+      "filter": "F213",
+      "utc": "2026-11-10 00:59:19.719000+00:00",
+      "status": "fit_requires_review",
+      "reason": "Only 5 suitable isolated training stars in the retained Q patch",
+      "detector": "WFI14",
+      "cutout_path": "cutouts/r0100601002001001013_0001_wfi14_f213_cal.asdf",
+      "psf_result": {
+        "product": "r0100601002001001013_0001_wfi14_f213_cal.asdf",
+        "filter": "F213",
+        "utc": "2026-11-10 00:59:19.719000+00:00",
+        "status": "fit_requires_review",
+        "reason": "Only 5 suitable isolated training stars in the retained Q patch",
+        "detector": "WFI14",
+        "cutout_path": "cutouts/r0100601002001001013_0001_wfi14_f213_cal.asdf"
+      },
+      "growth_result": {
+        "status": "fit_requires_review",
+        "reason": "fewer than eight independent local registration stars"
+      }
+    },
+    {
+      "status": "measured",
+      "reason": null,
+      "method": "registered_growth_corrected_aperture",
+      "flux_microjy": 4.935905083798868,
+      "error_microjy": 0.5532292609011362,
+      "ab_mag": 22.166648622949985,
+      "upper_3sigma_microjy": null,
+      "registration_stars": 9,
+      "registration_shift_px": [
+        0.03585409543021001,
+        -0.005165758827772038
+      ],
+      "target_detection_distance_px": 0.23722329377729975,
+      "growth_stars": 7,
+      "growth_factors": [
+        0.8276138570544492,
+        0.9600256370103294
+      ],
+      "growth_scatter": [
+        0.03597528996761758,
+        0.058357779099833515
+      ],
+      "four_pixel_flux_microjy": 4.899494833530943,
+      "aperture_reference_radius_px": 6.0,
+      "product": "r0100601001001001008_0001_wfi11_f213_cal.asdf",
+      "filter": "F213",
+      "detector": "WFI11",
+      "utc": "2026-11-09 12:11:34.978000+00:00",
+      "cutout_path": "cutouts/r0100601001001001008_0001_wfi11_f213_cal.asdf",
+      "psf_result": {
+        "filter": "F213",
+        "product": "r0100601001001001008_0001_wfi11_f213_cal.asdf",
+        "utc": "2026-11-09 12:11:34.978000+00:00",
+        "status": "nondetection",
+        "flux_microjy": 5.736936578308848,
+        "error_microjy": 3.4241725775473375,
+        "upper_3sigma_microjy": 16.009454310950858,
+        "ab_mag": null,
+        "ab_mag_error": null,
+        "heldout_core_floor_fraction": 0.4831606997513596,
+        "core_calibrators": 13,
+        "core_floor_microjy": 3.1316535592913075,
+        "psf_split_microjy": 0.280155780403856,
+        "rate": 22.499300009709163,
+        "formal": 1.3292719197530434,
+        "contamination": -2.920437893710702,
+        "throughput": 0.7166551318421097,
+        "core_inflation": 3.9935644739895944,
+        "full_scene_chi2": 22.155490138203817,
+        "shift": [
+          0.008366299604414148,
+          -0.026670028398737857
+        ],
+        "detector": "WFI11",
+        "cutout_path": "cutouts/r0100601001001001008_0001_wfi11_f213_cal.asdf"
+      },
+      "growth_result": {
+        "status": "measured",
+        "reason": null,
+        "method": "registered_growth_corrected_aperture",
+        "flux_microjy": 4.935905083798868,
+        "error_microjy": 0.5532292609011362,
+        "ab_mag": 22.166648622949985,
+        "upper_3sigma_microjy": null,
+        "registration_stars": 9,
+        "registration_shift_px": [
+          0.03585409543021001,
+          -0.005165758827772038
+        ],
+        "target_detection_distance_px": 0.23722329377729975,
+        "growth_stars": 7,
+        "growth_factors": [
+          0.8276138570544492,
+          0.9600256370103294
+        ],
+        "growth_scatter": [
+          0.03597528996761758,
+          0.058357779099833515
+        ],
+        "four_pixel_flux_microjy": 4.899494833530943,
+        "aperture_reference_radius_px": 6.0
+      }
+    },
+    {
+      "status": "fit_requires_review",
+      "reason": "Aperture DQ failed: 2 flagged core pixels, 0.071 weighted area lost",
+      "product": "r0100601002001002028_0001_wfi01_f062_cal.asdf",
+      "filter": "F062",
+      "detector": "WFI01",
+      "utc": "2026-11-10 02:57:13.735000+00:00",
+      "cutout_path": "cutouts/r0100601002001002028_0001_wfi01_f062_cal.asdf",
+      "psf_result": {
+        "status": "fit_requires_review",
+        "reason": "Aperture DQ failed: 2 flagged core pixels, 0.071 weighted area lost"
+      },
+      "growth_result": {
+        "status": "fit_requires_review",
+        "reason": "no catalog detection at the registered target position",
+        "target_detection_distance_px": 4.855722010676587
+      }
+    },
+    {
+      "status": "measured",
+      "reason": null,
+      "method": "registered_growth_corrected_aperture",
+      "flux_microjy": 6.223878903344904,
+      "error_microjy": 1.1161773418451253,
+      "ab_mag": 21.9149127870553,
+      "upper_3sigma_microjy": null,
+      "registration_stars": 33,
+      "registration_shift_px": [
+        -0.0005664569784471496,
+        -0.005462010939453421
+      ],
+      "target_detection_distance_px": 0.4223271267105151,
+      "growth_stars": 16,
+      "growth_factors": [
+        0.7767760780719853,
+        0.9151978592950569
+      ],
+      "growth_scatter": [
+        0.07864960456078643,
+        0.05707784887142649
+      ],
+      "four_pixel_flux_microjy": 6.9645666683307335,
+      "aperture_reference_radius_px": 6.0,
+      "product": "r0100601002001001028_0001_wfi01_f213_cal.asdf",
+      "filter": "F213",
+      "detector": "WFI01",
+      "utc": "2026-11-10 01:29:07.275000+00:00",
+      "cutout_path": "cutouts/r0100601002001001028_0001_wfi01_f213_cal.asdf",
+      "psf_result": {
+        "filter": "F213",
+        "product": "r0100601002001001028_0001_wfi01_f213_cal.asdf",
+        "utc": "2026-11-10 01:29:07.275000+00:00",
+        "status": "nondetection",
+        "flux_microjy": 8.297755228090152,
+        "error_microjy": 3.1645628119496867,
+        "upper_3sigma_microjy": 17.791443663939212,
+        "ab_mag": null,
+        "ab_mag_error": null,
+        "heldout_core_floor_fraction": 0.19657337456215399,
+        "core_calibrators": 24,
+        "core_floor_microjy": 1.7505996910627126,
+        "psf_split_microjy": 2.4233762601076534,
+        "rate": 28.115433906174363,
+        "formal": 2.2587638342852587,
+        "contamination": -2.059499826578058,
+        "throughput": 0.3923860128266452,
+        "core_inflation": 2.9623684277740794,
+        "full_scene_chi2": 26.483548572655113,
+        "shift": [
+          0.3073151280193273,
+          0.16966371949997477
+        ]
+      },
+      "growth_result": {
+        "status": "measured",
+        "reason": null,
+        "method": "registered_growth_corrected_aperture",
+        "flux_microjy": 6.223878903344904,
+        "error_microjy": 1.1161773418451253,
+        "ab_mag": 21.9149127870553,
+        "upper_3sigma_microjy": null,
+        "registration_stars": 33,
+        "registration_shift_px": [
+          -0.0005664569784471496,
+          -0.005462010939453421
+        ],
+        "target_detection_distance_px": 0.4223271267105151,
+        "growth_stars": 16,
+        "growth_factors": [
+          0.7767760780719853,
+          0.9151978592950569
+        ],
+        "growth_scatter": [
+          0.07864960456078643,
+          0.05707784887142649
+        ],
+        "four_pixel_flux_microjy": 6.9645666683307335,
+        "aperture_reference_radius_px": 6.0
+      }
+    },
+    {
+      "status": "measured",
+      "reason": null,
+      "method": "registered_growth_corrected_aperture",
+      "flux_microjy": 19.812882301140718,
+      "error_microjy": 2.0321871749584886,
+      "ab_mag": 20.657696473261073,
+      "upper_3sigma_microjy": null,
+      "registration_stars": 45,
+      "registration_shift_px": [
+        -0.009634794005819458,
+        0.022205550275174346
+      ],
+      "target_detection_distance_px": 0.03678782725019936,
+      "growth_stars": 13,
+      "growth_factors": [
+        0.8823970985085485,
+        0.9387882005496458
+      ],
+      "growth_scatter": [
+        0.042588983774604475,
+        0.062438027569915046
+      ],
+      "four_pixel_flux_microjy": 19.493209066363555,
+      "aperture_reference_radius_px": 6.0,
+      "product": "r0100601002001003028_0001_wfi01_f106_cal.asdf",
+      "filter": "F106",
+      "detector": "WFI01",
+      "utc": "2026-11-10 04:25:00.525000+00:00",
+      "cutout_path": "cutouts/r0100601002001003028_0001_wfi01_f106_cal.asdf",
+      "psf_result": {
+        "filter": "F106",
+        "product": "r0100601002001003028_0001_wfi01_f106_cal.asdf",
+        "utc": "2026-11-10 04:25:00.525000+00:00",
+        "status": "nondetection",
+        "flux_microjy": 27.55690771040532,
+        "error_microjy": 13.477952849208274,
+        "upper_3sigma_microjy": 67.99076625803013,
+        "ab_mag": null,
+        "ab_mag_error": null,
+        "heldout_core_floor_fraction": 0.47271616020006824,
+        "core_calibrators": 28,
+        "core_floor_microjy": 13.270774731212121,
+        "psf_split_microjy": 7.183021243920194,
+        "rate": 146.35961547337732,
+        "formal": 1.6560494424778858,
+        "contamination": -2.7434615206084105,
+        "throughput": 0.64223226242422,
+        "core_inflation": 5.5083614278230675,
+        "full_scene_chi2": 28.00300919872473,
+        "shift": [
+          0.10649009252272071,
+          -0.09415893841731818
+        ]
+      },
+      "growth_result": {
+        "status": "measured",
+        "reason": null,
+        "method": "registered_growth_corrected_aperture",
+        "flux_microjy": 19.812882301140718,
+        "error_microjy": 2.0321871749584886,
+        "ab_mag": 20.657696473261073,
+        "upper_3sigma_microjy": null,
+        "registration_stars": 45,
+        "registration_shift_px": [
+          -0.009634794005819458,
+          0.022205550275174346
+        ],
+        "target_detection_distance_px": 0.03678782725019936,
+        "growth_stars": 13,
+        "growth_factors": [
+          0.8823970985085485,
+          0.9387882005496458
+        ],
+        "growth_scatter": [
+          0.042588983774604475,
+          0.062438027569915046
+        ],
+        "four_pixel_flux_microjy": 19.493209066363555,
+        "aperture_reference_radius_px": 6.0
+      }
+    },
+    {
+      "filter": "F158",
+      "product": "r0100601002001005028_0001_wfi01_f158_cal.asdf",
+      "utc": "2026-11-10 07:22:29.784000+00:00",
+      "method": "wcs_anchored_neighbor_aperture",
+      "status": "measured",
+      "flux_microjy": 15.177314207485239,
+      "error_microjy": 2.6742343401234097,
+      "ab_mag": 20.94701268705465,
+      "upper_3sigma_microjy": null,
+      "core_calibrators": 30,
+      "detector": "WFI01",
+      "cutout_path": "cutouts/r0100601002001005028_0001_wfi01_f158_cal.asdf",
+      "psf_result": {
+        "filter": "F158",
+        "product": "r0100601002001005028_0001_wfi01_f158_cal.asdf",
+        "utc": "2026-11-10 07:22:29.784000+00:00",
+        "method": "wcs_anchored_neighbor_aperture",
+        "status": "measured",
+        "flux_microjy": 15.177314207485239,
+        "error_microjy": 2.6742343401234097,
+        "ab_mag": 20.94701268705465,
+        "upper_3sigma_microjy": null,
+        "core_calibrators": 30
+      },
+      "growth_result": {
+        "status": "measured",
+        "reason": null,
+        "method": "registered_growth_corrected_aperture",
+        "flux_microjy": 11.052224048404733,
+        "error_microjy": 1.5127690890731045,
+        "ab_mag": 21.291441421627706,
+        "upper_3sigma_microjy": null,
+        "registration_stars": 59,
+        "registration_shift_px": [
+          -0.0009355525380101426,
+          0.027572863282415483
+        ],
+        "target_detection_distance_px": 0.09056799527085763,
+        "growth_stars": 15,
+        "growth_factors": [
+          0.8828332703332146,
+          0.9265527338589308
+        ],
+        "growth_scatter": [
+          0.05329485984913176,
+          0.04725399521254881
+        ],
+        "four_pixel_flux_microjy": 10.123911208716804,
+        "aperture_reference_radius_px": 6.0
+      }
+    }
+  ],
+  "coverage_sha256": "b33dde760414e7d8daef0760d82e0263cdd2b76dee56ed503482ea3eed78cb50",
+  "receipt_sha256": "04ca52f8e6d08c0069eef3beba24727ca6ba68862c702ce5da7de0c43dd8df1a",
+  "code_sha256": "f8bc6a8b33c244b418557448d362bbd025887d90069ecd39e4bc06968900c630"
+}

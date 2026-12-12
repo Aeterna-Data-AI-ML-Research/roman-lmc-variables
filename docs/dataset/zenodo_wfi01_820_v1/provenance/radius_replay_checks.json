@@ -1,0 +1,206 @@
+{
+  "source": 820,
+  "visits": 118,
+  "reference_ids": {
+    "WFI01": [
+      649,
+      900,
+      658,
+      921,
+      594,
+      936,
+      728,
+      571,
+      813,
+      972,
+      861,
+      843,
+      901,
+      629,
+      748,
+      827,
+      762,
+      716,
+      663,
+      657,
+      783,
+      724,
+      1062,
+      1044,
+      711,
+      899,
+      692,
+      750,
+      814,
+      864,
+      995,
+      784,
+      620,
+      860
+    ]
+  },
+  "strict_reference_candidates": 0,
+  "tolerance": {
+    "rtol": 2e-09,
+    "atol": 2e-10,
+    "equal_nan": true
+  },
+  "variants": {
+    "3_ensemble": {
+      "method": "ensemble",
+      "coverage": {
+        "visits": 114,
+        "hours": 15.545904444414191,
+        "longest_group_hours": 15.545904444414191,
+        "group_hours": [
+          15.545904444414191
+        ],
+        "orbital_cycles_in_groups": 4.885703811201268,
+        "orbital_cycles_elapsed": 4.885703811201268,
+        "double_period_phase_bins_worst_origin": 12
+      },
+      "status": "measured",
+      "fixed_period": {
+        "visits": 114,
+        "span_hours": 15.545904444414191,
+        "photometric_cycles": 9.771407622402537,
+        "period_hours": 1.5909585440661265,
+        "semiamplitude_percent": 4.15617506084041,
+        "scaled_formal_error_pp": 0.2709906452080878,
+        "delta_bic_flat_minus_period": 246.822234818581,
+        "residual_rms_pp": 1.416142361814962,
+        "time_group_count": 1
+      }
+    },
+    "3_raw": {
+      "method": "raw",
+      "coverage": {
+        "visits": 114,
+        "hours": 15.545904444414191,
+        "longest_group_hours": 15.545904444414191,
+        "group_hours": [
+          15.545904444414191
+        ],
+        "orbital_cycles_in_groups": 4.885703811201268,
+        "orbital_cycles_elapsed": 4.885703811201268,
+        "double_period_phase_bins_worst_origin": 12
+      },
+      "status": "measured",
+      "fixed_period": {
+        "visits": 114,
+        "span_hours": 15.545904444414191,
+        "photometric_cycles": 9.771407622402537,
+        "period_hours": 1.5909585440661265,
+        "semiamplitude_percent": 4.237911486565512,
+        "scaled_formal_error_pp": 0.2589195490421273,
+        "delta_bic_flat_minus_period": 278.9709426809455,
+        "residual_rms_pp": 1.3032995872612962,
+        "time_group_count": 1
+      }
+    },
+    "2.5_ensemble": {
+      "method": "ensemble",
+      "coverage": {
+        "visits": 114,
+        "hours": 15.545904444414191,
+        "longest_group_hours": 15.545904444414191,
+        "group_hours": [
+          15.545904444414191
+        ],
+        "orbital_cycles_in_groups": 4.885703811201268,
+        "orbital_cycles_elapsed": 4.885703811201268,
+        "double_period_phase_bins_worst_origin": 12
+      },
+      "status": "measured",
+      "fixed_period": {
+        "visits": 114,
+        "span_hours": 15.545904444414191,
+        "photometric_cycles": 9.771407622402537,
+        "period_hours": 1.5909585440661265,
+        "semiamplitude_percent": 4.370211584176922,
+        "scaled_formal_error_pp": 0.2523685587048608,
+        "delta_bic_flat_minus_period": 315.98437809766426,
+        "residual_rms_pp": 1.2930365374518662,
+        "time_group_count": 1
+      }
+    },
+    "2.5_raw": {
+      "method": "raw",
+      "coverage": {
+        "visits": 114,
+        "hours": 15.545904444414191,
+        "longest_group_hours": 15.545904444414191,
+        "group_hours": [
+          15.545904444414191
+        ],
+        "orbital_cycles_in_groups": 4.885703811201268,
+        "orbital_cycles_elapsed": 4.885703811201268,
+        "double_period_phase_bins_worst_origin": 12
+      },
+      "status": "measured",
+      "fixed_period": {
+        "visits": 114,
+        "span_hours": 15.545904444414191,
+        "photometric_cycles": 9.771407622402537,
+        "period_hours": 1.5909585440661265,
+        "semiamplitude_percent": 4.494323598459386,
+        "scaled_formal_error_pp": 0.2695905575976705,
+        "delta_bic_flat_minus_period": 287.3112201418833,
+        "residual_rms_pp": 1.2548033235263771,
+        "time_group_count": 1
+      }
+    },
+    "3.5_ensemble": {
+      "method": "ensemble",
+      "coverage": {
+        "visits": 114,
+        "hours": 15.545904444414191,
+        "longest_group_hours": 15.545904444414191,
+        "group_hours": [
+          15.545904444414191
+        ],
+        "orbital_cycles_in_groups": 4.885703811201268,
+        "orbital_cycles_elapsed": 4.885703811201268,
+        "double_period_phase_bins_worst_origin": 12
+      },
+      "status": "measured",
+      "fixed_period": {
+        "visits": 114,
+        "span_hours": 15.545904444414191,
+        "photometric_cycles": 9.771407622402537,
+        "period_hours": 1.5909585440661265,
+        "semiamplitude_percent": 4.084013603511066,
+        "scaled_formal_error_pp": 0.28949835280959524,
+        "delta_bic_flat_minus_period": 202.61339045202024,
+        "residual_rms_pp": 1.5803349686346426,
+        "time_group_count": 1
+      }
+    },
+    "3.5_raw": {
+      "method": "raw",
+      "coverage": {
+        "visits": 114,
+        "hours": 15.545904444414191,
+        "longest_group_hours": 15.545904444414191,
+        "group_hours": [
+          15.545904444414191
+        ],
+        "orbital_cycles_in_groups": 4.885703811201268,
+        "orbital_cycles_elapsed": 4.885703811201268,
+        "double_period_phase_bins_worst_origin": 12
+      },
+      "status": "measured",
+      "fixed_period": {
+        "visits": 114,
+        "span_hours": 15.545904444414191,
+        "photometric_cycles": 9.771407622402537,
+        "period_hours": 1.5909585440661265,
+        "semiamplitude_percent": 4.1236405641840905,
+        "scaled_formal_error_pp": 0.2759301486990869,
+        "delta_bic_flat_minus_period": 227.77465114520808,
+        "residual_rms_pp": 1.4906411196123344,
+        "time_group_count": 1
+      }
+    }
+  }
+}

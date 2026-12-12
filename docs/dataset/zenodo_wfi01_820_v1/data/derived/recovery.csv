@@ -1,0 +1,11 @@
+window,semiamplitude_percent,trials,independent_ratio_scan_recovered,transferred_period_recovered
+candidate_first_overtone,0.25,512,93,16
+candidate_first_overtone,0.5,512,348,219
+candidate_first_overtone,1.0,512,512,512
+candidate_first_overtone,1.5,512,512,512
+candidate_first_overtone,2.0,512,512,512
+candidate_fundamental,0.25,512,85,11
+candidate_fundamental,0.5,512,324,200
+candidate_fundamental,1.0,512,512,511
+candidate_fundamental,1.5,512,512,512
+candidate_fundamental,2.0,512,512,512

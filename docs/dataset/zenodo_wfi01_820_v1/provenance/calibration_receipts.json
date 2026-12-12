@@ -1,0 +1,145 @@
+{
+  "source": {
+    "patch": "wfi01-cadence",
+    "source": 820,
+    "ra_deg": 80.37408444303405,
+    "dec_deg": -69.53226684743163
+  },
+  "evidence": {
+    "timing_sha256": "ef9acb9f218d2fb2cdcf64a6c7be07761aa1fd515b836cfb0c7a136732efc08a",
+    "colors_sha256": "cb9a0c6598fea4148ff4b85ff0468c8fcc60e57a4802e3e4cad85ac14cb6a552"
+  },
+  "assets": {
+    "F062": {
+      "status": "verified",
+      "path": "F062.xml",
+      "url": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Roman%2FWFI.F062",
+      "bytes": 12746,
+      "sha256": "34181b2849344b4a9f7b8229862648192daf6021c444cc597019d5704229d74b",
+      "filter_id": "Roman/WFI.F062",
+      "zero_point_jy": 3174.176129543,
+      "detector_type": 1,
+      "pivot_angstrom": 6290.8017373023995
+    },
+    "F106": {
+      "status": "verified",
+      "path": "F106.xml",
+      "url": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Roman%2FWFI.F106",
+      "bytes": 13260,
+      "sha256": "3143feac74a82a61e031b45f31ba0432c613841422f05ee0be196056b03afd94",
+      "filter_id": "Roman/WFI.F106",
+      "zero_point_jy": 1967.0750970893,
+      "detector_type": 1,
+      "pivot_angstrom": 10566.516960621999
+    },
+    "F158": {
+      "status": "verified",
+      "path": "F158.xml",
+      "url": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Roman%2FWFI.F158",
+      "bytes": 16445,
+      "sha256": "f4165044db3514bdac4d30d7249e3932474595f6463e3e9f58af5e5837c17f21",
+      "filter_id": "Roman/WFI.F158",
+      "zero_point_jy": 1091.9559690465,
+      "detector_type": 1,
+      "pivot_angstrom": 15748.671946366256
+    },
+    "F213": {
+      "status": "verified",
+      "path": "F213.xml",
+      "url": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Roman%2FWFI.F213",
+      "bytes": 16435,
+      "sha256": "228361580c64ff881bcd2fcb48572d6faf513137f7790351a3bcc01f3f93dc0c",
+      "filter_id": "Roman/WFI.F213",
+      "zero_point_jy": 675.72015594536,
+      "detector_type": 1,
+      "pivot_angstrom": 21229.960070736102
+    },
+    "V": {
+      "status": "verified",
+      "path": "V.xml",
+      "url": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Generic%2FBessell.V",
+      "bytes": 8390,
+      "sha256": "2d589dbb08c19da66589b0ad97b934bac7b171eafc774d6c6d8af90393974954",
+      "filter_id": "Generic/Bessell.V",
+      "zero_point_jy": 3630.2172842325,
+      "detector_type": 0,
+      "pivot_angstrom": 5500.486479016205
+    },
+    "I": {
+      "status": "verified",
+      "path": "I.xml",
+      "url": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Generic%2FBessell.I",
+      "bytes": 8308,
+      "sha256": "03204ae1b000f1825ca1ce61287db99fcbadfb94d8ffc123e420f8cc1c42b5d7",
+      "filter_id": "Generic/Bessell.I",
+      "zero_point_jy": 2415.6497711876,
+      "detector_type": 0,
+      "pivot_angstrom": 8046.61346100843
+    },
+    "OGLE_V": {
+      "status": "verified",
+      "path": "OGLE_V.xml",
+      "url": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=LCO%2FOGLE-IV.V",
+      "bytes": 24445,
+      "sha256": "ce36af892f19841edfb3cbc9f1a10ee8f5fcecb1e97de8c63a56887ce67dad37",
+      "filter_id": "LCO/OGLE-IV.V",
+      "zero_point_jy": 3690.1157653087,
+      "detector_type": 1,
+      "pivot_angstrom": 5361.880254597411
+    },
+    "OGLE_I": {
+      "status": "verified",
+      "path": "OGLE_I.xml",
+      "url": "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=LCO%2FOGLE-IV.I",
+      "bytes": 27408,
+      "sha256": "629a7f9673f662721fe1a6ec69ef8c8edaeb1550c0f8b7b3d80329bd33437672",
+      "filter_id": "LCO/OGLE-IV.I",
+      "zero_point_jy": 2419.9181520704,
+      "detector_type": 1,
+      "pivot_angstrom": 7969.94023327356
+    },
+    "A0V": {
+      "status": "verified",
+      "path": "hd116405_stis_008.fits",
+      "url": "https://ssb.stsci.edu/cdbs/calspec/hd116405_stis_008.fits",
+      "bytes": 244800,
+      "sha256": "851915fd4d2731a6d2981b7295ce79bd4fbed5f649240a4db76db134ace390a8"
+    },
+    "A5V": {
+      "status": "verified",
+      "path": "hd14943_stis_006.fits",
+      "url": "https://ssb.stsci.edu/cdbs/calspec/hd14943_stis_006.fits",
+      "bytes": 244800,
+      "sha256": "5bf290208704e5b2a6434c92d08c8e1684d400be093ac3e704520356903e34df"
+    },
+    "A6V": {
+      "status": "verified",
+      "path": "hd163466_stis_007.fits",
+      "url": "https://ssb.stsci.edu/cdbs/calspec/hd163466_stis_007.fits",
+      "bytes": 244800,
+      "sha256": "dd31c97d9beff0d278379916171d941b34a1c77dd57cedebafe8afe978876497"
+    },
+    "F4V": {
+      "status": "verified",
+      "path": "hd031128_stis_007.fits",
+      "url": "https://ssb.stsci.edu/cdbs/calspec/hd031128_stis_007.fits",
+      "bytes": 216000,
+      "sha256": "b10e66472b9e7ecc25232e3ac9e4bdceb945478dd4056982e9c7dd69c17f1028"
+    },
+    "F7V": {
+      "status": "verified",
+      "path": "hd111980_stis_007.fits",
+      "url": "https://ssb.stsci.edu/cdbs/calspec/hd111980_stis_007.fits",
+      "bytes": 216000,
+      "sha256": "b1d990487c0c444312dbea3f4a3094b19538d82a968469673510668d7d8a07e8"
+    },
+    "reddening": {
+      "status": "verified",
+      "path": "reddening.tsv",
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FApJS%2F252%2F23%2Ftable1&-c=80.374084443+-69.532266847&-c.rm=8&-out.add=_RAJ2000%2C_DEJ2000%2C_r&-out=%2A%2A&-out.max=1500",
+      "bytes": 13898,
+      "sha256": "95274db923b2165f47530e86f43b65e74ef6a252bd0166e90a9ffc20b1bbca1e",
+      "table": "J/ApJS/252/23/table1"
+    }
+  }
+}

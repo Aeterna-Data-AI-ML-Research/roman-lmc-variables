@@ -1,0 +1,57 @@
+{
+  "search_sha256": "8d56c2eabf7fe00a398e78e5459fb53ed65656b73440a872add7153109324f21",
+  "candidate_period_hours": 1.2489024570919094,
+  "results": {
+    "target_only": {
+      "visits": 112,
+      "fitted_controls": [],
+      "candidate_period_hours": 1.2489024570919094,
+      "at_candidate_period": {
+        "semiamplitude_percent": 0.44853900713846967,
+        "formal_error_pp": 0.23432926200201154
+      },
+      "pointwise_p": 0.03880888454967049,
+      "shoulder_scan_peak_hours": 1.2658227848101264
+    },
+    "with_neighbor": {
+      "visits": 112,
+      "fitted_controls": [
+        "neighbor_806"
+      ],
+      "candidate_period_hours": 1.2489024570919094,
+      "at_candidate_period": {
+        "semiamplitude_percent": 0.4161997320380417,
+        "formal_error_pp": 0.24406302114257764
+      },
+      "pointwise_p": 0.08030266048328046,
+      "shoulder_scan_peak_hours": 1.2682308180088777
+    },
+    "with_frame_gain": {
+      "visits": 112,
+      "fitted_controls": [
+        "frame_gain"
+      ],
+      "candidate_period_hours": 1.2489024570919094,
+      "at_candidate_period": {
+        "semiamplitude_percent": 0.2547468305913846,
+        "formal_error_pp": 0.2409637132833592
+      },
+      "pointwise_p": 0.3612399316573102,
+      "shoulder_scan_peak_hours": 1.1627906976744187
+    },
+    "with_neighbor_and_gain": {
+      "visits": 112,
+      "fitted_controls": [
+        "neighbor_806",
+        "frame_gain"
+      ],
+      "candidate_period_hours": 1.2489024570919094,
+      "at_candidate_period": {
+        "semiamplitude_percent": 0.30125547514854134,
+        "formal_error_pp": 0.2469841088812511
+      },
+      "pointwise_p": 0.27117402977788624,
+      "shoulder_scan_peak_hours": 1.1627906976744187
+    }
+  }
+}

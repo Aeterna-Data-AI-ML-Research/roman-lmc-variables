@@ -1,0 +1,32 @@
+[
+  {
+    "archive_id": "source-820-q/20261212T024718Z",
+    "sqlite_runs": "78–82",
+    "manifest_sha256": "7804ef398e40a35be2ac681b36fd39571db1bceb576814556d5a00a84fc08c30",
+    "manifest_entries": 23
+  },
+  {
+    "archive_id": "source-820-independent/20261212T030500Z",
+    "sqlite_runs": "83–86",
+    "manifest_sha256": "d7c4f2cad0f575e6dd2b6e49f35edc54886e8d8798f49c9fe3c12f57b67fecc9",
+    "manifest_entries": 246
+  },
+  {
+    "archive_id": "source-820-catalogs/20261212T034700Z",
+    "sqlite_runs": "87–90",
+    "manifest_sha256": "c88a697b0f8002505b8f3fd7b8ce509cc1e1103f7f14abca123d651bcfe4151c",
+    "manifest_entries": 39
+  },
+  {
+    "archive_id": "source-820-pl/20261212T041000Z",
+    "sqlite_runs": "91–92",
+    "manifest_sha256": "e6ea896e5868bfd69d173c52a15a91b122c4741454e8334df9348daaef1024ab",
+    "manifest_entries": 20
+  },
+  {
+    "archive_id": "source-820-modes/20261212T050000Z",
+    "sqlite_runs": "93–94",
+    "manifest_sha256": "df895ae4fb6d5efa5496471998db8f2e89f324573ee3744ac3f6305309cd5a52",
+    "manifest_entries": 8
+  }
+]

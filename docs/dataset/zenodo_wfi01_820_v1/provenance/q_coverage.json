@@ -1,0 +1,1605 @@
+{
+  "source": 820,
+  "sky_deg": [
+    80.37408444303405,
+    -69.53226684743163
+  ],
+  "visit_list_sha256": "8f1cf66186c633efbe044f5b9dfed44b535732370dfdd05539ee625a8815892f",
+  "siaf_sha256": "63b92c6de5fe865a1cdea828724dd06e18e6c256e240f4642e81a89fc7c1793f",
+  "official_visits": 744,
+  "minimum_margin_px": 125,
+  "bands": {
+    "F062": {
+      "status": "verified_overlap",
+      "nominal_candidates": 78,
+      "probed": 5,
+      "verified": [
+        {
+          "visit": "0100601002001002013",
+          "detector": "WFI14",
+          "filter": "F062",
+          "utc": "2026-11-10 02:27:19.077000+00:00",
+          "product": "r0100601002001002013_0001_wfi14_f062_cal.asdf",
+          "nominal_margin_arcsec": 205.74765489355906,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001002013_0001_wfi14_f062_cal.asdf",
+          "bytes": 207483846,
+          "etag": "\"863bde40a44aa4bad273020d517dfd31\"",
+          "margin_px": 1917.1281379640582,
+          "target_pixel": [
+            1941.2034553350213,
+            2169.871862035942
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 65536,
+          "header_sha256": "4895194941e83f09d2038cd3dadad4eb90d527b9a4a2dba0bf776022d278e070"
+        },
+        {
+          "visit": "0100601001001002008",
+          "detector": "WFI11",
+          "filter": "F062",
+          "utc": "2026-11-09 13:46:39.562000+00:00",
+          "product": "r0100601001001002008_0001_wfi11_f062_cal.asdf",
+          "nominal_margin_arcsec": 172.09492553077726,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601001001002008_0001_wfi11_f062_cal.asdf",
+          "bytes": 206829334,
+          "etag": "\"bcb6720ced2c4c38d390a7b33edc54c2\"",
+          "margin_px": 1688.3853861067191,
+          "target_pixel": [
+            2398.614613893281,
+            2390.370346294645
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "fcf6f5c991f226cb751c85d4d93aa3bb71031ef26356f6d542edf32bedf914b8"
+        },
+        {
+          "visit": "0100601001001002007",
+          "detector": "WFI11",
+          "filter": "F062",
+          "utc": "2026-11-09 13:44:45.887000+00:00",
+          "product": "r0100601001001002007_0001_wfi11_f062_cal.asdf",
+          "nominal_margin_arcsec": 186.56878229629143,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601001001002007_0001_wfi11_f062_cal.asdf",
+          "bytes": 207776408,
+          "etag": "\"5b82f967e43bb05a82e7dc974f549c54\"",
+          "margin_px": 1644.7914905048633,
+          "target_pixel": [
+            1804.7038956499923,
+            2442.2085094951367
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "3f370b8015eee0d964aaf52242a1d52e453dfc372ad1459517b9eb75ccb77ab8"
+        },
+        {
+          "visit": "0100601002001002028",
+          "detector": "WFI01",
+          "filter": "F062",
+          "utc": "2026-11-10 02:57:13.735000+00:00",
+          "product": "r0100601002001002028_0001_wfi01_f062_cal.asdf",
+          "nominal_margin_arcsec": 160.99928000044625,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001002028_0001_wfi01_f062_cal.asdf",
+          "bytes": 208638152,
+          "etag": "\"2f739177cd00b1362129284bf6a4f25f\"",
+          "margin_px": 1502.7077843449129,
+          "target_pixel": [
+            2417.2561420932293,
+            2584.292215655087
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 65536,
+          "header_sha256": "1423ba8bb8ccf7a9515b5f89112b016e9b5de257a6102c46e330bf58fc3b656d"
+        },
+        {
+          "visit": "0100601002001002026",
+          "detector": "WFI02",
+          "filter": "F062",
+          "utc": "2026-11-10 02:53:20.139000+00:00",
+          "product": "r0100601002001002026_0001_wfi02_f062_cal.asdf",
+          "nominal_margin_arcsec": 173.30044625363996,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001002026_0001_wfi02_f062_cal.asdf",
+          "bytes": 208087502,
+          "etag": "\"d259e98dfb1cba2b086726a3a8308eea\"",
+          "margin_px": 1447.0236440953383,
+          "target_pixel": [
+            1447.0236440953383,
+            1856.905342198735
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "2d602c27f8f6afdf08d34fc347e0d5fabd5c64a55ad4e943af894c919cdac30b"
+        }
+      ],
+      "attempts": [
+        {
+          "visit": "0100601002001002013",
+          "detector": "WFI14",
+          "filter": "F062",
+          "utc": "2026-11-10 02:27:19.077000+00:00",
+          "product": "r0100601002001002013_0001_wfi14_f062_cal.asdf",
+          "nominal_margin_arcsec": 205.74765489355906,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001002013_0001_wfi14_f062_cal.asdf",
+          "bytes": 207483846,
+          "etag": "\"863bde40a44aa4bad273020d517dfd31\"",
+          "margin_px": 1917.1281379640582,
+          "target_pixel": [
+            1941.2034553350213,
+            2169.871862035942
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 65536,
+          "header_sha256": "4895194941e83f09d2038cd3dadad4eb90d527b9a4a2dba0bf776022d278e070"
+        },
+        {
+          "visit": "0100601001001002007",
+          "detector": "WFI11",
+          "filter": "F062",
+          "utc": "2026-11-09 13:44:45.887000+00:00",
+          "product": "r0100601001001002007_0001_wfi11_f062_cal.asdf",
+          "nominal_margin_arcsec": 186.56878229629143,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601001001002007_0001_wfi11_f062_cal.asdf",
+          "bytes": 207776408,
+          "etag": "\"5b82f967e43bb05a82e7dc974f549c54\"",
+          "margin_px": 1644.7914905048633,
+          "target_pixel": [
+            1804.7038956499923,
+            2442.2085094951367
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "3f370b8015eee0d964aaf52242a1d52e453dfc372ad1459517b9eb75ccb77ab8"
+        },
+        {
+          "visit": "0100601002001002026",
+          "detector": "WFI02",
+          "filter": "F062",
+          "utc": "2026-11-10 02:53:20.139000+00:00",
+          "product": "r0100601002001002026_0001_wfi02_f062_cal.asdf",
+          "nominal_margin_arcsec": 173.30044625363996,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001002026_0001_wfi02_f062_cal.asdf",
+          "bytes": 208087502,
+          "etag": "\"d259e98dfb1cba2b086726a3a8308eea\"",
+          "margin_px": 1447.0236440953383,
+          "target_pixel": [
+            1447.0236440953383,
+            1856.905342198735
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "2d602c27f8f6afdf08d34fc347e0d5fabd5c64a55ad4e943af894c919cdac30b"
+        },
+        {
+          "visit": "0100601001001002008",
+          "detector": "WFI11",
+          "filter": "F062",
+          "utc": "2026-11-09 13:46:39.562000+00:00",
+          "product": "r0100601001001002008_0001_wfi11_f062_cal.asdf",
+          "nominal_margin_arcsec": 172.09492553077726,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601001001002008_0001_wfi11_f062_cal.asdf",
+          "bytes": 206829334,
+          "etag": "\"bcb6720ced2c4c38d390a7b33edc54c2\"",
+          "margin_px": 1688.3853861067191,
+          "target_pixel": [
+            2398.614613893281,
+            2390.370346294645
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "fcf6f5c991f226cb751c85d4d93aa3bb71031ef26356f6d542edf32bedf914b8"
+        },
+        {
+          "visit": "0100601002001002028",
+          "detector": "WFI01",
+          "filter": "F062",
+          "utc": "2026-11-10 02:57:13.735000+00:00",
+          "product": "r0100601002001002028_0001_wfi01_f062_cal.asdf",
+          "nominal_margin_arcsec": 160.99928000044625,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001002028_0001_wfi01_f062_cal.asdf",
+          "bytes": 208638152,
+          "etag": "\"2f739177cd00b1362129284bf6a4f25f\"",
+          "margin_px": 1502.7077843449129,
+          "target_pixel": [
+            2417.2561420932293,
+            2584.292215655087
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 65536,
+          "header_sha256": "1423ba8bb8ccf7a9515b5f89112b016e9b5de257a6102c46e330bf58fc3b656d"
+        }
+      ]
+    },
+    "F087": {
+      "status": "verified_overlap",
+      "nominal_candidates": 78,
+      "probed": 5,
+      "verified": [
+        {
+          "visit": "0100601002001008013",
+          "detector": "WFI14",
+          "filter": "F087",
+          "utc": "2026-11-10 11:11:40.302000+00:00",
+          "product": "r0100601002001008013_0001_wfi14_f087_cal.asdf",
+          "nominal_margin_arcsec": 205.74829912164168,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001008013_0001_wfi14_f087_cal.asdf",
+          "bytes": 208095877,
+          "etag": "\"77b80694d2d3020fa025e403c9656c71\"",
+          "margin_px": 1917.2201302384624,
+          "target_pixel": [
+            1941.010542773812,
+            2169.7798697615376
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "4e710bbc3d7fb1cc941abd0644b03b4836b8544369a0b3ff2a675e090bc911eb"
+        },
+        {
+          "visit": "0100601001001008008",
+          "detector": "WFI11",
+          "filter": "F087",
+          "utc": "2026-11-09 23:12:59.823000+00:00",
+          "product": "r0100601001001008008_0001_wfi11_f087_cal.asdf",
+          "nominal_margin_arcsec": 172.09513653325575,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601001001008008_0001_wfi11_f087_cal.asdf",
+          "bytes": 207653736,
+          "etag": "\"f9c449c11b3de60d61b11c5f1a1f5620\"",
+          "margin_px": 1688.5044639129387,
+          "target_pixel": [
+            2398.4955360870613,
+            2390.3491961239356
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 65536,
+          "header_sha256": "16a65c82c31043414c7bcd49ce2b440d352de6441778751bb248e65be6d31465"
+        },
+        {
+          "visit": "0100601001001008007",
+          "detector": "WFI11",
+          "filter": "F087",
+          "utc": "2026-11-09 23:11:03.025000+00:00",
+          "product": "r0100601001001008007_0001_wfi11_f087_cal.asdf",
+          "nominal_margin_arcsec": 186.56692551678827,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601001001008007_0001_wfi11_f087_cal.asdf",
+          "bytes": 206905669,
+          "etag": "\"db3eb1eb27fdb77624579d0369a1a138\"",
+          "margin_px": 1644.8233856504926,
+          "target_pixel": [
+            1804.6605399828898,
+            2442.1766143495074
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 65536,
+          "header_sha256": "3f981bee24c75a22102c02a041ae1db5224f9d99381a6453d7ab2eb80ce9d259"
+        },
+        {
+          "visit": "0100601002001008028",
+          "detector": "WFI01",
+          "filter": "F087",
+          "utc": "2026-11-10 11:41:40.191000+00:00",
+          "product": "r0100601002001008028_0001_wfi01_f087_cal.asdf",
+          "nominal_margin_arcsec": 160.99793246828065,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001008028_0001_wfi01_f087_cal.asdf",
+          "bytes": 207563642,
+          "etag": "\"a8180ba0fc0f9b6219117044a54847f0\"",
+          "margin_px": 1502.674313027258,
+          "target_pixel": [
+            2417.324154800319,
+            2584.325686972742
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "d38fc34e1bf036ace18256abc7b7831cfad6e81272dc8c17c2b7db839f5c7275"
+        },
+        {
+          "visit": "0100601002001008026",
+          "detector": "WFI02",
+          "filter": "F087",
+          "utc": "2026-11-10 11:37:37.229000+00:00",
+          "product": "r0100601002001008026_0001_wfi02_f087_cal.asdf",
+          "nominal_margin_arcsec": 173.30066037857063,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001008026_0001_wfi02_f087_cal.asdf",
+          "bytes": 207906066,
+          "etag": "\"711cfcf96dad1cce4f1b53192bb054d1\"",
+          "margin_px": 1447.0498079710485,
+          "target_pixel": [
+            1447.0498079710485,
+            1856.8371788912884
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "3ef997443328f88d03f867f2efab9dfc864cf767b27a863d2bc695ac74910d59"
+        }
+      ],
+      "attempts": [
+        {
+          "visit": "0100601002001008013",
+          "detector": "WFI14",
+          "filter": "F087",
+          "utc": "2026-11-10 11:11:40.302000+00:00",
+          "product": "r0100601002001008013_0001_wfi14_f087_cal.asdf",
+          "nominal_margin_arcsec": 205.74829912164168,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001008013_0001_wfi14_f087_cal.asdf",
+          "bytes": 208095877,
+          "etag": "\"77b80694d2d3020fa025e403c9656c71\"",
+          "margin_px": 1917.2201302384624,
+          "target_pixel": [
+            1941.010542773812,
+            2169.7798697615376
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "4e710bbc3d7fb1cc941abd0644b03b4836b8544369a0b3ff2a675e090bc911eb"
+        },
+        {
+          "visit": "0100601001001008007",
+          "detector": "WFI11",
+          "filter": "F087",
+          "utc": "2026-11-09 23:11:03.025000+00:00",
+          "product": "r0100601001001008007_0001_wfi11_f087_cal.asdf",
+          "nominal_margin_arcsec": 186.56692551678827,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601001001008007_0001_wfi11_f087_cal.asdf",
+          "bytes": 206905669,
+          "etag": "\"db3eb1eb27fdb77624579d0369a1a138\"",
+          "margin_px": 1644.8233856504926,
+          "target_pixel": [
+            1804.6605399828898,
+            2442.1766143495074
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 65536,
+          "header_sha256": "3f981bee24c75a22102c02a041ae1db5224f9d99381a6453d7ab2eb80ce9d259"
+        },
+        {
+          "visit": "0100601002001008026",
+          "detector": "WFI02",
+          "filter": "F087",
+          "utc": "2026-11-10 11:37:37.229000+00:00",
+          "product": "r0100601002001008026_0001_wfi02_f087_cal.asdf",
+          "nominal_margin_arcsec": 173.30066037857063,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001008026_0001_wfi02_f087_cal.asdf",
+          "bytes": 207906066,
+          "etag": "\"711cfcf96dad1cce4f1b53192bb054d1\"",
+          "margin_px": 1447.0498079710485,
+          "target_pixel": [
+            1447.0498079710485,
+            1856.8371788912884
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "3ef997443328f88d03f867f2efab9dfc864cf767b27a863d2bc695ac74910d59"
+        },
+        {
+          "visit": "0100601001001008008",
+          "detector": "WFI11",
+          "filter": "F087",
+          "utc": "2026-11-09 23:12:59.823000+00:00",
+          "product": "r0100601001001008008_0001_wfi11_f087_cal.asdf",
+          "nominal_margin_arcsec": 172.09513653325575,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601001001008008_0001_wfi11_f087_cal.asdf",
+          "bytes": 207653736,
+          "etag": "\"f9c449c11b3de60d61b11c5f1a1f5620\"",
+          "margin_px": 1688.5044639129387,
+          "target_pixel": [
+            2398.4955360870613,
+            2390.3491961239356
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 65536,
+          "header_sha256": "16a65c82c31043414c7bcd49ce2b440d352de6441778751bb248e65be6d31465"
+        },
+        {
+          "visit": "0100601002001008028",
+          "detector": "WFI01",
+          "filter": "F087",
+          "utc": "2026-11-10 11:41:40.191000+00:00",
+          "product": "r0100601002001008028_0001_wfi01_f087_cal.asdf",
+          "nominal_margin_arcsec": 160.99793246828065,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001008028_0001_wfi01_f087_cal.asdf",
+          "bytes": 207563642,
+          "etag": "\"a8180ba0fc0f9b6219117044a54847f0\"",
+          "margin_px": 1502.674313027258,
+          "target_pixel": [
+            2417.324154800319,
+            2584.325686972742
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "d38fc34e1bf036ace18256abc7b7831cfad6e81272dc8c17c2b7db839f5c7275"
+        }
+      ]
+    },
+    "F106": {
+      "status": "verified_overlap",
+      "nominal_candidates": 78,
+      "probed": 5,
+      "verified": [
+        {
+          "visit": "0100601002001003013",
+          "detector": "WFI14",
+          "filter": "F106",
+          "utc": "2026-11-10 03:55:25.224000+00:00",
+          "product": "r0100601002001003013_0001_wfi14_f106_cal.asdf",
+          "nominal_margin_arcsec": 205.74270078650792,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001003013_0001_wfi14_f106_cal.asdf",
+          "bytes": 207880928,
+          "etag": "\"fe53c8d8575876ccf77ec2ed8f6d2e7f\"",
+          "margin_px": 1917.2446639889595,
+          "target_pixel": [
+            1940.9893899423714,
+            2169.7553360110405
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "62f15698c683e71c02ad5f981d157b764b965a22b71196e8d81aefae13bc4a96"
+        },
+        {
+          "visit": "0100601001001003008",
+          "detector": "WFI11",
+          "filter": "F106",
+          "utc": "2026-11-09 15:22:00.225000+00:00",
+          "product": "r0100601001001003008_0001_wfi11_f106_cal.asdf",
+          "nominal_margin_arcsec": 172.09513653325575,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601001001003008_0001_wfi11_f106_cal.asdf",
+          "bytes": 207124423,
+          "etag": "\"a938ad81c91a9f635739c41f5d4f89ff\"",
+          "margin_px": 1688.4856309050492,
+          "target_pixel": [
+            2398.514369094951,
+            2390.3577145535032
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "fa99e9824f86546cf0f79ad760dabe2b442f4278690ad402060ebbc190bf8da4"
+        },
+        {
+          "visit": "0100601001001003007",
+          "detector": "WFI11",
+          "filter": "F106",
+          "utc": "2026-11-09 15:20:03.428000+00:00",
+          "product": "r0100601001001003007_0001_wfi11_f106_cal.asdf",
+          "nominal_margin_arcsec": 186.566301797586,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601001001003007_0001_wfi11_f106_cal.asdf",
+          "bytes": 207019709,
+          "etag": "\"afa76577f93c45bdd60eae3353805e5a\"",
+          "margin_px": 1644.84162471928,
+          "target_pixel": [
+            1804.5962619002682,
+            2442.15837528072
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "0b9f430f0c38cc7921fbedc1f331ff6a87101d766dd1107e40bd5197246d9c3a"
+        },
+        {
+          "visit": "0100601002001003028",
+          "detector": "WFI01",
+          "filter": "F106",
+          "utc": "2026-11-10 04:25:00.525000+00:00",
+          "product": "r0100601002001003028_0001_wfi01_f106_cal.asdf",
+          "nominal_margin_arcsec": 160.99928000044625,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001003028_0001_wfi01_f106_cal.asdf",
+          "bytes": 207576493,
+          "etag": "\"31ce55478b3b05ec39f9a443d8db3dd7\"",
+          "margin_px": 1502.6093595704624,
+          "target_pixel": [
+            2417.3147504297144,
+            2584.3906404295376
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "384da15ec235ae9d42b50f18184231bfb0a952f9cb57594e258486fe961f56b8"
+        },
+        {
+          "visit": "0100601002001003026",
+          "detector": "WFI02",
+          "filter": "F106",
+          "utc": "2026-11-10 04:21:10.052000+00:00",
+          "product": "r0100601002001003026_0001_wfi02_f106_cal.asdf",
+          "nominal_margin_arcsec": 173.29732696453672,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001003026_0001_wfi02_f106_cal.asdf",
+          "bytes": 207157095,
+          "etag": "\"9321f3ebe306d85ebc5a97ae5e161e13\"",
+          "margin_px": 1447.0275172274837,
+          "target_pixel": [
+            1447.0275172274837,
+            1856.8403167125214
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "489d50daaee671be706648c99463379ac72c87b013c620b002edb80f349bc8a9"
+        }
+      ],
+      "attempts": [
+        {
+          "visit": "0100601002001003013",
+          "detector": "WFI14",
+          "filter": "F106",
+          "utc": "2026-11-10 03:55:25.224000+00:00",
+          "product": "r0100601002001003013_0001_wfi14_f106_cal.asdf",
+          "nominal_margin_arcsec": 205.74270078650792,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001003013_0001_wfi14_f106_cal.asdf",
+          "bytes": 207880928,
+          "etag": "\"fe53c8d8575876ccf77ec2ed8f6d2e7f\"",
+          "margin_px": 1917.2446639889595,
+          "target_pixel": [
+            1940.9893899423714,
+            2169.7553360110405
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "62f15698c683e71c02ad5f981d157b764b965a22b71196e8d81aefae13bc4a96"
+        },
+        {
+          "visit": "0100601001001003007",
+          "detector": "WFI11",
+          "filter": "F106",
+          "utc": "2026-11-09 15:20:03.428000+00:00",
+          "product": "r0100601001001003007_0001_wfi11_f106_cal.asdf",
+          "nominal_margin_arcsec": 186.566301797586,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601001001003007_0001_wfi11_f106_cal.asdf",
+          "bytes": 207019709,
+          "etag": "\"afa76577f93c45bdd60eae3353805e5a\"",
+          "margin_px": 1644.84162471928,
+          "target_pixel": [
+            1804.5962619002682,
+            2442.15837528072
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "0b9f430f0c38cc7921fbedc1f331ff6a87101d766dd1107e40bd5197246d9c3a"
+        },
+        {
+          "visit": "0100601002001003026",
+          "detector": "WFI02",
+          "filter": "F106",
+          "utc": "2026-11-10 04:21:10.052000+00:00",
+          "product": "r0100601002001003026_0001_wfi02_f106_cal.asdf",
+          "nominal_margin_arcsec": 173.29732696453672,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001003026_0001_wfi02_f106_cal.asdf",
+          "bytes": 207157095,
+          "etag": "\"9321f3ebe306d85ebc5a97ae5e161e13\"",
+          "margin_px": 1447.0275172274837,
+          "target_pixel": [
+            1447.0275172274837,
+            1856.8403167125214
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "489d50daaee671be706648c99463379ac72c87b013c620b002edb80f349bc8a9"
+        },
+        {
+          "visit": "0100601001001003008",
+          "detector": "WFI11",
+          "filter": "F106",
+          "utc": "2026-11-09 15:22:00.225000+00:00",
+          "product": "r0100601001001003008_0001_wfi11_f106_cal.asdf",
+          "nominal_margin_arcsec": 172.09513653325575,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601001001003008_0001_wfi11_f106_cal.asdf",
+          "bytes": 207124423,
+          "etag": "\"a938ad81c91a9f635739c41f5d4f89ff\"",
+          "margin_px": 1688.4856309050492,
+          "target_pixel": [
+            2398.514369094951,
+            2390.3577145535032
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "fa99e9824f86546cf0f79ad760dabe2b442f4278690ad402060ebbc190bf8da4"
+        },
+        {
+          "visit": "0100601002001003028",
+          "detector": "WFI01",
+          "filter": "F106",
+          "utc": "2026-11-10 04:25:00.525000+00:00",
+          "product": "r0100601002001003028_0001_wfi01_f106_cal.asdf",
+          "nominal_margin_arcsec": 160.99928000044625,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001003028_0001_wfi01_f106_cal.asdf",
+          "bytes": 207576493,
+          "etag": "\"31ce55478b3b05ec39f9a443d8db3dd7\"",
+          "margin_px": 1502.6093595704624,
+          "target_pixel": [
+            2417.3147504297144,
+            2584.3906404295376
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "384da15ec235ae9d42b50f18184231bfb0a952f9cb57594e258486fe961f56b8"
+        }
+      ]
+    },
+    "F129": {
+      "status": "verified_overlap",
+      "nominal_candidates": 78,
+      "probed": 5,
+      "verified": [
+        {
+          "visit": "0100601002001004013",
+          "detector": "WFI14",
+          "filter": "F129",
+          "utc": "2026-11-10 05:25:17.917000+00:00",
+          "product": "r0100601002001004013_0001_wfi14_f129_cal.asdf",
+          "nominal_margin_arcsec": 205.74458354134893,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001004013_0001_wfi14_f129_cal.asdf",
+          "bytes": 207495791,
+          "etag": "\"ba3b7a43e544fb3447294d322c146163\"",
+          "margin_px": 1917.1678305181895,
+          "target_pixel": [
+            1940.9106687817805,
+            2169.8321694818105
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "ab2c6f740f10863657093eadebf46e8ea60f2551a80c2ab004c855bd8242c9ba"
+        },
+        {
+          "visit": "0100601001001004008",
+          "detector": "WFI11",
+          "filter": "F129",
+          "utc": "2026-11-09 16:57:17.532000+00:00",
+          "product": "r0100601001001004008_0001_wfi11_f129_cal.asdf",
+          "nominal_margin_arcsec": 172.09492553077726,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601001001004008_0001_wfi11_f129_cal.asdf",
+          "bytes": 206913362,
+          "etag": "\"b96a5468d305e1e8a49673f50ca2be30\"",
+          "margin_px": 1688.530213284489,
+          "target_pixel": [
+            2398.469786715511,
+            2390.322702625662
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "d2fbf816b61d189cfab9db4fabfc744984b60c9028bfcdcfd79d7c0298154628"
+        },
+        {
+          "visit": "0100601001001004007",
+          "detector": "WFI11",
+          "filter": "F129",
+          "utc": "2026-11-09 16:55:23.857000+00:00",
+          "product": "r0100601001001004007_0001_wfi11_f129_cal.asdf",
+          "nominal_margin_arcsec": 186.56506154821565,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601001001004007_0001_wfi11_f129_cal.asdf",
+          "bytes": 207398883,
+          "etag": "\"05a8cd8aa2451eb1310b74e5058440f7\"",
+          "margin_px": 1644.8353288738122,
+          "target_pixel": [
+            1804.5626500293715,
+            2442.164671126188
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 65536,
+          "header_sha256": "4a289726f94d102ac1c1e6e28c2bddbb1d14444e03ae77dd6fb3daf50a540c16"
+        },
+        {
+          "visit": "0100601002001004028",
+          "detector": "WFI01",
+          "filter": "F129",
+          "utc": "2026-11-10 05:55:02.428000+00:00",
+          "product": "r0100601002001004028_0001_wfi01_f129_cal.asdf",
+          "nominal_margin_arcsec": 161.00233526517948,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001004028_0001_wfi01_f129_cal.asdf",
+          "bytes": 208528191,
+          "etag": "\"fcff2e3e55d46b97da9bfac12ddbbae9\"",
+          "margin_px": 1502.5052612514655,
+          "target_pixel": [
+            2417.4312577574738,
+            2584.4947387485345
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "4de93b7c99574a82cd728f9709c307b9e3d62f4866b91de3cdfad0f6195b1895"
+        },
+        {
+          "visit": "0100601002001004026",
+          "detector": "WFI02",
+          "filter": "F129",
+          "utc": "2026-11-10 05:51:05.711000+00:00",
+          "product": "r0100601002001004026_0001_wfi02_f129_cal.asdf",
+          "nominal_margin_arcsec": 173.2975410894674,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001004026_0001_wfi02_f129_cal.asdf",
+          "bytes": 207141997,
+          "etag": "\"ae39c4d00d5ea0290da7b667259009bf\"",
+          "margin_px": 1447.101773688416,
+          "target_pixel": [
+            1447.101773688416,
+            1856.8082805957226
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "6e3712732dd7acdda3790d66692e7001502b520bab213930b9ba91b1d94da8f6"
+        }
+      ],
+      "attempts": [
+        {
+          "visit": "0100601002001004013",
+          "detector": "WFI14",
+          "filter": "F129",
+          "utc": "2026-11-10 05:25:17.917000+00:00",
+          "product": "r0100601002001004013_0001_wfi14_f129_cal.asdf",
+          "nominal_margin_arcsec": 205.74458354134893,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001004013_0001_wfi14_f129_cal.asdf",
+          "bytes": 207495791,
+          "etag": "\"ba3b7a43e544fb3447294d322c146163\"",
+          "margin_px": 1917.1678305181895,
+          "target_pixel": [
+            1940.9106687817805,
+            2169.8321694818105
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "ab2c6f740f10863657093eadebf46e8ea60f2551a80c2ab004c855bd8242c9ba"
+        },
+        {
+          "visit": "0100601001001004007",
+          "detector": "WFI11",
+          "filter": "F129",
+          "utc": "2026-11-09 16:55:23.857000+00:00",
+          "product": "r0100601001001004007_0001_wfi11_f129_cal.asdf",
+          "nominal_margin_arcsec": 186.56506154821565,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601001001004007_0001_wfi11_f129_cal.asdf",
+          "bytes": 207398883,
+          "etag": "\"05a8cd8aa2451eb1310b74e5058440f7\"",
+          "margin_px": 1644.8353288738122,
+          "target_pixel": [
+            1804.5626500293715,
+            2442.164671126188
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 65536,
+          "header_sha256": "4a289726f94d102ac1c1e6e28c2bddbb1d14444e03ae77dd6fb3daf50a540c16"
+        },
+        {
+          "visit": "0100601002001004026",
+          "detector": "WFI02",
+          "filter": "F129",
+          "utc": "2026-11-10 05:51:05.711000+00:00",
+          "product": "r0100601002001004026_0001_wfi02_f129_cal.asdf",
+          "nominal_margin_arcsec": 173.2975410894674,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001004026_0001_wfi02_f129_cal.asdf",
+          "bytes": 207141997,
+          "etag": "\"ae39c4d00d5ea0290da7b667259009bf\"",
+          "margin_px": 1447.101773688416,
+          "target_pixel": [
+            1447.101773688416,
+            1856.8082805957226
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "6e3712732dd7acdda3790d66692e7001502b520bab213930b9ba91b1d94da8f6"
+        },
+        {
+          "visit": "0100601001001004008",
+          "detector": "WFI11",
+          "filter": "F129",
+          "utc": "2026-11-09 16:57:17.532000+00:00",
+          "product": "r0100601001001004008_0001_wfi11_f129_cal.asdf",
+          "nominal_margin_arcsec": 172.09492553077726,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601001001004008_0001_wfi11_f129_cal.asdf",
+          "bytes": 206913362,
+          "etag": "\"b96a5468d305e1e8a49673f50ca2be30\"",
+          "margin_px": 1688.530213284489,
+          "target_pixel": [
+            2398.469786715511,
+            2390.322702625662
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "d2fbf816b61d189cfab9db4fabfc744984b60c9028bfcdcfd79d7c0298154628"
+        },
+        {
+          "visit": "0100601002001004028",
+          "detector": "WFI01",
+          "filter": "F129",
+          "utc": "2026-11-10 05:55:02.428000+00:00",
+          "product": "r0100601002001004028_0001_wfi01_f129_cal.asdf",
+          "nominal_margin_arcsec": 161.00233526517948,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001004028_0001_wfi01_f129_cal.asdf",
+          "bytes": 208528191,
+          "etag": "\"fcff2e3e55d46b97da9bfac12ddbbae9\"",
+          "margin_px": 1502.5052612514655,
+          "target_pixel": [
+            2417.4312577574738,
+            2584.4947387485345
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "4de93b7c99574a82cd728f9709c307b9e3d62f4866b91de3cdfad0f6195b1895"
+        }
+      ]
+    },
+    "F146": {
+      "status": "verified_overlap",
+      "nominal_candidates": 78,
+      "probed": 5,
+      "verified": [
+        {
+          "visit": "0100601002001007013",
+          "detector": "WFI14",
+          "filter": "F146",
+          "utc": "2026-11-10 09:47:06.388000+00:00",
+          "product": "r0100601002001007013_0001_wfi14_f146_cal.asdf",
+          "nominal_margin_arcsec": 205.74577213871802,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001007013_0001_wfi14_f146_cal.asdf",
+          "bytes": 207569389,
+          "etag": "\"31657bb6ccbc2458f6b3c677d6e54b74\"",
+          "margin_px": 1917.2371879576795,
+          "target_pixel": [
+            1940.7793386635371,
+            2169.7628120423205
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "e0269ccff96ccf69814fa27a0fb3f45993e31afeab124a2dbfb12bb27f99e570"
+        },
+        {
+          "visit": "0100601001001007008",
+          "detector": "WFI11",
+          "filter": "F146",
+          "utc": "2026-11-09 21:42:11.755000+00:00",
+          "product": "r0100601001001007008_0001_wfi11_f146_cal.asdf",
+          "nominal_margin_arcsec": 172.09492553077726,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601001001007008_0001_wfi11_f146_cal.asdf",
+          "bytes": 208494920,
+          "etag": "\"363108c3ce1c4c812db81ed68e7cb2d3\"",
+          "margin_px": 1688.5568986633057,
+          "target_pixel": [
+            2398.4431013366943,
+            2390.290343554299
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 65536,
+          "header_sha256": "5cb23d6995b9b77e0999416aed9ed0a9ec9186f06e5fdff2537148e8a653d9b0"
+        },
+        {
+          "visit": "0100601001001007007",
+          "detector": "WFI11",
+          "filter": "F146",
+          "utc": "2026-11-09 21:40:24.404000+00:00",
+          "product": "r0100601001001007007_0001_wfi11_f146_cal.asdf",
+          "nominal_margin_arcsec": 186.5675420469387,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601001001007007_0001_wfi11_f146_cal.asdf",
+          "bytes": 206789915,
+          "etag": "\"f4659ce954d71a8b460473c2d72a80d7\"",
+          "margin_px": 1644.9074993156169,
+          "target_pixel": [
+            1804.4969191097905,
+            2442.092500684383
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "c8bf5aed462c786bb1b83ebff5ea64e718e4dcc4b629ceb0f3a921353f2eeea6"
+        },
+        {
+          "visit": "0100601002001007028",
+          "detector": "WFI01",
+          "filter": "F146",
+          "utc": "2026-11-10 10:15:25.860000+00:00",
+          "product": "r0100601002001007028_0001_wfi01_f146_cal.asdf",
+          "nominal_margin_arcsec": 161.00041848883646,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001007028_0001_wfi01_f146_cal.asdf",
+          "bytes": 209159942,
+          "etag": "\"ccbcee6a8d3cd10b009c0c6119de2b01\"",
+          "margin_px": 1502.5424335209386,
+          "target_pixel": [
+            2417.298801916489,
+            2584.4575664790614
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "e22098470ff3f3d47bc5add4da67977dac1b0c139a29cef0f33e0c3314026448"
+        },
+        {
+          "visit": "0100601002001007026",
+          "detector": "WFI02",
+          "filter": "F146",
+          "utc": "2026-11-10 10:11:41.792000+00:00",
+          "product": "r0100601002001007026_0001_wfi02_f146_cal.asdf",
+          "nominal_margin_arcsec": 173.28830476217803,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001007026_0001_wfi02_f146_cal.asdf",
+          "bytes": 209228247,
+          "etag": "\"57d44bcbeb6bd607ad2025410c89f50c\"",
+          "margin_px": 1447.0616535889408,
+          "target_pixel": [
+            1447.0616535889408,
+            1856.8259413957012
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "d71904fa4b1e044d3ad6295dfcd1d27f593d2d6985c7582fe3c20933db15cd53"
+        }
+      ],
+      "attempts": [
+        {
+          "visit": "0100601002001007013",
+          "detector": "WFI14",
+          "filter": "F146",
+          "utc": "2026-11-10 09:47:06.388000+00:00",
+          "product": "r0100601002001007013_0001_wfi14_f146_cal.asdf",
+          "nominal_margin_arcsec": 205.74577213871802,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001007013_0001_wfi14_f146_cal.asdf",
+          "bytes": 207569389,
+          "etag": "\"31657bb6ccbc2458f6b3c677d6e54b74\"",
+          "margin_px": 1917.2371879576795,
+          "target_pixel": [
+            1940.7793386635371,
+            2169.7628120423205
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "e0269ccff96ccf69814fa27a0fb3f45993e31afeab124a2dbfb12bb27f99e570"
+        },
+        {
+          "visit": "0100601001001007007",
+          "detector": "WFI11",
+          "filter": "F146",
+          "utc": "2026-11-09 21:40:24.404000+00:00",
+          "product": "r0100601001001007007_0001_wfi11_f146_cal.asdf",
+          "nominal_margin_arcsec": 186.5675420469387,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601001001007007_0001_wfi11_f146_cal.asdf",
+          "bytes": 206789915,
+          "etag": "\"f4659ce954d71a8b460473c2d72a80d7\"",
+          "margin_px": 1644.9074993156169,
+          "target_pixel": [
+            1804.4969191097905,
+            2442.092500684383
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "c8bf5aed462c786bb1b83ebff5ea64e718e4dcc4b629ceb0f3a921353f2eeea6"
+        },
+        {
+          "visit": "0100601002001007026",
+          "detector": "WFI02",
+          "filter": "F146",
+          "utc": "2026-11-10 10:11:41.792000+00:00",
+          "product": "r0100601002001007026_0001_wfi02_f146_cal.asdf",
+          "nominal_margin_arcsec": 173.28830476217803,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001007026_0001_wfi02_f146_cal.asdf",
+          "bytes": 209228247,
+          "etag": "\"57d44bcbeb6bd607ad2025410c89f50c\"",
+          "margin_px": 1447.0616535889408,
+          "target_pixel": [
+            1447.0616535889408,
+            1856.8259413957012
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "d71904fa4b1e044d3ad6295dfcd1d27f593d2d6985c7582fe3c20933db15cd53"
+        },
+        {
+          "visit": "0100601001001007008",
+          "detector": "WFI11",
+          "filter": "F146",
+          "utc": "2026-11-09 21:42:11.755000+00:00",
+          "product": "r0100601001001007008_0001_wfi11_f146_cal.asdf",
+          "nominal_margin_arcsec": 172.09492553077726,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601001001007008_0001_wfi11_f146_cal.asdf",
+          "bytes": 208494920,
+          "etag": "\"363108c3ce1c4c812db81ed68e7cb2d3\"",
+          "margin_px": 1688.5568986633057,
+          "target_pixel": [
+            2398.4431013366943,
+            2390.290343554299
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 65536,
+          "header_sha256": "5cb23d6995b9b77e0999416aed9ed0a9ec9186f06e5fdff2537148e8a653d9b0"
+        },
+        {
+          "visit": "0100601002001007028",
+          "detector": "WFI01",
+          "filter": "F146",
+          "utc": "2026-11-10 10:15:25.860000+00:00",
+          "product": "r0100601002001007028_0001_wfi01_f146_cal.asdf",
+          "nominal_margin_arcsec": 161.00041848883646,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001007028_0001_wfi01_f146_cal.asdf",
+          "bytes": 209159942,
+          "etag": "\"ccbcee6a8d3cd10b009c0c6119de2b01\"",
+          "margin_px": 1502.5424335209386,
+          "target_pixel": [
+            2417.298801916489,
+            2584.4575664790614
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "e22098470ff3f3d47bc5add4da67977dac1b0c139a29cef0f33e0c3314026448"
+        }
+      ]
+    },
+    "F158": {
+      "status": "verified_overlap",
+      "nominal_candidates": 78,
+      "probed": 5,
+      "verified": [
+        {
+          "visit": "0100601002001005013",
+          "detector": "WFI14",
+          "filter": "F158",
+          "utc": "2026-11-10 06:52:51.829000+00:00",
+          "product": "r0100601002001005013_0001_wfi14_f158_cal.asdf",
+          "nominal_margin_arcsec": 205.74270078650792,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001005013_0001_wfi14_f158_cal.asdf",
+          "bytes": 207032959,
+          "etag": "\"e0ec5311953baeee143ade2b4061cd24\"",
+          "margin_px": 1917.2500013865074,
+          "target_pixel": [
+            1940.7670761676081,
+            2169.7499986134926
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 65536,
+          "header_sha256": "ae3935e5c16e0aa6acbd450a5c6d65cf883a52887b63b8d38aa9a99b61adc99d"
+        },
+        {
+          "visit": "0100601001001005008",
+          "detector": "WFI11",
+          "filter": "F158",
+          "utc": "2026-11-09 18:32:34.372000+00:00",
+          "product": "r0100601001001005008_0001_wfi11_f158_cal.asdf",
+          "nominal_margin_arcsec": 172.09534753573425,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601001001005008_0001_wfi11_f158_cal.asdf",
+          "bytes": 206735760,
+          "etag": "\"238471ddbae41021c84162fe4f4a583c\"",
+          "margin_px": 1688.570667378715,
+          "target_pixel": [
+            2398.429332621285,
+            2390.314087635876
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 65536,
+          "header_sha256": "df5e3b6c92b9c702022f89d8267cbfedfa09681d3caa91d08d9608e04936f765"
+        },
+        {
+          "visit": "0100601001001005007",
+          "detector": "WFI11",
+          "filter": "F158",
+          "utc": "2026-11-09 18:30:37.574000+00:00",
+          "product": "r0100601001001005007_0001_wfi11_f158_cal.asdf",
+          "nominal_margin_arcsec": 186.56939882645065,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601001001005007_0001_wfi11_f158_cal.asdf",
+          "bytes": 206656848,
+          "etag": "\"7c404471070b9c76f5798efd0983120d\"",
+          "margin_px": 1644.8874509783009,
+          "target_pixel": [
+            1804.4953219251056,
+            2442.112549021699
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "ea471cf4bcc4f3eea0bd8b3a2c6cbce25cf510f3646044620b5290355e77734f"
+        },
+        {
+          "visit": "0100601002001005028",
+          "detector": "WFI01",
+          "filter": "F158",
+          "utc": "2026-11-10 07:22:29.784000+00:00",
+          "product": "r0100601002001005028_0001_wfi01_f158_cal.asdf",
+          "nominal_margin_arcsec": 161.00109225491045,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001005028_0001_wfi01_f158_cal.asdf",
+          "bytes": 207147298,
+          "etag": "\"df5a7ac1aa8c904600bb3518de8e0267\"",
+          "margin_px": 1502.4662640931192,
+          "target_pixel": [
+            2417.412178610026,
+            2584.533735906881
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "2f86cda4110c0409ce9ee69810aaeb93cb0170d7c7bc64349607f07623781e2f"
+        },
+        {
+          "visit": "0100601002001005026",
+          "detector": "WFI02",
+          "filter": "F158",
+          "utc": "2026-11-10 07:18:36.189000+00:00",
+          "product": "r0100601002001005026_0001_wfi02_f158_cal.asdf",
+          "nominal_margin_arcsec": 173.29732696453672,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001005026_0001_wfi02_f158_cal.asdf",
+          "bytes": 207794229,
+          "etag": "\"1166e3ce7096e57f532690d6c6f5ad8e\"",
+          "margin_px": 1447.0529541097198,
+          "target_pixel": [
+            1447.0529541097198,
+            1856.7817029565922
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "08b6e8445349ff556d6668b01fd28f013aabbb4236c087ad353b4730c395c5b2"
+        }
+      ],
+      "attempts": [
+        {
+          "visit": "0100601002001005013",
+          "detector": "WFI14",
+          "filter": "F158",
+          "utc": "2026-11-10 06:52:51.829000+00:00",
+          "product": "r0100601002001005013_0001_wfi14_f158_cal.asdf",
+          "nominal_margin_arcsec": 205.74270078650792,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001005013_0001_wfi14_f158_cal.asdf",
+          "bytes": 207032959,
+          "etag": "\"e0ec5311953baeee143ade2b4061cd24\"",
+          "margin_px": 1917.2500013865074,
+          "target_pixel": [
+            1940.7670761676081,
+            2169.7499986134926
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 65536,
+          "header_sha256": "ae3935e5c16e0aa6acbd450a5c6d65cf883a52887b63b8d38aa9a99b61adc99d"
+        },
+        {
+          "visit": "0100601001001005007",
+          "detector": "WFI11",
+          "filter": "F158",
+          "utc": "2026-11-09 18:30:37.574000+00:00",
+          "product": "r0100601001001005007_0001_wfi11_f158_cal.asdf",
+          "nominal_margin_arcsec": 186.56939882645065,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601001001005007_0001_wfi11_f158_cal.asdf",
+          "bytes": 206656848,
+          "etag": "\"7c404471070b9c76f5798efd0983120d\"",
+          "margin_px": 1644.8874509783009,
+          "target_pixel": [
+            1804.4953219251056,
+            2442.112549021699
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "ea471cf4bcc4f3eea0bd8b3a2c6cbce25cf510f3646044620b5290355e77734f"
+        },
+        {
+          "visit": "0100601002001005026",
+          "detector": "WFI02",
+          "filter": "F158",
+          "utc": "2026-11-10 07:18:36.189000+00:00",
+          "product": "r0100601002001005026_0001_wfi02_f158_cal.asdf",
+          "nominal_margin_arcsec": 173.29732696453672,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001005026_0001_wfi02_f158_cal.asdf",
+          "bytes": 207794229,
+          "etag": "\"1166e3ce7096e57f532690d6c6f5ad8e\"",
+          "margin_px": 1447.0529541097198,
+          "target_pixel": [
+            1447.0529541097198,
+            1856.7817029565922
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "08b6e8445349ff556d6668b01fd28f013aabbb4236c087ad353b4730c395c5b2"
+        },
+        {
+          "visit": "0100601001001005008",
+          "detector": "WFI11",
+          "filter": "F158",
+          "utc": "2026-11-09 18:32:34.372000+00:00",
+          "product": "r0100601001001005008_0001_wfi11_f158_cal.asdf",
+          "nominal_margin_arcsec": 172.09534753573425,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601001001005008_0001_wfi11_f158_cal.asdf",
+          "bytes": 206735760,
+          "etag": "\"238471ddbae41021c84162fe4f4a583c\"",
+          "margin_px": 1688.570667378715,
+          "target_pixel": [
+            2398.429332621285,
+            2390.314087635876
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 65536,
+          "header_sha256": "df5e3b6c92b9c702022f89d8267cbfedfa09681d3caa91d08d9608e04936f765"
+        },
+        {
+          "visit": "0100601002001005028",
+          "detector": "WFI01",
+          "filter": "F158",
+          "utc": "2026-11-10 07:22:29.784000+00:00",
+          "product": "r0100601002001005028_0001_wfi01_f158_cal.asdf",
+          "nominal_margin_arcsec": 161.00109225491045,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001005028_0001_wfi01_f158_cal.asdf",
+          "bytes": 207147298,
+          "etag": "\"df5a7ac1aa8c904600bb3518de8e0267\"",
+          "margin_px": 1502.4662640931192,
+          "target_pixel": [
+            2417.412178610026,
+            2584.533735906881
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "2f86cda4110c0409ce9ee69810aaeb93cb0170d7c7bc64349607f07623781e2f"
+        }
+      ]
+    },
+    "F184": {
+      "status": "verified_overlap",
+      "nominal_candidates": 78,
+      "probed": 5,
+      "verified": [
+        {
+          "visit": "0100601002001006013",
+          "detector": "WFI14",
+          "filter": "F184",
+          "utc": "2026-11-10 08:20:38.307000+00:00",
+          "product": "r0100601002001006013_0001_wfi14_f184_cal.asdf",
+          "nominal_margin_arcsec": 205.7451778400423,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001006013_0001_wfi14_f184_cal.asdf",
+          "bytes": 207104349,
+          "etag": "\"0d00b6e324cc0e7c4a37531f57555b7e\"",
+          "margin_px": 1917.2885561081985,
+          "target_pixel": [
+            1940.6728680494932,
+            2169.7114438918015
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "e3a7301da15b8b04609017d8792f8b884bb86201e082645bbdfc8bd7a3131c49"
+        },
+        {
+          "visit": "0100601001001006008",
+          "detector": "WFI11",
+          "filter": "F184",
+          "utc": "2026-11-09 20:07:26.233000+00:00",
+          "product": "r0100601001001006008_0001_wfi11_f184_cal.asdf",
+          "nominal_margin_arcsec": 172.09513653325575,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601001001006008_0001_wfi11_f184_cal.asdf",
+          "bytes": 206675431,
+          "etag": "\"569a1e4d5b824828d62b43458f530d7d\"",
+          "margin_px": 1688.5895472145348,
+          "target_pixel": [
+            2398.410452785465,
+            2390.2660041542804
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "eda361fe68d2dcc63f33a268aa2c4ca6b16083ba0028aef34f3d6d19b0590282"
+        },
+        {
+          "visit": "0100601001001006007",
+          "detector": "WFI11",
+          "filter": "F184",
+          "utc": "2026-11-09 20:05:29.436000+00:00",
+          "product": "r0100601001001006007_0001_wfi11_f184_cal.asdf",
+          "nominal_margin_arcsec": 186.56815857709793,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601001001006007_0001_wfi11_f184_cal.asdf",
+          "bytes": 206869816,
+          "etag": "\"4510001c34192958be1e50a089068fce\"",
+          "margin_px": 1644.9341815330258,
+          "target_pixel": [
+            1804.472581173448,
+            2442.065818466974
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 65536,
+          "header_sha256": "0cbece81227cfebb8be6c796fbc0cd1f1f760f03a41e572e5abe2bcf772f9129"
+        },
+        {
+          "visit": "0100601002001006028",
+          "detector": "WFI01",
+          "filter": "F184",
+          "utc": "2026-11-10 08:50:26.175000+00:00",
+          "product": "r0100601002001006028_0001_wfi01_f184_cal.asdf",
+          "nominal_margin_arcsec": 161.00166149910552,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001006028_0001_wfi01_f184_cal.asdf",
+          "bytes": 207722277,
+          "etag": "\"78a9c125552c0d91a51b10ad829aa110\"",
+          "margin_px": 1502.4649053612602,
+          "target_pixel": [
+            2417.457435398457,
+            2584.53509463874
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "2e0e7a3758c858677cff6543439614642e3e42f624a3bd3cd6bae8eb97bea37b"
+        },
+        {
+          "visit": "0100601002001006026",
+          "detector": "WFI02",
+          "filter": "F184",
+          "utc": "2026-11-10 08:46:29.458000+00:00",
+          "product": "r0100601002001006026_0001_wfi02_f184_cal.asdf",
+          "nominal_margin_arcsec": 173.29732696453672,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001006026_0001_wfi02_f184_cal.asdf",
+          "bytes": 206977289,
+          "etag": "\"7ec23c94a35cc291c7f07425075c97e5\"",
+          "margin_px": 1447.1325781797314,
+          "target_pixel": [
+            1447.1325781797314,
+            1856.7201163541688
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "028e383533dab729c3fa2d9070f2738b7ade7ad9d5e419a138550110a2f9ff4d"
+        }
+      ],
+      "attempts": [
+        {
+          "visit": "0100601002001006013",
+          "detector": "WFI14",
+          "filter": "F184",
+          "utc": "2026-11-10 08:20:38.307000+00:00",
+          "product": "r0100601002001006013_0001_wfi14_f184_cal.asdf",
+          "nominal_margin_arcsec": 205.7451778400423,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001006013_0001_wfi14_f184_cal.asdf",
+          "bytes": 207104349,
+          "etag": "\"0d00b6e324cc0e7c4a37531f57555b7e\"",
+          "margin_px": 1917.2885561081985,
+          "target_pixel": [
+            1940.6728680494932,
+            2169.7114438918015
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "e3a7301da15b8b04609017d8792f8b884bb86201e082645bbdfc8bd7a3131c49"
+        },
+        {
+          "visit": "0100601001001006007",
+          "detector": "WFI11",
+          "filter": "F184",
+          "utc": "2026-11-09 20:05:29.436000+00:00",
+          "product": "r0100601001001006007_0001_wfi11_f184_cal.asdf",
+          "nominal_margin_arcsec": 186.56815857709793,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601001001006007_0001_wfi11_f184_cal.asdf",
+          "bytes": 206869816,
+          "etag": "\"4510001c34192958be1e50a089068fce\"",
+          "margin_px": 1644.9341815330258,
+          "target_pixel": [
+            1804.472581173448,
+            2442.065818466974
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 65536,
+          "header_sha256": "0cbece81227cfebb8be6c796fbc0cd1f1f760f03a41e572e5abe2bcf772f9129"
+        },
+        {
+          "visit": "0100601002001006026",
+          "detector": "WFI02",
+          "filter": "F184",
+          "utc": "2026-11-10 08:46:29.458000+00:00",
+          "product": "r0100601002001006026_0001_wfi02_f184_cal.asdf",
+          "nominal_margin_arcsec": 173.29732696453672,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001006026_0001_wfi02_f184_cal.asdf",
+          "bytes": 206977289,
+          "etag": "\"7ec23c94a35cc291c7f07425075c97e5\"",
+          "margin_px": 1447.1325781797314,
+          "target_pixel": [
+            1447.1325781797314,
+            1856.7201163541688
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "028e383533dab729c3fa2d9070f2738b7ade7ad9d5e419a138550110a2f9ff4d"
+        },
+        {
+          "visit": "0100601001001006008",
+          "detector": "WFI11",
+          "filter": "F184",
+          "utc": "2026-11-09 20:07:26.233000+00:00",
+          "product": "r0100601001001006008_0001_wfi11_f184_cal.asdf",
+          "nominal_margin_arcsec": 172.09513653325575,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601001001006008_0001_wfi11_f184_cal.asdf",
+          "bytes": 206675431,
+          "etag": "\"569a1e4d5b824828d62b43458f530d7d\"",
+          "margin_px": 1688.5895472145348,
+          "target_pixel": [
+            2398.410452785465,
+            2390.2660041542804
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "eda361fe68d2dcc63f33a268aa2c4ca6b16083ba0028aef34f3d6d19b0590282"
+        },
+        {
+          "visit": "0100601002001006028",
+          "detector": "WFI01",
+          "filter": "F184",
+          "utc": "2026-11-10 08:50:26.175000+00:00",
+          "product": "r0100601002001006028_0001_wfi01_f184_cal.asdf",
+          "nominal_margin_arcsec": 161.00166149910552,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001006028_0001_wfi01_f184_cal.asdf",
+          "bytes": 207722277,
+          "etag": "\"78a9c125552c0d91a51b10ad829aa110\"",
+          "margin_px": 1502.4649053612602,
+          "target_pixel": [
+            2417.457435398457,
+            2584.53509463874
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "2e0e7a3758c858677cff6543439614642e3e42f624a3bd3cd6bae8eb97bea37b"
+        }
+      ]
+    },
+    "F213": {
+      "status": "verified_overlap",
+      "nominal_candidates": 78,
+      "probed": 5,
+      "verified": [
+        {
+          "visit": "0100601002001001013",
+          "detector": "WFI14",
+          "filter": "F213",
+          "utc": "2026-11-10 00:59:19.719000+00:00",
+          "product": "r0100601002001001013_0001_wfi14_f213_cal.asdf",
+          "nominal_margin_arcsec": 205.74270078650792,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001001013_0001_wfi14_f213_cal.asdf",
+          "bytes": 207483763,
+          "etag": "\"46dc851c4d507d42221dc93659fdbdd3\"",
+          "margin_px": 1917.2754806550397,
+          "target_pixel": [
+            1940.553370279576,
+            2169.7245193449603
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "6ed9260394d6b34abda9ecae60cb012b5481fcece02de2891b72df3f2e115e9d"
+        },
+        {
+          "visit": "0100601001001001008",
+          "detector": "WFI11",
+          "filter": "F213",
+          "utc": "2026-11-09 12:11:34.978000+00:00",
+          "product": "r0100601001001001008_0001_wfi11_f213_cal.asdf",
+          "nominal_margin_arcsec": 172.09095445704654,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601001001001008_0001_wfi11_f213_cal.asdf",
+          "bytes": 207414116,
+          "etag": "\"ee87ff222f39ab612c05b19d916b4229\"",
+          "margin_px": 1688.602069874767,
+          "target_pixel": [
+            2398.397930125233,
+            2390.237394561202
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "c629d463f149c37b7c20acacb0b59e1c8228c01489fad6b156bf2e0aecfaa83e"
+        },
+        {
+          "visit": "0100601001001001007",
+          "detector": "WFI11",
+          "filter": "F213",
+          "utc": "2026-11-09 12:09:38.180000+00:00",
+          "product": "r0100601001001001007_0001_wfi11_f213_cal.asdf",
+          "nominal_margin_arcsec": 186.56878229629143,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601001001001007_0001_wfi11_f213_cal.asdf",
+          "bytes": 206953114,
+          "etag": "\"79384c17e76fac25d41dcffba2db20e8\"",
+          "margin_px": 1644.9617048752689,
+          "target_pixel": [
+            1804.46265398972,
+            2442.038295124731
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "91b17e05e1f61591fd554e4d224b0e73a9f681dbb4da99054eddc87684c2920f"
+        },
+        {
+          "visit": "0100601002001001028",
+          "detector": "WFI01",
+          "filter": "F213",
+          "utc": "2026-11-10 01:29:07.275000+00:00",
+          "product": "r0100601002001001028_0001_wfi01_f213_cal.asdf",
+          "nominal_margin_arcsec": 161.00233526517948,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001001028_0001_wfi01_f213_cal.asdf",
+          "bytes": 207485346,
+          "etag": "\"20b353b8ef8ae09313a24bcb4b939527\"",
+          "margin_px": 1502.3977302429325,
+          "target_pixel": [
+            2417.51927167606,
+            2584.6022697570675
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "09778197d81ccdc3136a2ea1fbab37375d02f05b0d924749264faf1e71f9f3cc"
+        },
+        {
+          "visit": "0100601002001001026",
+          "detector": "WFI02",
+          "filter": "F213",
+          "utc": "2026-11-10 01:25:10.558000+00:00",
+          "product": "r0100601002001001026_0001_wfi02_f213_cal.asdf",
+          "nominal_margin_arcsec": 173.29689871467536,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001001026_0001_wfi02_f213_cal.asdf",
+          "bytes": 207040738,
+          "etag": "\"4d8ca3a7bf0b7e7d8b83e665066304e5\"",
+          "margin_px": 1447.1566108639695,
+          "target_pixel": [
+            1447.1566108639695,
+            1856.7399634618776
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "b9b5b35bdaa014801a2282219cf8dfb996c39d6505072251a72667882d4f9266"
+        }
+      ],
+      "attempts": [
+        {
+          "visit": "0100601002001001013",
+          "detector": "WFI14",
+          "filter": "F213",
+          "utc": "2026-11-10 00:59:19.719000+00:00",
+          "product": "r0100601002001001013_0001_wfi14_f213_cal.asdf",
+          "nominal_margin_arcsec": 205.74270078650792,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001001013_0001_wfi14_f213_cal.asdf",
+          "bytes": 207483763,
+          "etag": "\"46dc851c4d507d42221dc93659fdbdd3\"",
+          "margin_px": 1917.2754806550397,
+          "target_pixel": [
+            1940.553370279576,
+            2169.7245193449603
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "6ed9260394d6b34abda9ecae60cb012b5481fcece02de2891b72df3f2e115e9d"
+        },
+        {
+          "visit": "0100601001001001007",
+          "detector": "WFI11",
+          "filter": "F213",
+          "utc": "2026-11-09 12:09:38.180000+00:00",
+          "product": "r0100601001001001007_0001_wfi11_f213_cal.asdf",
+          "nominal_margin_arcsec": 186.56878229629143,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601001001001007_0001_wfi11_f213_cal.asdf",
+          "bytes": 206953114,
+          "etag": "\"79384c17e76fac25d41dcffba2db20e8\"",
+          "margin_px": 1644.9617048752689,
+          "target_pixel": [
+            1804.46265398972,
+            2442.038295124731
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "91b17e05e1f61591fd554e4d224b0e73a9f681dbb4da99054eddc87684c2920f"
+        },
+        {
+          "visit": "0100601002001001026",
+          "detector": "WFI02",
+          "filter": "F213",
+          "utc": "2026-11-10 01:25:10.558000+00:00",
+          "product": "r0100601002001001026_0001_wfi02_f213_cal.asdf",
+          "nominal_margin_arcsec": 173.29689871467536,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001001026_0001_wfi02_f213_cal.asdf",
+          "bytes": 207040738,
+          "etag": "\"4d8ca3a7bf0b7e7d8b83e665066304e5\"",
+          "margin_px": 1447.1566108639695,
+          "target_pixel": [
+            1447.1566108639695,
+            1856.7399634618776
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "b9b5b35bdaa014801a2282219cf8dfb996c39d6505072251a72667882d4f9266"
+        },
+        {
+          "visit": "0100601001001001008",
+          "detector": "WFI11",
+          "filter": "F213",
+          "utc": "2026-11-09 12:11:34.978000+00:00",
+          "product": "r0100601001001001008_0001_wfi11_f213_cal.asdf",
+          "nominal_margin_arcsec": 172.09095445704654,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601001001001008_0001_wfi11_f213_cal.asdf",
+          "bytes": 207414116,
+          "etag": "\"ee87ff222f39ab612c05b19d916b4229\"",
+          "margin_px": 1688.602069874767,
+          "target_pixel": [
+            2398.397930125233,
+            2390.237394561202
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "c629d463f149c37b7c20acacb0b59e1c8228c01489fad6b156bf2e0aecfaa83e"
+        },
+        {
+          "visit": "0100601002001001028",
+          "detector": "WFI01",
+          "filter": "F213",
+          "utc": "2026-11-10 01:29:07.275000+00:00",
+          "product": "r0100601002001001028_0001_wfi01_f213_cal.asdf",
+          "nominal_margin_arcsec": 161.00233526517948,
+          "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001001028_0001_wfi01_f213_cal.asdf",
+          "bytes": 207485346,
+          "etag": "\"20b353b8ef8ae09313a24bcb4b939527\"",
+          "margin_px": 1502.3977302429325,
+          "target_pixel": [
+            2417.51927167606,
+            2584.6022697570675
+          ],
+          "status": "verified_overlap",
+          "header_bytes": 73728,
+          "header_sha256": "09778197d81ccdc3136a2ea1fbab37375d02f05b0d924749264faf1e71f9f3cc"
+        }
+      ]
+    }
+  }
+}

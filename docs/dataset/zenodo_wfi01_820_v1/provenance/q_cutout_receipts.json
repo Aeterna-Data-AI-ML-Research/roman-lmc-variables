@@ -1,0 +1,575 @@
+{
+  "coverage_sha256": "b33dde760414e7d8daef0760d82e0263cdd2b76dee56ed503482ea3eed78cb50",
+  "scene_neighbor_ids": [
+    791,
+    794,
+    806
+  ],
+  "attempts": [
+    {
+      "product": "r0100601002001002013_0001_wfi14_f062_cal.asdf",
+      "visit": "0100601002001002013",
+      "utc": "2026-11-10 02:27:19.077000+00:00",
+      "detector": "WFI14",
+      "filter": "F062",
+      "header_sha256": "4895194941e83f09d2038cd3dadad4eb90d527b9a4a2dba0bf776022d278e070",
+      "etag": "\"863bde40a44aa4bad273020d517dfd31\"",
+      "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001002013_0001_wfi14_f062_cal.asdf",
+      "conversion_megajanskys": 0.479880154132843,
+      "pixelarea_steradians": 2.7186258344351344e-13,
+      "conversion_uncertainty": 0.024929160252213478,
+      "source": 820,
+      "bounds": [
+        1821,
+        2050
+      ],
+      "scene_positions_deg": [
+        [
+          80.37408444303405,
+          -69.53226684743163
+        ],
+        [
+          80.37340722057617,
+          -69.53256564538448
+        ],
+        [
+          80.37364297395469,
+          -69.5320094665938
+        ],
+        [
+          80.37376548399705,
+          -69.53251217004937
+        ]
+      ],
+      "sha256": "dea6dbab3ec7d7f9ab6d62e8d504fd9e7a3693c496cc30343097e6d1b6680657",
+      "path": "q/r0100601002001002013_0001_wfi14_f062_cal/820.asdf",
+      "downloaded_bytes": 18387892,
+      "status": "verified"
+    },
+    {
+      "product": "r0100601001001002008_0001_wfi11_f062_cal.asdf",
+      "visit": "0100601001001002008",
+      "utc": "2026-11-09 13:46:39.562000+00:00",
+      "detector": "WFI11",
+      "filter": "F062",
+      "header_sha256": "fcf6f5c991f226cb751c85d4d93aa3bb71031ef26356f6d542edf32bedf914b8",
+      "etag": "\"bcb6720ced2c4c38d390a7b33edc54c2\"",
+      "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601001001002008_0001_wfi11_f062_cal.asdf",
+      "conversion_megajanskys": 0.48435795307159424,
+      "pixelarea_steradians": 2.7209481954885983e-13,
+      "conversion_uncertainty": 0.024682946503162384,
+      "source": 820,
+      "bounds": [
+        2279,
+        2270
+      ],
+      "scene_positions_deg": [
+        [
+          80.37408444303405,
+          -69.53226684743163
+        ],
+        [
+          80.37340722057617,
+          -69.53256564538448
+        ],
+        [
+          80.37364297395469,
+          -69.5320094665938
+        ],
+        [
+          80.37376548399705,
+          -69.53251217004937
+        ]
+      ],
+      "sha256": "ca79c4da9369a12729d827fce7585b5074b8842759aa7a125a32f35538864fe9",
+      "path": "q/r0100601001001002008_0001_wfi11_f062_cal/820.asdf",
+      "downloaded_bytes": 13840342,
+      "status": "verified"
+    },
+    {
+      "product": "r0100601002001008013_0001_wfi14_f087_cal.asdf",
+      "visit": "0100601002001008013",
+      "utc": "2026-11-10 11:11:40.302000+00:00",
+      "detector": "WFI14",
+      "filter": "F087",
+      "header_sha256": "4e710bbc3d7fb1cc941abd0644b03b4836b8544369a0b3ff2a675e090bc911eb",
+      "etag": "\"77b80694d2d3020fa025e403c9656c71\"",
+      "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001008013_0001_wfi14_f087_cal.asdf",
+      "conversion_megajanskys": 0.6158896088600159,
+      "pixelarea_steradians": 2.7186258344351344e-13,
+      "conversion_uncertainty": 0.030527174472808838,
+      "source": 820,
+      "bounds": [
+        1821,
+        2050
+      ],
+      "scene_positions_deg": [
+        [
+          80.37408444303405,
+          -69.53226684743163
+        ],
+        [
+          80.37340722057617,
+          -69.53256564538448
+        ],
+        [
+          80.37364297395469,
+          -69.5320094665938
+        ],
+        [
+          80.37376548399705,
+          -69.53251217004937
+        ]
+      ],
+      "sha256": "20a7da9934ddb531d621c75fa9e7b43b59d0f4613fb28753c4bcba1a824da6f2",
+      "path": "q/r0100601002001008013_0001_wfi14_f087_cal/820.asdf",
+      "downloaded_bytes": 18583876,
+      "status": "verified"
+    },
+    {
+      "product": "r0100601002001003013_0001_wfi14_f106_cal.asdf",
+      "visit": "0100601002001003013",
+      "utc": "2026-11-10 03:55:25.224000+00:00",
+      "detector": "WFI14",
+      "filter": "F106",
+      "header_sha256": "62f15698c683e71c02ad5f981d157b764b965a22b71196e8d81aefae13bc4a96",
+      "etag": "\"fe53c8d8575876ccf77ec2ed8f6d2e7f\"",
+      "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001003013_0001_wfi14_f106_cal.asdf",
+      "conversion_megajanskys": 0.579799234867096,
+      "pixelarea_steradians": 2.7186258344351344e-13,
+      "conversion_uncertainty": 0.02911222167313099,
+      "source": 820,
+      "bounds": [
+        1821,
+        2050
+      ],
+      "scene_positions_deg": [
+        [
+          80.37408444303405,
+          -69.53226684743163
+        ],
+        [
+          80.37340722057617,
+          -69.53256564538448
+        ],
+        [
+          80.37364297395469,
+          -69.5320094665938
+        ],
+        [
+          80.37376548399705,
+          -69.53251217004937
+        ]
+      ],
+      "sha256": "1bb7b7e1fc44eaa39a425728ba6827af965e3acf39920c3e1344123e747bcae1",
+      "path": "q/r0100601002001003013_0001_wfi14_f106_cal/820.asdf",
+      "downloaded_bytes": 18475597,
+      "status": "verified"
+    },
+    {
+      "product": "r0100601002001004013_0001_wfi14_f129_cal.asdf",
+      "visit": "0100601002001004013",
+      "utc": "2026-11-10 05:25:17.917000+00:00",
+      "detector": "WFI14",
+      "filter": "F129",
+      "header_sha256": "ab2c6f740f10863657093eadebf46e8ea60f2551a80c2ab004c855bd8242c9ba",
+      "etag": "\"ba3b7a43e544fb3447294d322c146163\"",
+      "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001004013_0001_wfi14_f129_cal.asdf",
+      "conversion_megajanskys": 0.5680125951766968,
+      "pixelarea_steradians": 2.7186258344351344e-13,
+      "conversion_uncertainty": 0.029349995777010918,
+      "source": 820,
+      "bounds": [
+        1821,
+        2050
+      ],
+      "scene_positions_deg": [
+        [
+          80.37408444303405,
+          -69.53226684743163
+        ],
+        [
+          80.37340722057617,
+          -69.53256564538448
+        ],
+        [
+          80.37364297395469,
+          -69.5320094665938
+        ],
+        [
+          80.37376548399705,
+          -69.53251217004937
+        ]
+      ],
+      "sha256": "5931a137d4a0635164c5fd1f00b53cd68a8cd2ed286358f7e49f0451a957d386",
+      "path": "q/r0100601002001004013_0001_wfi14_f129_cal/820.asdf",
+      "downloaded_bytes": 18452349,
+      "status": "verified"
+    },
+    {
+      "product": "r0100601002001007013_0001_wfi14_f146_cal.asdf",
+      "visit": "0100601002001007013",
+      "utc": "2026-11-10 09:47:06.388000+00:00",
+      "detector": "WFI14",
+      "filter": "F146",
+      "header_sha256": "e0269ccff96ccf69814fa27a0fb3f45993e31afeab124a2dbfb12bb27f99e570",
+      "etag": "\"31657bb6ccbc2458f6b3c677d6e54b74\"",
+      "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001007013_0001_wfi14_f146_cal.asdf",
+      "conversion_megajanskys": 0.1838105469942093,
+      "pixelarea_steradians": 2.7186258344351344e-13,
+      "conversion_uncertainty": 0.009663235396146774,
+      "source": 820,
+      "bounds": [
+        1821,
+        2050
+      ],
+      "scene_positions_deg": [
+        [
+          80.37408444303405,
+          -69.53226684743163
+        ],
+        [
+          80.37340722057617,
+          -69.53256564538448
+        ],
+        [
+          80.37364297395469,
+          -69.5320094665938
+        ],
+        [
+          80.37376548399705,
+          -69.53251217004937
+        ]
+      ],
+      "sha256": "387213d6bb60a1f096c526a694ab5211c9a269690c48bd7fe37275c6161818d0",
+      "path": "q/r0100601002001007013_0001_wfi14_f146_cal/820.asdf",
+      "downloaded_bytes": 18466009,
+      "status": "verified"
+    },
+    {
+      "product": "r0100601002001005013_0001_wfi14_f158_cal.asdf",
+      "visit": "0100601002001005013",
+      "utc": "2026-11-10 06:52:51.829000+00:00",
+      "detector": "WFI14",
+      "filter": "F158",
+      "header_sha256": "ae3935e5c16e0aa6acbd450a5c6d65cf883a52887b63b8d38aa9a99b61adc99d",
+      "etag": "\"e0ec5311953baeee143ade2b4061cd24\"",
+      "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001005013_0001_wfi14_f158_cal.asdf",
+      "conversion_megajanskys": 0.5559276342391968,
+      "pixelarea_steradians": 2.7186258344351344e-13,
+      "conversion_uncertainty": 0.02854202128946781,
+      "source": 820,
+      "bounds": [
+        1821,
+        2050
+      ],
+      "scene_positions_deg": [
+        [
+          80.37408444303405,
+          -69.53226684743163
+        ],
+        [
+          80.37340722057617,
+          -69.53256564538448
+        ],
+        [
+          80.37364297395469,
+          -69.5320094665938
+        ],
+        [
+          80.37376548399705,
+          -69.53251217004937
+        ]
+      ],
+      "sha256": "b9954e770c0607e605f149e238a942b99b9b5df70d887b90dc70a1c085a3ad90",
+      "path": "q/r0100601002001005013_0001_wfi14_f158_cal/820.asdf",
+      "downloaded_bytes": 18278144,
+      "status": "verified"
+    },
+    {
+      "product": "r0100601002001006013_0001_wfi14_f184_cal.asdf",
+      "visit": "0100601002001006013",
+      "utc": "2026-11-10 08:20:38.307000+00:00",
+      "detector": "WFI14",
+      "filter": "F184",
+      "header_sha256": "e3a7301da15b8b04609017d8792f8b884bb86201e082645bbdfc8bd7a3131c49",
+      "etag": "\"0d00b6e324cc0e7c4a37531f57555b7e\"",
+      "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001006013_0001_wfi14_f184_cal.asdf",
+      "conversion_megajanskys": 0.8321629762649536,
+      "pixelarea_steradians": 2.7186258344351344e-13,
+      "conversion_uncertainty": 0.043487511575222015,
+      "source": 820,
+      "bounds": [
+        1821,
+        2050
+      ],
+      "scene_positions_deg": [
+        [
+          80.37408444303405,
+          -69.53226684743163
+        ],
+        [
+          80.37340722057617,
+          -69.53256564538448
+        ],
+        [
+          80.37364297395469,
+          -69.5320094665938
+        ],
+        [
+          80.37376548399705,
+          -69.53251217004937
+        ]
+      ],
+      "sha256": "0d36dc602e6070400c6772587dfb37a697d7acf7b5074f9ffdd2bedff82f8404",
+      "path": "q/r0100601002001006013_0001_wfi14_f184_cal/820.asdf",
+      "downloaded_bytes": 18280559,
+      "status": "verified"
+    },
+    {
+      "product": "r0100601002001001013_0001_wfi14_f213_cal.asdf",
+      "visit": "0100601002001001013",
+      "utc": "2026-11-10 00:59:19.719000+00:00",
+      "detector": "WFI14",
+      "filter": "F213",
+      "header_sha256": "6ed9260394d6b34abda9ecae60cb012b5481fcece02de2891b72df3f2e115e9d",
+      "etag": "\"46dc851c4d507d42221dc93659fdbdd3\"",
+      "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001001013_0001_wfi14_f213_cal.asdf",
+      "conversion_megajanskys": 0.8815956115722656,
+      "pixelarea_steradians": 2.7186258344351344e-13,
+      "conversion_uncertainty": 0.04568386822938919,
+      "source": 820,
+      "bounds": [
+        1821,
+        2050
+      ],
+      "scene_positions_deg": [
+        [
+          80.37408444303405,
+          -69.53226684743163
+        ],
+        [
+          80.37340722057617,
+          -69.53256564538448
+        ],
+        [
+          80.37364297395469,
+          -69.5320094665938
+        ],
+        [
+          80.37376548399705,
+          -69.53251217004937
+        ]
+      ],
+      "sha256": "1b6a2179627941037e0bddc9baddd46a0f7fbd3325cd8cbc5cb6acd36ee95dfc",
+      "path": "q/r0100601002001001013_0001_wfi14_f213_cal/820.asdf",
+      "downloaded_bytes": 18416756,
+      "status": "verified"
+    },
+    {
+      "product": "r0100601001001001008_0001_wfi11_f213_cal.asdf",
+      "visit": "0100601001001001008",
+      "utc": "2026-11-09 12:11:34.978000+00:00",
+      "detector": "WFI11",
+      "filter": "F213",
+      "header_sha256": "c629d463f149c37b7c20acacb0b59e1c8228c01489fad6b156bf2e0aecfaa83e",
+      "etag": "\"ee87ff222f39ab612c05b19d916b4229\"",
+      "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601001001001008_0001_wfi11_f213_cal.asdf",
+      "conversion_megajanskys": 0.937110424041748,
+      "pixelarea_steradians": 2.7209481954885983e-13,
+      "conversion_uncertainty": 0.04776635020971298,
+      "source": 820,
+      "bounds": [
+        2278,
+        2270
+      ],
+      "scene_positions_deg": [
+        [
+          80.37408444303405,
+          -69.53226684743163
+        ],
+        [
+          80.37340722057617,
+          -69.53256564538448
+        ],
+        [
+          80.37364297395469,
+          -69.5320094665938
+        ],
+        [
+          80.37376548399705,
+          -69.53251217004937
+        ]
+      ],
+      "sha256": "062628b7fddb8dbadbe822fc2d601874994b2171a133908a359b3f7fb28cc13e",
+      "path": "q/r0100601001001001008_0001_wfi11_f213_cal/820.asdf",
+      "downloaded_bytes": 14023798,
+      "status": "verified"
+    },
+    {
+      "product": "r0100601002001002028_0001_wfi01_f062_cal.asdf",
+      "visit": "0100601002001002028",
+      "utc": "2026-11-10 02:57:13.735000+00:00",
+      "detector": "WFI01",
+      "filter": "F062",
+      "header_sha256": "1423ba8bb8ccf7a9515b5f89112b016e9b5de257a6102c46e330bf58fc3b656d",
+      "etag": "\"2f739177cd00b1362129284bf6a4f25f\"",
+      "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001002028_0001_wfi01_f062_cal.asdf",
+      "conversion_megajanskys": 0.5463913083076477,
+      "pixelarea_steradians": 2.802227579753319e-13,
+      "conversion_uncertainty": 0.0315278060734272,
+      "source": 820,
+      "bounds": [
+        2177,
+        2344
+      ],
+      "scene_positions_deg": [
+        [
+          80.37408444303405,
+          -69.53226684743163
+        ],
+        [
+          80.37340722057617,
+          -69.53256564538448
+        ],
+        [
+          80.37364297395469,
+          -69.5320094665938
+        ],
+        [
+          80.37376548399705,
+          -69.53251217004937
+        ]
+      ],
+      "width_px": 481,
+      "sha256": "053c81b6cec7626bf1b5593e43967018dfc32dcbd9e171b201a50bf8c47ee03c",
+      "path": "q/r0100601002001002028_0001_wfi01_f062_cal/820.asdf",
+      "downloaded_bytes": 23326644,
+      "status": "verified"
+    },
+    {
+      "product": "r0100601002001001028_0001_wfi01_f213_cal.asdf",
+      "visit": "0100601002001001028",
+      "utc": "2026-11-10 01:29:07.275000+00:00",
+      "detector": "WFI01",
+      "filter": "F213",
+      "header_sha256": "09778197d81ccdc3136a2ea1fbab37375d02f05b0d924749264faf1e71f9f3cc",
+      "etag": "\"20b353b8ef8ae09313a24bcb4b939527\"",
+      "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001001028_0001_wfi01_f213_cal.asdf",
+      "conversion_megajanskys": 1.053203821182251,
+      "pixelarea_steradians": 2.802227579753319e-13,
+      "conversion_uncertainty": 0.06241672858595848,
+      "source": 820,
+      "bounds": [
+        2178,
+        2345
+      ],
+      "scene_positions_deg": [
+        [
+          80.37408444303405,
+          -69.53226684743163
+        ],
+        [
+          80.37340722057617,
+          -69.53256564538448
+        ],
+        [
+          80.37364297395469,
+          -69.5320094665938
+        ],
+        [
+          80.37376548399705,
+          -69.53251217004937
+        ]
+      ],
+      "width_px": 481,
+      "sha256": "662d0c93b1c8e09d8875fedf5539177e979cfd44d8fe552738d656edc0b0183e",
+      "path": "q/r0100601002001001028_0001_wfi01_f213_cal/820.asdf",
+      "downloaded_bytes": 22904118,
+      "status": "verified"
+    },
+    {
+      "product": "r0100601002001003028_0001_wfi01_f106_cal.asdf",
+      "visit": "0100601002001003028",
+      "utc": "2026-11-10 04:25:00.525000+00:00",
+      "detector": "WFI01",
+      "filter": "F106",
+      "header_sha256": "384da15ec235ae9d42b50f18184231bfb0a952f9cb57594e258486fe961f56b8",
+      "etag": "\"31ce55478b3b05ec39f9a443d8db3dd7\"",
+      "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001003028_0001_wfi01_f106_cal.asdf",
+      "conversion_megajanskys": 0.6719018220901489,
+      "pixelarea_steradians": 2.802227579753319e-13,
+      "conversion_uncertainty": 0.03925354406237602,
+      "source": 820,
+      "bounds": [
+        2177,
+        2344
+      ],
+      "scene_positions_deg": [
+        [
+          80.37408444303405,
+          -69.53226684743163
+        ],
+        [
+          80.37340722057617,
+          -69.53256564538448
+        ],
+        [
+          80.37364297395469,
+          -69.5320094665938
+        ],
+        [
+          80.37376548399705,
+          -69.53251217004937
+        ]
+      ],
+      "width_px": 481,
+      "sha256": "42fd81d447611095901987bf8a1a7460cce361f641c8b7990024d7e95e805b1f",
+      "path": "q/r0100601002001003028_0001_wfi01_f106_cal/820.asdf",
+      "downloaded_bytes": 22965757,
+      "status": "verified"
+    },
+    {
+      "product": "r0100601002001005028_0001_wfi01_f158_cal.asdf",
+      "visit": "0100601002001005028",
+      "utc": "2026-11-10 07:22:29.784000+00:00",
+      "detector": "WFI01",
+      "filter": "F158",
+      "header_sha256": "2f86cda4110c0409ce9ee69810aaeb93cb0170d7c7bc64349607f07623781e2f",
+      "etag": "\"df5a7ac1aa8c904600bb3518de8e0267\"",
+      "cloud": "stpubdata.s3.us-east-1.amazonaws.com/roman/public/1006/L2/r0100601002001005028_0001_wfi01_f158_cal.asdf",
+      "conversion_megajanskys": 0.6502407789230347,
+      "pixelarea_steradians": 2.802227579753319e-13,
+      "conversion_uncertainty": 0.03894931450486183,
+      "source": 820,
+      "bounds": [
+        2177,
+        2345
+      ],
+      "scene_positions_deg": [
+        [
+          80.37408444303405,
+          -69.53226684743163
+        ],
+        [
+          80.37340722057617,
+          -69.53256564538448
+        ],
+        [
+          80.37364297395469,
+          -69.5320094665938
+        ],
+        [
+          80.37376548399705,
+          -69.53251217004937
+        ]
+      ],
+      "width_px": 481,
+      "sha256": "da1cdade409728034b87fb6ac6810f78cdc9f9d7e87526fb368f2e5158373cde",
+      "path": "q/r0100601002001005028_0001_wfi01_f158_cal/820.asdf",
+      "downloaded_bytes": 22827333,
+      "status": "verified"
+    }
+  ],
+  "retry_done": true
+}

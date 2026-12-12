@@ -1,0 +1,25 @@
+{
+  "source": 820,
+  "checkpoint_sha256": "bcc06829db1f8e6f776ff821b0e4c4ee69f74dd424dca023d4a2c97ec6319f30",
+  "extraction_receipt_sha256": "07c34f218a2206a32c15a66b4c6cf06e4e7d675cd81550600a74f16a73f715bb",
+  "discovery_visits": 338,
+  "dataset_m_header_bunit_data": null,
+  "dataset_m_rate_unit": "DN/s",
+  "dataset_m_rate_unit_reference": "https://roman-docs.stsci.edu/data-handbook/wfi-data-levels-and-products",
+  "q_widths_verified_from_asdf": {
+    "r0100601002001002013_0001_wfi14_f062_cal.asdf": 241,
+    "r0100601001001002008_0001_wfi11_f062_cal.asdf": 241,
+    "r0100601002001008013_0001_wfi14_f087_cal.asdf": 241,
+    "r0100601002001003013_0001_wfi14_f106_cal.asdf": 241,
+    "r0100601002001004013_0001_wfi14_f129_cal.asdf": 241,
+    "r0100601002001007013_0001_wfi14_f146_cal.asdf": 241,
+    "r0100601002001005013_0001_wfi14_f158_cal.asdf": 241,
+    "r0100601002001006013_0001_wfi14_f184_cal.asdf": 241,
+    "r0100601002001001013_0001_wfi14_f213_cal.asdf": 241,
+    "r0100601001001001008_0001_wfi11_f213_cal.asdf": 241,
+    "r0100601002001002028_0001_wfi01_f062_cal.asdf": 481,
+    "r0100601002001001028_0001_wfi01_f213_cal.asdf": 481,
+    "r0100601002001003028_0001_wfi01_f106_cal.asdf": 481,
+    "r0100601002001005028_0001_wfi01_f158_cal.asdf": 481
+  }
+}
