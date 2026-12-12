@@ -25,11 +25,15 @@ WORK, OUT, LEADS, ORIGINAL = map(Path, ('/night', '/reported', '/lead-archive', 
 TARGETS = (212287, 184508)
 
 
-def stamp(row, sky):
+def open_stamp(row):
     path = Path('/lead-pixels')/row['path']
     if sha(path)!=row['sha256']:
         raise ValueError('Follow-up stamp checksum changed')
-    with asdf.open(path,lazy_load=True) as item:
+    return asdf.open(path,lazy_load=True)
+
+
+def stamp(row, sky):
+    with open_stamp(row) as item:
         arrays={k:[np.asarray(item[k])] for k in ('data','err','dq')}
         xy=np.asarray(item['wcs'].invert(*sky.T,with_bounding_box=False)).T-row['bounds']
     return frame_for(arrays,0),xy
@@ -90,17 +94,29 @@ def normalized_psf(model,xx,yy,center):
     return np.maximum(model.evaluate(xx,yy,1.,*center),0.)/max(total,1e-12)
 
 
-def pixel_scene(frame,centers,main,alternate):
+def pixel_scene(frame,centers,main,alternate,*,minimum_psf_power=None,wing_annulus=None):
     x,y=np.rint(centers[0]).astype(int)
     half=min(15,x,y,frame[0].shape[0]-1-y,frame[0].shape[1]-1-x)
-    if half<12:
+    if half<12 or (wing_annulus is not None and half<wing_annulus[1]):
         return None
     yy,xx=np.mgrid[y-half:y+half+1,x-half:x+half+1]
     dx,dy=xx-centers[0,0],yy-centers[0,1]
-    valid=~frame[3][yy,xx]
-    if not valid[np.hypot(dx,dy)<=1.75].all() or valid.sum()<300:
+    radius=np.hypot(dx,dy)
+    available=~frame[3][yy,xx]
+    if wing_annulus is None:
+        fit_region=np.ones_like(available)
+        has_masked_support=not available[radius<=1.75].all()
+    else:
+        inner,outer=wing_annulus
+        fit_region=(radius>inner)&(radius<=outer)
+        has_masked_support=not available[fit_region].all()
+    valid=available&fit_region
+    if valid.sum()<300 or (has_masked_support and minimum_psf_power is None):
         return None
-    panels=[normalized_psf(main,xx,yy,p)[valid] for p in centers]
+    target=normalized_psf(main,xx,yy,centers[0])
+    if has_masked_support and np.sum(target[valid]**2)<minimum_psf_power*np.sum(target[fit_region]**2):
+        return None
+    panels=[target[valid],*(normalized_psf(main,xx,yy,p)[valid] for p in centers[1:])]
     alt=[normalized_psf(alternate,xx,yy,p)[valid] for p in centers]
     support=np.array([v.sum() for v in panels])
     included=np.flatnonzero(support>.12)
@@ -188,7 +204,8 @@ def extract(record):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('stage',choices=('extract','analyze','diagnostics','audit-freeze','audit-evaluate'))
+    parser.add_argument('stage',choices=('extract','analyze','diagnostics','audit-freeze','audit-evaluate',
+                                         'wfi08-transfer','wfi08-wing','wfi08-calibrate'))
     stage=parser.parse_args().stage
     signal.signal(signal.SIGTERM,stop)
     with progress_run(WORK/'progress.sqlite3',f'roman_two_leads_{stage}') as record:
@@ -205,9 +222,15 @@ def main():
             elif stage=='audit-freeze':
                 from roman_lmc_two_lead_audit import freeze
                 freeze(record)
-            else:
+            elif stage=='audit-evaluate':
                 from roman_lmc_two_lead_audit import evaluate
                 evaluate(record)
+            elif stage=='wfi08-calibrate':
+                from roman_lmc_wfi08_calibration import run
+                run(record)
+            else:
+                from roman_lmc_wfi08_transfer import run
+                run(record,fixed_wings=stage=='wfi08-wing')
             record(stage,'succeeded')
         record('resource_monitor','succeeded',**metrics)
     archive_results(WORK,OUT)

@@ -12,6 +12,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--stage', type=Path, required=True, help='Existing directory on the staging volume')
     parser.add_argument('--sample', type=Path, required=True, help='Directory of representative native cutouts')
+    parser.add_argument('--sample-pattern', default='r*.asdf', help='Glob for representative cutouts')
     parser.add_argument('--visits', type=int, default=8390)
     parser.add_argument('--patches', type=int, default=1)
     parser.add_argument('--parallel-products', type=int, default=3)
@@ -20,7 +21,7 @@ def main():
     args = parser.parse_args()
     if not args.stage.is_dir() or min(args.visits,args.patches,args.parallel_products)<=0 or args.minimum_free_gib<0:
         parser.error('Provide an existing staging path and positive visit, patch and product counts')
-    sizes = sorted(p.stat().st_size for p in args.sample.glob('r*.asdf'))
+    sizes = sorted(p.stat().st_size for p in args.sample.glob(args.sample_pattern) if p.is_file())
     if not sizes:
         parser.error('No representative cutouts were found')
     free = shutil.disk_usage(args.stage).free

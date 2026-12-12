@@ -1,15 +1,19 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-stage="${1:?Choose extract, analyze, diagnostics, audit-freeze, or audit-evaluate}"
+stage="${1:?Choose extract, analyze, diagnostics, audit-freeze, audit-evaluate, wfi08-transfer, wfi08-wing, or wfi08-calibrate}"
 run="${2:?Supply a UTC run ID}"
 [[ "$run" =~ ^[0-9]{8}T[0-9]{6}Z$ ]]
-case "$stage" in extract|analyze|diagnostics|audit-freeze|audit-evaluate) ;; *) exit 2 ;; esac
+case "$stage" in extract|analyze|diagnostics|audit-freeze|audit-evaluate|wfi08-transfer|wfi08-wing|wfi08-calibrate) ;; *) exit 2 ;; esac
 work="$PWD/tmp/roman-lmc-two-leads/$run"
 result="$PWD/outputs/roman-lmc-two-leads/$run"
 container="roman-two-leads-$run-$stage-$(date -u +%H%M%S)"
 mkdir -p "$work" "$result"
 image=sha256:e30b983ce15858ae8408e6eb3e730d16e1580c4f93fb8809b864e65acc5ec502
+previous_wing=()
+if [[ "$stage" == wfi08-calibrate ]]; then
+  previous_wing=(-v "$PWD/outputs/roman-lmc-two-leads/20261211T125248Z:/previous-wing:ro")
+fi
 docker run -d --init --name "$container" --network none --cpus 1.5 --memory 2g --memory-swap 2g \
   -e OMP_NUM_THREADS=1 -e MKL_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 \
   -e TMPDIR=/night -e PYTHONDONTWRITEBYTECODE=1 \
@@ -21,6 +25,7 @@ docker run -d --init --name "$container" --network none --cpus 1.5 --memory 2g -
   -v "$PWD/outputs/roman-lmc-two-leads/20261211T065959Z:/two-lead-baseline:ro" \
   -v "$PWD/tmp/roman-lmc-phase/20261211T054459Z/micro-stamps:/lead-pixels:ro" \
   -v "$PWD/tmp/roman-lmc-holdout/20261211T044638Z/micro-stamps:/native:ro" \
+  ${previous_wing[@]+"${previous_wing[@]}"} \
   -v "$work:/night" -v "$result:/reported" \
   --entrypoint python "$image" /app/src/roman_lmc_two_leads.py "$stage"
 printf '%s\n' "$container" > "$work/$stage.container"
