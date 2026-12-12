@@ -61,10 +61,10 @@
 
 .source-finder { position: relative; }
 .source-finder-link {
-  /* Source center from the calibrated WFI01 product’s WCS, in displayed image coordinates. */
+  /* Source centers from the calibrated finder images, in displayed image coordinates. */
   position: absolute;
-  top: 49.64459%;
-  left: calc(50.72459% - 22px);
+  top: var(--finder-y, 49.64459%);
+  left: calc(var(--finder-x, 50.72459%) - 22px);
   transform: translateY(-50%);
   display: flex;
   align-items: center;

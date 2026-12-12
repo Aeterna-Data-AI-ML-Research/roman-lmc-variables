@@ -121,3 +121,7 @@
   .article-figure { max-width: 540px; }
   .article-table th, .article-table td { padding: 8px 9px; }
 }
+
+@media (max-width: 370px) {
+  .source-finder-tag { font-size: 11px; }
+}

@@ -29,11 +29,21 @@
         <nav class="article-contents" aria-label="Article sections">
           <a href="#closer-look">Closer look</a>
           <a href="#discovery-card">Discovery card</a>
-          <a href="#manuscript">Manuscript draft</a>
+          <a href="#manuscript">Manuscript</a>
           <a href="#files">Files</a>
         </nav>
       </header>
-      <div class="article-media" id="closer-look">
+      <div class="article-media article-media-pair" id="closer-look">
+        <figure class="article-media-figure" id="lmc-1272-finder">
+          <div class="source-finder">
+            <img src="../../../docs/discoveries/variable-stars/lmc-1272/files/finder.png" width="960" height="540" loading="lazy" alt="Calibrated Roman near-infrared finder stack showing LMC-1272 and surrounding stars in the Large Magellanic Cloud">
+            <a class="source-finder-link" href="#discovery-card" aria-label="See the LMC-1272 discovery card" style="--finder-x: 50.11853%; --finder-y: 50.16024%">
+              <span class="source-finder-ring" aria-hidden="true"></span>
+              <span class="source-finder-tag">LMC-1272 <span aria-hidden="true">→</span></span>
+            </a>
+          </div>
+          <figcaption><span>Roman WFI09 / F146 finder stack</span><a href="../../../docs/discoveries/variable-stars/lmc-1272/files/finder.png">Full image <span aria-hidden="true">↗</span></a></figcaption>
+        </figure>
         <figure class="article-media-figure" id="illustration">
           <img id="illustration-image" src="../../../docs/discoveries/variable-stars/lmc-1272/files/illustration.jpg" data-animation-src="../../../docs/discoveries/variable-stars/lmc-1272/files/illustration.gif" alt="Artist’s illustration of LMC-1272. Orange star with a textured surface against a dense star field." width="2720" height="1530" loading="lazy">
           <figcaption>
@@ -60,26 +70,33 @@
 <td>RA 80.0887488638°, Dec −69.2138438187°</td>
 </tr>
 <tr>
-<td>Dataset M</td>
-<td>45 WFI09 F146 exposures, with 42 usable scene measurements in the figure</td>
+<td>F146 period</td>
+<td>Undetermined across 45 WFI09 exposures in two observing blocks</td>
 </tr>
 <tr>
-<td>Neighbor</td>
-<td>Source 1252 at approximately 0.48″</td>
+<td>Flux semi-amplitude</td>
+<td>Undetermined. Eight large flux excursions have usable measurements of neighbor 1252.</td>
 </tr>
 <tr>
-<td>Dataset Q</td>
-<td>Six aperture detections and two upper limits</td>
+<td>Dataset Q color</td>
+<td>F106 − F158 = −0.27 ± 0.46 AB mag from non-simultaneous observations</td>
+</tr>
+<tr>
+<td>Catalog checks</td>
+<td>Zero variable counterparts within 2 arcseconds in the queried OGLE-IV, Gaia DR3 variability, MACHO, and EROS-2 tables. Nearest Gaia general-source entry at 2.53″.</td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>The follow-up uses native-pixel modeling to test whether 1272 or 1252 explains the variability. The <a href="#manuscript">RNAAS draft</a> documents the evidentiary limits. The <a href="https://github.com/Aeterna-Data-AI-ML-Research/roman-lmc-variables/blob/main/docs/discoveries/variable-stars/lmc-1272/RELEASE.md">release handoff</a> records the separate data package and the manual submission procedure.</p>
+<p>Native-pixel scene fits favor variability in 1272 over nearby source 1252, about 0.48″ away. The targeted test used 12 previously unused visits, and the figure shows 42 usable scene measurements from the full sample. Dataset Q gives six aperture detections and two upper limits.</p>
 <h2 id="files">Files</h2>
 <ul>
-<li><a href="../../../docs/discoveries/variable-stars/lmc-1272/files/card_LMC_1272.png">300 DPI discovery card</a></li>
-<li><a href="../../../docs/discoveries/variable-stars/lmc-1272/files/measurements.json">Source coordinates, observing blocks, and all eight Dataset Q band measurements</a></li>
+<li><a href="../../../docs/discoveries/variable-stars/lmc-1272/files/card_LMC_1272.png">F146 finder image and scene-fit light curves</a></li>
+<li><a href="../../../docs/discoveries/variable-stars/lmc-1272/files/measurements.json">Source measurements and all eight Dataset Q band results</a></li>
 <li><a href="../../../docs/discoveries/variable-stars/lmc-1272/files/light_curves.csv">F146 scene-fit light curves for 1272 and 1252</a></li>
+<li><a href="#manuscript">Manuscript</a></li>
+<li><a href="https://github.com/Aeterna-Data-AI-ML-Research/roman-lmc-variables/blob/main/docs/discoveries/variable-stars/lmc-1272/RNAAS_DRAFT.md">Research Notes of the AAS draft</a></li>
+<li><a href="https://github.com/Aeterna-Data-AI-ML-Research/roman-lmc-variables/blob/main/docs/discoveries/variable-stars/lmc-1272/RELEASE.md">Release handoff and manual submission procedure</a></li>
 </ul>
         </div>
         <figure class="article-figure" id="discovery-card">
@@ -88,36 +105,198 @@
         </figure>
       </div>
       <section class="article-report" aria-labelledby="manuscript">
-<h2 id="manuscript">A localized variable source in Roman commissioning images of the Large Magellanic Cloud</h2>
-<p><strong>Moran Zavdi</strong><br />
-Research Notes of the AAS draft for author review. Affiliation and corresponding email pending.</p>
+<h2 id="manuscript">Localized F146 Variability in Roman LMC Commissioning Source LMC-1272</h2>
+<p><strong>Roman LMC project</strong><br />
+Commissioning discovery report · 12 December 2026</p>
 <h3 id="abstract">Abstract</h3>
-<p>I report flux variability localized near a resolved source in Nancy Grace Roman Space Telescope Wide Field Instrument commissioning images of the Large Magellanic Cloud. I analyzed 45 F146 exposures from two observing blocks with empirical point-spread functions evaluated on native detector pixels. A targeted test on 12 previously unused visits reproduced the variability. Models assigning the flux variation to the target predicted held-out pixels better than models assigning it to its bright neighbor. Additional empirical components reduced the neighbor’s local residuals. This source illustrates the role of crowding and incomplete scene models in commissioning time-series photometry. Its variability class and period require further observations.</p>
-<h3 id="observations-and-measurements">Observations and measurements</h3>
-<p>I used 45 WFI09 F146 Level 2 exposures from commissioning program 1018. The two observing blocks were separated by roughly 12 days. Source 1272 is at ICRS RA 80.088748864°, Dec −69.213843819°. Source 1252 is approximately 0.48 arcsec away. The source numbers are internal to the reference catalog.</p>
-<p>I measured the two stars simultaneously with empirical point-spread functions, a local background, and nearby scene components. Fits used the native detector coordinates and excluded flagged pixels. The initial screen on three exposures returned two sources that met every residual cut among 1,981 matched detections. Of these matched detections, 1,204 had a partial-window flag in at least one visit. I selected the 1272/1252 pair from a later 33-visit screen and reserved 12 unused visits for targeted follow-up.</p>
-<h3 id="variability-and-localization">Variability and localization</h3>
-<p>On the unused visits, allowing only 1272 to vary reduced held-out pixel prediction error by 8.1% and 2.4% in the two blocks relative to allowing a separate constant baseline for each star and block. Neighbor 1252 exceeded the original reduced chi-square threshold of 15 on all 12 visits. A subsequent scene model learned extra light components on the first 33 visits. With those components, the neighbor passed the residual threshold on the unused visits. Eight large flux excursions of 1272 across the expanded 45-visit set had usable neighbor measurements, with no simultaneous excursion in 1252. The 12 unused visits were later reused to compare scene models, so the model comparisons provide local attribution evidence under the fitted alternatives.</p>
-<p>I also fitted the centroids at the four highest and four lowest measured fluxes in each block. The high-minus-low displacement of 1272 relative to 1252 was (−0.056, −0.011) reference pixels in the first block and (+0.056, −0.006) in the second. Each component’s bootstrap 95% interval included zero. The measurements are consistent with a stationary variable source at the fitted position. They constrain shifts within the adopted blend model and extrema selection.</p>
-<p>A 2-arcsec positional match found no entry in the queried OGLE-IV class catalogs, Gaia DR3 variability summary, MACHO variable-star index, or EROS-2 periodic-variable catalog. The nearest Gaia DR3 general-source entry is 2.53 arcsec from the Roman coordinate. The catalog comparison is limited by the survey footprints, selection functions, and the astrometric match radius.</p>
-<h3 id="exploratory-multiband-follow-up">Exploratory multiband follow-up</h3>
-<p>Dataset Q program 1006 covers this scene in eight filters. I fit source 1272 and neighbor 1252 simultaneously in one verified native-pixel cutout per filter. In the F213 exposure on November 9, 2026 at 13:07:43 UTC, the target measured 1.60 ± 0.31 μJy (AB 23.39 ± 0.21), with reduced χ² of 2.86. The uncertainty includes propagated pixel errors, fit residuals, the change between two disjoint local PSF training groups, and the delivered flux conversion uncertainty. The other seven bands exceed the provisional scene residual threshold in both tested dithers. A multiband color or classification requires better scene fits and an assessment of non-simultaneous variability. <a href="https://github.com/Aeterna-Data-AI-ML-Research/roman-lmc-variables/blob/main/docs/ROMAN_LMC_ACTIVE_DISCOVERY_RUN.md#source-1272-in-dataset-q">Dataset Q follow-up</a></p>
-<p>A subsequent neighbor-subtracted 3-pixel aperture analysis using a held-out PSF-core uncertainty floor measured F087, F106, F129, F146, F158, and F184 above 3σ. F213 fell below 3σ in the aperture analysis at 1.27 ± 0.43 μJy. The preliminary F106−F158 color is −0.27 ± 0.46 AB mag from observations separated by approximately 8.6 hours. The color uncertainty excludes intrinsic variability between the observations, and the classification remains open. <a href="https://github.com/Aeterna-Data-AI-ML-Research/roman-lmc-variables/blob/main/docs/ROMAN_LMC_OFFLINE_REFINEMENT.md#source-1272-colors">Aperture follow-up</a></p>
-<h3 id="data-and-references">Data and references</h3>
-<p>The relevant Roman images are publicly available through MAST under programs 1018 and 1006. The repository provides the visit selection, methods, and native-pixel fitting commands. The accompanying data supplement contains the native scene cutouts, forced light curves, fit diagnostics, and checksums. The dataset DOI will be added after reservation. The measurements use commissioning observations obtained while the telescope and calibration were being characterized.</p>
-<h3 id="acknowledgments-and-disclosure">Acknowledgments and disclosure</h3>
-<p>This work uses observations from NASA's Nancy Grace Roman Space Telescope, supported by NASA's Science Mission Directorate. The observations are associated with commissioning program 1018 and were retrieved from the Mikulski Archive for Space Telescopes at the Space Telescope Science Institute, operated by the Association of Universities for Research in Astronomy under NASA contract NAS5-26555. Catalog queries used the VizieR service at CDS, Strasbourg.</p>
-<p>OpenAI Codex assisted with analysis code, preparation of the data supplement, and drafting and editing this manuscript. All numerical results were computed from the identified observational products and are traceable to the analysis files. The author must review the results, text and references and confirm the disclosure before submitting. <a href="https://journals.aas.org/author-llm-guidelines">AAS AI-use guidance</a></p>
+<p>Native-pixel scene fits localize flux variability near LMC-1272 in 45 WFI09/F146 commissioning exposures. On 12 visits reserved for targeted follow-up, models letting 1272 vary predicted held-out pixels better than a model with constant flux within each block. The nearby source 1252 did not show simultaneous excursions after an expanded scene fit. Eight-band Dataset Q coverage yielded six aperture detections and two upper limits. The available sampling and non-simultaneous colors leave the period and variability class open.</p>
+<h3 id="1-introduction">1. Introduction</h3>
+<p>Crowding in the Large Magellanic Cloud can cause flux changes in one star to appear in measurements of another. Roman WFI separates source 1272 at ICRS RA 80.0887488638°, Dec −69.2138438187° from source 1252 by approximately 0.48″. This report follows the source attribution through pixel prediction, neighbor photometry, centroid measurements, and multiband follow-up.</p>
+<h3 id="2-commissioning-data-and-sealed-follow-up-design">2. Commissioning Data and Sealed Follow-Up Design</h3>
+<h4 id="21-dataset-m-time-series-selection">2.1 Dataset M Time-Series Selection</h4>
+<p>Program 1018 supplied 45 calibrated WFI09/F146 exposures across two observing blocks separated by roughly 12 days. The target–neighbor pair came from a 33-visit screen, followed by a targeted test on 12 previously unused visits. The discovery graphic uses 42 usable scene measurements. The models fit empirical point-spread functions and a local background directly in detector coordinates with flagged pixels excluded.</p>
+<h4 id="22-dataset-q-eight-band-coverage">2.2 Dataset Q Eight-Band Coverage</h4>
+<p>Program 1006 covered the scene in all eight WFI filters. The analyses included simultaneous scene fitting of 1272 and 1252 and a later neighbor-subtracted three-pixel aperture measurement with a held-out PSF-core uncertainty floor. The aperture analysis provides the six detections and two upper limits summarized below.</p>
+<h3 id="3-timing-confirmation-and-waveform-symmetry">3. Timing Confirmation and Waveform Symmetry</h3>
+<p>The test used flux excursions and held-out pixel predictions to evaluate variability and localization. The gaps between observing blocks leave cycle count, waveform symmetry and a periodic semi-amplitude undetermined.</p>
+<div class="article-table" role="region" aria-label="Measurements" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col">Diagnostic test</th>
+<th scope="col">Result</th>
+<th scope="col">Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dataset M visit sample</td>
+<td>45 exposures, 42 usable scene measurements plotted</td>
+<td>Two separated observing blocks</td>
+</tr>
+<tr>
+<td>Reserved follow-up</td>
+<td>12 additional exposures</td>
+<td>Targeted repeat on previously unused visits</td>
+</tr>
+<tr>
+<td>Held-out pixel prediction</td>
+<td>Error fell 8.1% and 2.4% in the two blocks with 1272 variable versus both sources constant within each block</td>
+<td>Supports assigning the variation to 1272</td>
+</tr>
+<tr>
+<td>Excursions with usable neighbor measurements</td>
+<td>Eight large target excursions and no simultaneous excursion in 1252</td>
+<td>Expanded scene fit supports local attribution</td>
+</tr>
+<tr>
+<td>Period or odd/even waveform test</td>
+<td>Undetermined</td>
+<td>Available sampling does not establish a repeating waveform</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The same 12 visits were later used to compare scene models. Those comparisons assess localization under the tested alternatives.</p>
+<h3 id="4-multi-catalog-vetting-and-local-crowding-environment">4. Multi-Catalog Vetting and Local Crowding Environment</h3>
+<div class="article-table" role="region" aria-label="Measurements" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col">Survey or test</th>
+<th scope="col">Match or measurement</th>
+<th scope="col">Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OGLE-IV, Gaia DR3 variability, MACHO, EROS-2</td>
+<td>No variable counterpart within 2″ in the queried catalogs</td>
+<td>Survey coverage and crowding limit the comparison</td>
+</tr>
+<tr>
+<td>Gaia DR3 general source table</td>
+<td>Nearest entry at 2.53″</td>
+<td>Outside the match radius</td>
+</tr>
+<tr>
+<td>Native Roman scene</td>
+<td>Source 1252 at about 0.48″</td>
+<td>Simultaneous fitting is important in this blend</td>
+</tr>
+<tr>
+<td>Relative centroid at flux extrema</td>
+<td>(−0.056, −0.011) px and (+0.056, −0.006) px in the two blocks</td>
+<td>Bootstrap 95% intervals include zero for every component</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The centroid bounds describe the adopted blend model and extrema selection. The likelihood and residual checks supply complementary localization evidence.</p>
+<h3 id="5-multiband-photometry-and-periodluminosity-assessment">5. Multiband Photometry and Period–Luminosity Assessment</h3>
+<h4 id="51-dataset-q-fluxes-and-color">5.1 Dataset Q Fluxes and Color</h4>
+<p>The aperture color F106 − F158 is −0.27 ± 0.46 AB mag, with about 8.6 h between observations. Its uncertainty excludes intrinsic variability between those exposures. The earlier F213 scene fit gave 1.60 ± 0.31 μJy. The later aperture estimate of 1.27 ± 0.43 μJy fell below the detection threshold. The table uses the aperture result consistently. Upper limits are the archived 3σ values.</p>
+<div class="article-table" role="region" aria-label="Measurements" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col">Filter (wavelength)</th>
+<th scope="col">Detector</th>
+<th scope="col">Qualified measurement</th>
+<th scope="col">Flux (μJy)</th>
+<th scope="col">AB magnitude</th>
+<th scope="col">Extraction notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F062 (0.62 μm)</td>
+<td>WFI06</td>
+<td>3σ upper limit</td>
+<td>&lt; 14.58</td>
+<td>—</td>
+<td>Below the detection threshold</td>
+</tr>
+<tr>
+<td>F087 (0.87 μm)</td>
+<td>WFI06</td>
+<td>Detection</td>
+<td>4.82 ± 1.51</td>
+<td>22.19 ± 0.34</td>
+<td>Neighbor-subtracted aperture</td>
+</tr>
+<tr>
+<td>F106 (1.06 μm)</td>
+<td>WFI06</td>
+<td>Detection</td>
+<td>5.13 ± 1.42</td>
+<td>22.12 ± 0.30</td>
+<td>Neighbor-subtracted aperture</td>
+</tr>
+<tr>
+<td>F129 (1.29 μm)</td>
+<td>WFI09</td>
+<td>Detection</td>
+<td>4.07 ± 0.69</td>
+<td>22.38 ± 0.18</td>
+<td>Neighbor-subtracted aperture</td>
+</tr>
+<tr>
+<td>F146 (1.46 μm)</td>
+<td>WFI06</td>
+<td>Detection</td>
+<td>3.11 ± 0.80</td>
+<td>22.67 ± 0.28</td>
+<td>Neighbor-subtracted aperture</td>
+</tr>
+<tr>
+<td>F158 (1.58 μm)</td>
+<td>WFI09</td>
+<td>Detection</td>
+<td>4.01 ± 1.30</td>
+<td>22.39 ± 0.35</td>
+<td>Neighbor-subtracted aperture</td>
+</tr>
+<tr>
+<td>F184 (1.84 μm)</td>
+<td>WFI01</td>
+<td>Detection</td>
+<td>3.88 ± 0.95</td>
+<td>22.43 ± 0.27</td>
+<td>Neighbor-subtracted aperture</td>
+</tr>
+<tr>
+<td>F213 (2.13 μm)</td>
+<td>WFI09</td>
+<td>3σ upper limit</td>
+<td>&lt; 2.57</td>
+<td>—</td>
+<td>Below the detection threshold</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h4 id="52-periodluminosity-and-membership">5.2 Period–Luminosity and Membership</h4>
+<p>There is no secure period to compare with a period–luminosity relation. The non-simultaneous colors and lack of a nearby Gaia parallax leave the variability subtype and LMC membership open.</p>
+<h3 id="6-secondary-signals-and-completeness-limits">6. Secondary Signals and Completeness Limits</h3>
+<p>The current light curve supports a variability detection under the tested scene models. It provides neither a primary ephemeris nor a quantified recovery limit for secondary periodic signals. The repeat and localization tests use the observed excursions.</p>
+<h4 id="61-visit-disjoint-localization-check">6.1. Visit-disjoint localization check</h4>
+<p>The original scene fits returned large residuals for 1252 on all 12 unused visits. Additional empirical scene components learned on the first 33 exposures reduced those residuals and brought the neighbor below the reduced-χ² threshold of 15. The improved scene kept the large excursions localized to 1272. The <a href="https://github.com/Aeterna-Data-AI-ML-Research/roman-lmc-variables/blob/main/docs/BLEND_DIAGNOSIS.md">neighbor and residual analysis</a> and <a href="https://github.com/Aeterna-Data-AI-ML-Research/roman-lmc-variables/blob/main/docs/discoveries/variable-stars/lmc-1272/RNAAS_DRAFT.md">RNAAS draft</a> document the checks and their limits.</p>
+<h3 id="7-conclusions">7. Conclusions</h3>
+<ol>
+<li>Native-pixel fits and the targeted additional visits support variability near 1272.</li>
+<li>Tests of source 1252 and the relative centroid favor the same localization in both observing blocks under the adopted scene models.</li>
+<li>The current data leave period, subtype and LMC membership open.</li>
+</ol>
+<h3 id="data-and-code-availability">Data and Code Availability</h3>
+<p>Roman WFI Level 2 data are available through <a href="https://mast.stsci.edu/">MAST</a> under programs 1018 and 1006. The <a href="../../../docs/discoveries/variable-stars/lmc-1272/files/measurements.json">measurements</a> include all eight Dataset Q assessments. The <a href="../../../docs/discoveries/variable-stars/lmc-1272/files/light_curves.csv">F146 scene-fit light curves</a> include both 1272 and 1252 with visit times, flux errors and quality flags. The <a href="https://github.com/Aeterna-Data-AI-ML-Research/roman-lmc-variables/blob/main/docs/discoveries/variable-stars/lmc-1272/RELEASE.md">release handoff</a> lists the pixel cutouts, reproducible Docker commands, checksums and the manual submission procedure. The <a href="https://github.com/Aeterna-Data-AI-ML-Research/roman-lmc-variables/blob/main/docs/discoveries/variable-stars/lmc-1272/RNAAS_DRAFT.md">RNAAS draft</a> remains a separate publication document.</p>
+<h3 id="references">References</h3>
 <ul>
-<li><a href="https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets/high-cadence-time-series-datasets">STScI commissioning time-series description</a></li>
+<li><a href="https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets">Roman commissioning datasets</a></li>
 <li><a href="https://ogle.astrouw.edu.pl/main/collections.html">OGLE Collection of Variable Stars</a></li>
 <li><a href="https://vizier.cds.unistra.fr/local//viz-bin/VizieR-3?-source=I%2F358">Gaia DR3 variability tables</a></li>
 <li><a href="https://cdsarc.cds.unistra.fr/viz-bin/cat/II/247">MACHO variable-star catalog</a></li>
 <li><a href="https://arxiv.org/abs/1403.6131">Kim et al. 2014, EROS-2 periodic variables</a></li>
-<li><a href="https://github.com/Aeterna-Data-AI-ML-Research/roman-lmc-variables/blob/main/docs/VALIDATION_REPORT.md">Initial crowded-field validation</a></li>
-<li><a href="https://github.com/Aeterna-Data-AI-ML-Research/roman-lmc-variables/blob/main/docs/HOLDOUT_VALIDATION.md">Unused-visit test</a></li>
-<li><a href="https://github.com/Aeterna-Data-AI-ML-Research/roman-lmc-variables/blob/main/docs/BLEND_DIAGNOSIS.md">Neighbor and residual analysis</a></li>
-<li><a href="https://github.com/Aeterna-Data-AI-ML-Research/roman-lmc-variables">Reproduction repository</a></li>
 </ul>
 </section>
     </article>

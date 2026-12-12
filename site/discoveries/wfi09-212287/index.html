@@ -29,12 +29,21 @@
         <nav class="article-contents" aria-label="Article sections">
           <a href="#closer-look">Closer look</a>
           <a href="#discovery-card">Discovery card</a>
-          <a href="#period-and-blend-analysis">Period and blend analysis</a>
-          <a href="#validation-audit">Validation audit</a>
+          <a href="#manuscript">Manuscript</a>
           <a href="#files">Files</a>
         </nav>
       </header>
-      <div class="article-media" id="closer-look">
+      <div class="article-media article-media-pair" id="closer-look">
+        <figure class="article-media-figure" id="wfi09-212287-finder">
+          <div class="source-finder">
+            <img src="../../../docs/discoveries/variable-stars/wfi09-212287/files/finder.png" width="960" height="540" loading="lazy" alt="Calibrated Roman near-infrared finder stack showing WFI09-212287 and surrounding stars in the Large Magellanic Cloud">
+            <a class="source-finder-link" href="#discovery-card" aria-label="See the WFI09-212287 discovery card" style="--finder-x: 51.78886%; --finder-y: 45.21807%">
+              <span class="source-finder-ring" aria-hidden="true"></span>
+              <span class="source-finder-tag">WFI09-212287 <span aria-hidden="true">→</span></span>
+            </a>
+          </div>
+          <figcaption><span>Roman WFI09 / F146 finder stack</span><a href="../../../docs/discoveries/variable-stars/wfi09-212287/files/finder.png">Full image <span aria-hidden="true">↗</span></a></figcaption>
+        </figure>
         <figure class="article-media-figure" id="illustration">
           <img id="illustration-image" src="../../../docs/discoveries/variable-stars/wfi09-212287/files/illustration.jpg" data-animation-src="../../../docs/discoveries/variable-stars/wfi09-212287/files/illustration.gif" alt="Artist’s illustration of WFI09-212287. Blue-white star with a smaller golden point of light in the background." width="2720" height="1530" loading="lazy">
           <figcaption>
@@ -61,25 +70,34 @@
 <td>RA 80.2770853578°, Dec −69.2379011939°</td>
 </tr>
 <tr>
-<td>WFI09 period</td>
-<td>10.067 h</td>
+<td>F146 period</td>
+<td>10.067 hours on WFI09</td>
 </tr>
 <tr>
-<td>Recentered native-scene flux semi-amplitude</td>
-<td>3.19%</td>
+<td>Flux semi-amplitude</td>
+<td>3.19% in recentered WFI09 native-scene photometry</td>
 </tr>
 <tr>
-<td>Dataset Q</td>
-<td>Five detections, with F062 − F213 = −1.37 ± 0.33 AB mag</td>
+<td>Dataset Q color</td>
+<td>F062 − F213 = −1.37 ± 0.33 AB mag</td>
+</tr>
+<tr>
+<td>Catalog checks</td>
+<td>Zero known variable matches within 2 arcseconds in the queried OGLE-IV, MACHO, and EROS-2 tables. Gaia DR3 counterpart at 0.020″.</td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>The measured variability of the neighbor at 0.91″ contributes too little to explain the signal in the alternate-PSF test. WFI08 coverage on an earlier date spans less than one cycle and leaves several period aliases. The short residual near the documented 23.42-minute pointing cycle weakens in the native fits. <a href="#periods-and-blend-checks">Period and blend analysis</a> · <a href="#luminosity-and-membership">Field and membership audit</a></p>
+<p>The measured variability of the neighbor at 0.91″ contributes too little to explain the signal in the alternate-PSF test. Earlier WFI08 observations span less than one cycle and leave several period aliases. The short residual near the documented 23.42-minute pointing cycle weakens in the native fits.</p>
 <h2 id="files">Files</h2>
 <ul>
-<li><a href="../../../docs/discoveries/variable-stars/wfi09-212287/files/card_WFI09_212287.png">300 DPI discovery card</a></li>
-<li><a href="../../../docs/discoveries/variable-stars/wfi09-212287/files/measurements.json">Source coordinates, period fit, and all eight Dataset Q band measurements</a></li>
+<li><a href="../../../docs/discoveries/variable-stars/wfi09-212287/files/card_WFI09_212287.png">F146 finder image and phase-folded light curve</a></li>
+<li><a href="../../../docs/discoveries/variable-stars/wfi09-212287/files/measurements.json">Source measurements and all eight Dataset Q band results</a></li>
+<li><a href="../../../docs/discoveries/variable-stars/wfi09-212287/files/light_curves.csv">F146 light curve from recentered WFI09 scene fits</a></li>
+<li><a href="#manuscript">Manuscript</a></li>
+<li><a href="https://github.com/Aeterna-Data-AI-ML-Research/roman-lmc-variables/blob/main/docs/discoveries/variable-stars/PERIODS_AND_BLEND_CHECKS.md#periods-and-blend-checks">Period and blend analysis</a></li>
+<li><a href="https://github.com/Aeterna-Data-AI-ML-Research/roman-lmc-variables/blob/main/docs/discoveries/variable-stars/VALIDATION_AUDIT.md#luminosity-and-membership">Field and membership audit</a></li>
+<li><a href="https://github.com/Aeterna-Data-AI-ML-Research/roman-lmc-variables/blob/main/docs/ROMAN_WFI08_PHASE_TRANSFER.md">WFI08 follow-up</a></li>
 </ul>
         </div>
         <figure class="article-figure" id="discovery-card">
@@ -87,236 +105,202 @@
           <figcaption><a href="../../../docs/discoveries/variable-stars/wfi09-212287/files/card_WFI09_212287.png">Open the full-resolution discovery card <span aria-hidden="true">↗</span></a></figcaption>
         </figure>
       </div>
-      <section class="article-report" aria-labelledby="period-and-blend-analysis">
-<h2 id="period-and-blend-analysis">Roman LMC sources 212287 and 184508</h2>
-<p>December 11, 2026. Follow-up used only cached Roman commissioning exposures and archived catalog results.</p>
-<h3 id="periods-and-blend-checks">Periods and blend checks</h3>
+      <section class="article-report" aria-labelledby="manuscript">
+<h2 id="manuscript">A 10.067-Hour Blue Variable Candidate in Roman LMC Commissioning Source WFI09-212287</h2>
+<p><strong>Roman LMC project</strong><br />
+Commissioning discovery report · 12 December 2026</p>
+<h3 id="abstract">Abstract</h3>
+<p>WFI09-212287 shows a nearly sinusoidal 10.067-hour signal in late Roman WFI09 commissioning observations. Recentered native-pixel photometry gives a 3.19% fractional flux semi-amplitude. A measured neighbor contributes too little to explain the modulation under the tested scene model. An earlier WFI08 sequence samples less than one cycle and has substantial core-mask and PSF-wing sensitivity limits. Five Dataset Q detections and a Gaia color support a blue source. Its variability subtype, cross-detector phase coherence, and LMC membership remain open.</p>
+<h3 id="1-introduction">1. Introduction</h3>
+<p>Roman’s Wide Field Instrument can separate variable sources from nearby stars in crowded Large Magellanic Cloud fields. WFI09-212287 lies at ICRS RA 80.2770853578°, Dec −69.2379011939°. The investigation compares the late WFI09 period across observations and extraction methods, assesses earlier WFI08 sampling, and checks whether the colors and astrometry constrain a physical classification.</p>
+<h3 id="2-commissioning-data-and-sealed-follow-up-design">2. Commissioning Data and Sealed Follow-Up Design</h3>
+<h4 id="21-dataset-m-time-series-selection">2.1 Dataset M Time-Series Selection</h4>
+<p>Program 1018 provided 438 original and 141 additional WFI09/F146 exposures from 29–30 November 2026. Of these, 491 yielded usable aperture measurements and 484 yielded usable recentered native-scene measurements. The 17 November WFI08 footprint supplied 216 earlier cutouts. Strict-core fits retained 62 visits spanning 6.37 h. The early detector test fixed the period and injection amplitude using WFI09 alone.</p>
+<h4 id="22-dataset-q-eight-band-coverage">2.2 Dataset Q Eight-Band Coverage</h4>
+<p>Program 1006 covered the source in eight filters. Neighbor-subtracted apertures measured F062, F087, F129, F184 and F213. F106 and F158 yielded upper limits, and the F146 core failed the aperture data-quality cut. The bands were acquired at different times.</p>
+<h3 id="3-timing-confirmation-and-waveform-symmetry">3. Timing Confirmation and Waveform Symmetry</h3>
+<p>The two late acquisitions independently favor periods of about 10.00 and 10.10 h and agree within 0.022 cycles at the combined frequency. The WFI09 block-bootstrap central 95% interval is 9.95–10.17 h. Tests at doubled period favor the 10.067 h waveform under the fitted model. A nearly sinusoidal binary remains a viable alternative.</p>
 <div class="article-table" role="region" aria-label="Measurements" tabindex="0">
 <table>
 <thead>
 <tr>
-<th scope="col">Source</th>
-<th style="text-align:right" scope="col">Usable WFI09 aperture visits</th>
-<th scope="col">Strongest single period</th>
-<th scope="col">Native-scene result</th>
-<th scope="col">Nearby sources</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>212287</td>
-<td style="text-align:right">491 of 579</td>
-<td>10.067 h, 3.16% flux semi-amplitude</td>
-<td>10.066–10.075 h and 3.17–3.19%</td>
-<td>Roman neighbor at 0.91″</td>
-</tr>
-<tr>
-<td>184508</td>
-<td style="text-align:right">560 of 579</td>
-<td>2.654 h, 0.99% flux semi-amplitude</td>
-<td>2.640–2.641 h alone. The joint two-period fit gives 2.641 h and 2.310 h.</td>
-<td>VISTA VMC neighbors at 1.55″ and 1.96″</td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>For 212287, the original and follow-up visits separately favor 10.00 h and 10.10 h and agree in phase to 0.022 cycles at the combined frequency. The WFI09 bootstrap spans 9.95–10.17 h for the central 95% of draws. The next separated period solutions, 7.84 h and 14.24 h, fit much worse. The tested model with a second harmonic at a doubled orbital period has a worse BIC. A nearly sinusoidal binary light curve could still leave orbital-period ambiguity.</p>
-<p>The 62 usable WFI08 visits cover less than one 10-hour cycle. Their aperture phase is 0.11 cycles from the prediction, inside the extrapolated central 80% range of −0.23 to +0.21 cycles. The two native-scene fits show weak modulation and a different phase estimate. Joint fits favor 10.064 h, with nearby alternatives at 9.848 h and 10.289 h only about 5.7 in Δχ² worse. The early data are compatible with the WFI09 signal, and cross-detector phase coherence remains unresolved.</p>
-<p>The 23.63-minute residual in 212287 has a 0.223% semi-amplitude in aperture photometry. It weakens to 0.066–0.085% in the two native-pixel fits and falls within the frequency resolution of the 23.42-minute ensemble pointing feature. A weak X-position feature is also present near that frequency. Treat the residual as likely pointing-related. <a href="https://github.com/Aeterna-Data-AI-ML-Research/roman-lmc-variables/blob/main/docs/ROMAN_LMC_OFFLINE_REFINEMENT.md">Pointing analysis</a></p>
-<p>For 184508, the 2.29 h peak initially competed as a single-period solution. The joint fit resolves periods of 2.641 h and 2.310 h with semi-amplitudes of 0.91% and 0.82% in apertures and 0.98% and 0.89% in recentered native fits. The second signal appears in the original visits, the additional visits, and both chronological halves. Its aperture semi-amplitude is 0.83% in the original visits and 0.92% in the additional visits, with phases agreeing within 0.062 cycles. The two-period model improves the combined aperture χ² by 134 at fixed frequencies. The frequency-scan null reaches 1/385 and the fixed-frequency tests reach the same resolution floor on the splits. The frequencies were selected on the combined data, so these splits test consistency within WFI09. The period ratio is 0.875 and centroid modulation at the second frequency is consistent with noise. Two frequencies are better supported than a single cadence alias in this field.</p>
-<p>Modeled contamination is too small to explain the signals. The alternate-PSF calculation projects the 0.91″ neighbor of 212287 into about 0.001% of the primary modulation. The two cataloged neighbors of 184508 together project into about 0.011% of the modeled modulation at either frequency. These are model-based estimates for the cataloged neighbors. The WFI09 data leave unresolved companions and shared detector effects possible.</p>
-<h3 id="dataset-q-and-classification">Dataset Q and classification</h3>
-<div class="article-table" role="region" aria-label="Measurements" tabindex="0">
-<table>
-<thead>
-<tr>
-<th scope="col">Source</th>
-<th scope="col">Measured bands</th>
-<th scope="col">Upper limits</th>
-<th scope="col">Color, AB</th>
+<th scope="col">Diagnostic test</th>
+<th scope="col">WCS aperture</th>
+<th scope="col">Recentered native pixels</th>
 <th scope="col">Interpretation</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>212287</td>
-<td>F062, F087, F129, F184, F213</td>
-<td>F106, F158</td>
-<td>F062 − F213 = −1.37 ± 0.33 mag</td>
-<td>Blue periodic variable. The color and smooth 10-hour modulation leave the subtype open.</td>
+<td>Combined usable WFI09 visits</td>
+<td>491 / 579</td>
+<td>484 / 579</td>
+<td>Different extraction quality cuts</td>
 </tr>
 <tr>
-<td>184508</td>
-<td>F129, F213</td>
-<td>F062, F087, F106, F158, F184</td>
-<td>F129 − F213 = −0.35 ± 0.43 mag</td>
-<td>Candidate multiperiodic pulsator. The two periods are compatible with δ Scuti variability. The color is consistent with a flat spectrum in these bands, and the available astrometry leaves LMC membership open.</td>
+<td>WFI09 period and semi-amplitude</td>
+<td>10.067 h, 3.16%</td>
+<td>Approximately 10.07 h, 3.19%</td>
+<td>Main modulation persists after scene fitting</td>
+</tr>
+<tr>
+<td>Separated aperture aliases</td>
+<td>7.84 h and 14.24 h fit substantially worse</td>
+<td>Native solutions cluster near 10.07 h</td>
+<td>WFI09 favors the same period across methods</td>
+</tr>
+<tr>
+<td>Earlier WFI08 phase</td>
+<td>Aperture phase offset of 0.11 cycles is compatible with the extrapolation range</td>
+<td>Weak modulation with a different phase estimate in the original native-scene comparisons</td>
+<td>Cross-detector phase coherence remains unresolved</td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>F146 is flagged in Dataset Q for both objects. Gaia DR3 provides a close blue optical counterpart for 212287 (BP − RP = 0.06 mag). The Gaia match for 184508 is at 0.023″ and lacks usable color, parallax, and proper motion in the cached results. The Q detections leave both precise subtypes and mode identifications open. <a href="https://github.com/Aeterna-Data-AI-ML-Research/roman-lmc-variables/blob/main/docs/ROMAN_WFI09_PHASE_AND_LEADS.md">Cached catalog audit</a> · <a href="https://arxiv.org/abs/2309.15147">Published LMC δ Scuti sample</a></p>
-<h3 id="inputs-and-method">Inputs and method</h3>
-<p>Dataset M supplies 438 original and 141 follow-up WFI09/F146 visits from November 29–30. The November 17 WFI08 stamps also cover 212287 in 216 visits. Source 184508 falls outside the verified early footprints. These are geometric visit counts. The photometry uses the visits with usable uncertainties and unflagged native pixels.</p>
-<p>The primary period scan uses the archived WCS aperture light curves and separate flux zero points for the two late acquisitions. It searches 0.05–3 cycles per hour with the actual visit times and scales formal errors using adjacent-visit differences. The 30-minute block bootstrap reports period and phase sensitivity to correlated noise. Its intervals are conditional on the data and sinusoidal model. A global bootstrap test checks for residual modes and a two-harmonic model tests whether the light curve favors an orbital period twice the primary period.</p>
-<p>The blend check fits each target, its Roman and distinct VISTA VMC neighbors, and a planar background directly to the native pixels. Two fits use WCS positions and locally recentered positions. An alternate PSF estimates how much measured neighbor variability could pass into the fitted target at the trial frequency. Stamp coverage limits which neighbors can be measured. The WFI08 scene uses separate empirical PSFs built from disjoint nearby stars in the cached cutouts.</p>
-<p>The diagnostics stage jointly refines the primary and strongest residual frequency on the combined aperture curves. It then holds both frequencies fixed for the photometry variants, visit splits, position offsets, and neighbor scene components.</p>
-<p>Dataset Q colors use archived neighbor-subtracted apertures, with the existing PSF-core error floor. The filters were observed at different times. Magnitudes and errors are in the AB system.</p>
-<h3 id="reproduce">Reproduce</h3>
-<p>Run the stages in order. The runner mounts the cached inputs read-only and reuses the same image offline with 1.5 CPU cores, 2 GiB RAM, a 2 GiB memory-plus-swap ceiling, and one numerical thread.</p>
-<pre><code class="language-bash">run=$(date -u +%Y%m%dT%H%M%SZ)
-work=&quot;tmp/roman-lmc-two-leads/$run&quot;
-for stage in extract analyze diagnostics; do
-  bash scripts/run_roman_lmc_two_leads.sh &quot;$stage&quot; &quot;$run&quot; || exit 1
-  test &quot;$(docker wait &quot;$(cat &quot;$work/$stage.container&quot;)&quot;)&quot; = 0 || exit 1
-done
-</code></pre>
-<p>The archive under <code>outputs/roman-lmc-two-leads/20261211T065959Z/</code> includes the fitted scene time series, period and color JSON, mode diagnostics, neighbor leakage table, resource samples, and SQLite stage ledger. All archived hashes matched <code>SHA256SUMS</code>, and the SQLite integrity check returned <code>ok</code>. The maximum sampled working set was 334 MiB and CPU use peaked at 0.98 cores across all stages.</p>
-</section>
-<section class="article-report" aria-labelledby="validation-audit">
-<h2 id="validation-audit">Offline validation of Roman LMC sources 184508 and 212287</h2>
-<p>December 11, 2026. This audit reuses the cached WFI09 visits, Dataset Q photometry, and catalog receipts from the <a href="#period-and-blend-analysis">two-source period and blend analysis</a>.</p>
-<h3 id="phase-transfer-on-184508">Phase transfer on 184508</h3>
-<p>The discovery stage selected two frequencies from the original WCS aperture photometry alone. It searched 0.05–3 cycles per hour, jointly refined eight candidate pairs, and required a separation of at least half the inverse discovery span. It saved a checksummed record of the two frequencies, phases, and input visits before evaluation. The test fixed both frequencies and the phase of the second signal. It fit a new flux zero point, allowed the first signal to fit freely at its locked frequency, and measured the signed amplitude of the locked second signal. The aperture test is primary. The recentered native-pixel fit measures the same exposures with a different photometric method.</p>
+<h3 id="4-multi-catalog-vetting-and-local-crowding-environment">4. Multi-Catalog Vetting and Local Crowding Environment</h3>
 <div class="article-table" role="region" aria-label="Measurements" tabindex="0">
 <table>
 <thead>
 <tr>
-<th scope="col">Discovery → test</th>
-<th style="text-align:right" scope="col">Usable aperture visits</th>
-<th scope="col">Locked periods</th>
-<th style="text-align:right" scope="col">Second-signal amplitude on test</th>
-<th style="text-align:right" scope="col">Δχ²</th>
-<th scope="col">One-sided block-sign p at 30 / 60 / 120 min</th>
+<th scope="col">Survey or test</th>
+<th scope="col">Match or measurement</th>
+<th scope="col">Interpretation</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Original → additional visits, aperture</td>
-<td style="text-align:right">427 → 133</td>
-<td>2.649 h, 2.314 h</td>
-<td style="text-align:right">0.75%</td>
-<td style="text-align:right">9.89</td>
-<td>0.00116 / 0.00421 / 0.01465</td>
+<td>OGLE-IV, MACHO, EROS-2 variable catalogs</td>
+<td>No match within 2″ in queried tables</td>
+<td>Catalog comparison is limited to those searches</td>
 </tr>
 <tr>
-<td>Original → additional visits, native pixels</td>
-<td style="text-align:right">427 → 133</td>
-<td>2.649 h, 2.314 h</td>
-<td style="text-align:right">0.80%</td>
-<td style="text-align:right">22.38</td>
-<td>0.00043 / 0.00134 / 0.00879</td>
+<td>Gaia DR3</td>
+<td>4658273219492856832 at 0.020″, G = 19.309, BP − RP = 0.060 mag</td>
+<td>Blue optical counterpart</td>
 </tr>
 <tr>
-<td>First → second chronological half of original visits, aperture</td>
-<td style="text-align:right">162 → 265</td>
-<td>2.197 h, 2.854 h</td>
-<td style="text-align:right">0.074%</td>
-<td style="text-align:right">0.51</td>
-<td>0.371 / 0.347 / 0.391</td>
+<td>VISTA VMC DR6</td>
+<td>558384949406 at 0.050″</td>
+<td>Near-infrared counterpart in the cached catalog</td>
 </tr>
 <tr>
-<td>First → second chronological half of original visits, native pixels</td>
-<td style="text-align:right">162 → 267</td>
-<td>2.197 h, 2.854 h</td>
-<td style="text-align:right">0.064%</td>
-<td style="text-align:right">1.05</td>
-<td>0.393 / 0.373 / 0.453</td>
+<td>Native-scene neighbor test</td>
+<td>Roman neighbor at 0.909″</td>
+<td>Alternate-PSF estimate projects about 0.001% of the primary modulation from this neighbor</td>
+</tr>
+<tr>
+<td>WFI09 field controls</td>
+<td>Zero of 370 remaining comparison stars reach the target score after excluding four known RR Lyrae</td>
+<td>Little evidence for a shared signature at 10.067 h</td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>The full original set independently selects periods close to the earlier 2.641 h and 2.310 h combined fit and predicts the second signal in the additional visits. The aperture and native fits agree. The original-only first half spans 10.54 h and selects a different pair that fails phase transfer. The two periods from the combined fit have a beat period of about 18.5 h, while each chronological half samples about 10.6 h. The exposure sets are disjoint. The original and additional visits overlap in date and share WFI09, and both sets had been inspected in the prior combined analysis. This is a retrospective test of the fitting rule on separated visits. Its block-sign probabilities are conditional on the freeze, the fitted noise model, and the chosen block lengths.</p>
-<h3 id="wfi09-comparison-stars-and-pointing">WFI09 comparison stars and pointing</h3>
-<p>The control uses all 374 other cached WCS aperture curves on the original 438-visit schedule. Fits use each source's usable epochs. For each trial period, we compare single-frequency amplitudes, phase concentration, and the amplitude of the vector mean of all fits. The null flips 30-minute blocks in sync across the field to preserve cross-star covariance. A second phase statistic identifies two groups offset by half a cycle, as expected when a pointing oscillation raises some stars' flux and lowers others'.</p>
+<h3 id="5-multiband-photometry-and-periodluminosity-assessment">5. Multiband Photometry and Period–Luminosity Assessment</h3>
+<h4 id="51-dataset-q-fluxes-and-color">5.1 Dataset Q Fluxes and Color</h4>
+<p>The qualified detections give F062 − F213 = −1.37 ± 0.33 AB mag. The Roman slope and Gaia optical color support a blue source. Crowding, extinction and non-simultaneous measurements limit a quantitative temperature inference. The upper limits below are the archived 3σ values.</p>
 <div class="article-table" role="region" aria-label="Measurements" tabindex="0">
 <table>
 <thead>
 <tr>
-<th scope="col">Trial period</th>
-<th style="text-align:right" scope="col">Target semi-amplitude</th>
-<th style="text-align:right" scope="col">Median of 374 controls</th>
-<th style="text-align:right" scope="col">Controls with score at least target</th>
-<th style="text-align:right" scope="col">Mean coherent amplitude among 370 after removing the four known RR Lyrae</th>
-<th style="text-align:right" scope="col">Block-sign p for that mean</th>
+<th scope="col">Filter (wavelength)</th>
+<th scope="col">Detector</th>
+<th scope="col">Qualified measurement</th>
+<th scope="col">Flux (μJy)</th>
+<th scope="col">AB magnitude</th>
+<th scope="col">Extraction notes</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>212287, 10.067 h</td>
-<td style="text-align:right">3.10%</td>
-<td style="text-align:right">0.069%</td>
-<td style="text-align:right">3</td>
-<td style="text-align:right">0.0024%</td>
-<td style="text-align:right">0.916</td>
+<td>F062 (0.62 μm)</td>
+<td>WFI08</td>
+<td>Detection</td>
+<td>54.37 ± 11.46</td>
+<td>19.56 ± 0.23</td>
+<td>Neighbor-subtracted aperture</td>
 </tr>
 <tr>
-<td>184508, 2.641 h</td>
-<td style="text-align:right">1.05%</td>
-<td style="text-align:right">0.064%</td>
-<td style="text-align:right">3</td>
-<td style="text-align:right">0.0053%</td>
-<td style="text-align:right">0.574</td>
+<td>F087 (0.87 μm)</td>
+<td>WFI08</td>
+<td>Detection</td>
+<td>43.21 ± 13.71</td>
+<td>19.81 ± 0.34</td>
+<td>Neighbor-subtracted aperture</td>
 </tr>
 <tr>
-<td>184508, 2.310 h</td>
-<td style="text-align:right">1.02%</td>
-<td style="text-align:right">0.067%</td>
-<td style="text-align:right">3</td>
-<td style="text-align:right">0.0055%</td>
-<td style="text-align:right">0.536</td>
+<td>F106 (1.06 μm)</td>
+<td>WFI08</td>
+<td>3σ upper limit</td>
+<td>&lt; 79.91</td>
+<td>—</td>
+<td>Below the detection threshold</td>
+</tr>
+<tr>
+<td>F129 (1.29 μm)</td>
+<td>WFI08</td>
+<td>Detection</td>
+<td>30.25 ± 8.03</td>
+<td>20.20 ± 0.29</td>
+<td>Neighbor-subtracted aperture</td>
+</tr>
+<tr>
+<td>F146 (1.46 μm)</td>
+<td>WFI08</td>
+<td>Flagged</td>
+<td>—</td>
+<td>—</td>
+<td>3 flagged core pixels</td>
+</tr>
+<tr>
+<td>F158 (1.58 μm)</td>
+<td>WFI08</td>
+<td>3σ upper limit</td>
+<td>&lt; 75.86</td>
+<td>—</td>
+<td>Below the detection threshold</td>
+</tr>
+<tr>
+<td>F184 (1.84 μm)</td>
+<td>WFI08</td>
+<td>Detection</td>
+<td>24.39 ± 6.96</td>
+<td>20.43 ± 0.31</td>
+<td>Neighbor-subtracted aperture</td>
+</tr>
+<tr>
+<td>F213 (2.13 μm)</td>
+<td>WFI08</td>
+<td>Detection</td>
+<td>15.45 ± 3.36</td>
+<td>20.93 ± 0.24</td>
+<td>Neighbor-subtracted aperture</td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>Every above-target score at the three candidate periods came from one of four previously matched OGLE RR Lyrae. Their full light curves have strong variability at other periods. With all 374 controls, the vector mean at 10.067 h is 0.075% and driven by these stars. After removing them, none of the other 370 reaches either candidate's noise-scaled score at any of the three periods. All three periods also show weak phase concentration in the 20 nearest controls in the same patch. Single-frequency amplitudes in this table are for the comparison-star diagnostic. The phase-transfer test above fits the two periods jointly.</p>
-<p>The 23.42-minute positive control has a 0.120% median amplitude across 374 stars and a twofold phase resultant of 0.503 (block-sign p = 0.00024). The same period explains about 15% of the Y-shift variance in the archived pointing traces. The controls demonstrate sensitivity to a shared pointing signal and provide little evidence for a shared signature at the candidate periods. Detector effects specific to one source or its local scene remain possible. <a href="https://github.com/Aeterna-Data-AI-ML-Research/roman-lmc-variables/blob/main/docs/ROMAN_LMC_WFI09_FOLLOWUP.md">RR Lyrae identifications</a> · <a href="https://github.com/Aeterna-Data-AI-ML-Research/roman-lmc-variables/blob/main/docs/ROMAN_LMC_OFFLINE_REFINEMENT.md">Pointing trace method</a></p>
-<h3 id="luminosity-and-membership">Luminosity and membership</h3>
-<p>The table uses cached Gaia DR3 G magnitudes and an assumed LMC distance modulus of 18.477 mag. Absolute magnitudes are shown before extinction correction. The proper-motion comparison uses the Gaia LMC center as a reference, with no local kinematic membership model. <a href="https://www.nature.com/articles/s41586-019-0999-4">Geometric LMC distance</a> · <a href="https://arxiv.org/abs/2012.01771">Gaia EDR3 Magellanic Clouds analysis</a></p>
-<div class="article-table" role="region" aria-label="Measurements" tabindex="0">
-<table>
-<thead>
-<tr>
-<th scope="col">Source</th>
-<th style="text-align:right" scope="col">Gaia G</th>
-<th style="text-align:right" scope="col">M_G at the LMC</th>
-<th scope="col">Parallax (mas)</th>
-<th scope="col">Proper motion (μα*, μδ) in mas/yr</th>
-<th scope="col">Gaia BP − RP</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>184508</td>
-<td style="text-align:right">20.357</td>
-<td style="text-align:right">+1.88</td>
-<td>Unavailable</td>
-<td>Unavailable</td>
-<td>Unavailable</td>
-</tr>
-<tr>
-<td>212287</td>
-<td style="text-align:right">19.309</td>
-<td style="text-align:right">+0.83</td>
-<td>−0.313 ± 0.242</td>
-<td>(2.187 ± 0.266, 0.560 ± 0.320)</td>
-<td>0.060</td>
-</tr>
-</tbody>
-</table>
-</div>
-<p><strong>184508.</strong> At 0.110 days the published Galactic fundamental-mode δ Scuti relations predict G = 19.88, J = 19.34, and Ks = 19.20 at the LMC distance before extinction. The cached Q measurements F129 = 20.794 and F213 = 21.147 AB give approximate J/Ks proxies of 19.84 and 19.33 on the Vega scale. With illustrative A_V = 0.5 mag, the G/J/Ks residuals are +0.05/+0.36/+0.06 mag. These are compatible with the fundamental-mode luminosity scale once Q measurement errors of 0.35 and 0.25 mag and typical calibration scatter are included. The two Roman filters approximate the corresponding ground-based bands. The VMC counterpart has a Y measurement but lacks published J and Ks measurements in the cache. The comparison assumes extinction and transfers a Galactic calibration to an LMC distance, so it supplies consistency evidence for membership. The 0.875 period ratio lies above the usual fundamental/first-overtone range in the published OGLE LMC sample. The specific modes, δ Scuti versus SX Phe subtype, and distance remain open. <a href="https://doi.org/10.1093/mnras/staa499">Jayasinghe et al. magnitude relations</a> · <a href="https://doi.org/10.3847/1538-3881/ac8a95">Lancaster et al. Roman Vega offsets</a> · <a href="https://arxiv.org/html/2309.15147">OGLE LMC modes</a></p>
-<p><strong>212287.</strong> The proper motion is compatible with the LMC bulk reference (1.858, 0.385) mas/yr. At the LMC the expected parallax is about 0.020 mas, far below the uncertainty of this measurement. Gaia and the five Q detections support a blue variable. The broadband colors and conditional luminosity leave effective temperature, spectral type, pulsation versus binary modulation, and LMC membership open.</p>
-<h3 id="reproduce-and-verify">Reproduce and verify</h3>
-<p>Run from the project directory with the <a href="#period-and-blend-analysis">sealed two-source baseline</a> available. Both stages reuse the existing image with <code>--network none</code>, 1.5 CPU cores, 2 GiB memory and memory-plus-swap, one numerical thread, and read-only science mounts. Working files and live SQLite logs go under the project <code>tmp/</code> directory.</p>
-<pre><code class="language-bash">run=$(date -u +%Y%m%dT%H%M%SZ)
-work=&quot;tmp/roman-lmc-two-leads/$run&quot;
-for stage in audit-freeze audit-evaluate; do
-  bash scripts/run_roman_lmc_two_leads.sh &quot;$stage&quot; &quot;$run&quot; || exit 1
-  test &quot;$(docker wait &quot;$(cat &quot;$work/$stage.container&quot;)&quot;)&quot; = 0 || exit 1
-done
-</code></pre>
-<p>The completed replay is under <code>outputs/roman-lmc-two-leads/20261211T072713Z/</code>. It contains the frozen training periods and visit IDs, phase-transfer results, 1,496 comparison-star fits, pointing checks, luminosity comparisons, resource samples, and the SQLite ledger. The ledger records the original evaluation and a second evaluation identifying the four previously cataloged controls. Peak sampled working set was 320 MiB and CPU use was 0.66 cores. All output checksums and <code>PRAGMA integrity_check</code> passed.</p>
+<h4 id="52-periodluminosity-and-membership">5.2 Period–Luminosity and Membership</h4>
+<p>At an assumed LMC distance modulus of 18.477 mag, Gaia G implies M_G ≈ +0.83 before extinction correction. The proper motion (2.187 ± 0.266, 0.560 ± 0.320) mas yr⁻¹ is compatible with the adopted LMC bulk reference. The parallax is −0.313 ± 0.242 mas and is too imprecise to establish distance. A calibrated period–luminosity test requires a better-constrained variability class.</p>
+<h3 id="6-secondary-signals-and-completeness-limits">6. Secondary Signals and Completeness Limits</h3>
+<p>The strongest WFI09 aperture residual near 23.63 minutes has a 0.223% semi-amplitude, falling to 0.066–0.085% in native-pixel fits. Its frequency is consistent with the 23.42-minute ensemble pointing feature at the available resolution. It remains unconfirmed as stellar variability. The WFI08 injection analysis tests recovery of the primary signal only.</p>
+<h4 id="61-visit-disjoint-wfi08-check-of-the-10067-h-signal">6.1. Visit-disjoint WFI08 check of the 10.067 h signal</h4>
+<p>The fixed-wing method reduced the median transferred-mask bias from −17.5 to 0.0 percentage points on paired accepted mask replays. The uncalibrated wing coefficient across 49 visits was 17.4% of the strict-core flux reference. Nearby comparison stars showed similarly low wing throughput, and the constant calibration raised the median to 50.8% of the strict-core reference. Recovery under that constant calibration was 24.0%, 68.6% and 69.8% for 30-, 60- and 120-minute null blocks. The 49 usable visits span 6.50 h. Those limits leave the cross-detector phase unresolved. See the <a href="https://github.com/Aeterna-Data-AI-ML-Research/roman-lmc-variables/blob/main/docs/ROMAN_WFI08_PHASE_TRANSFER.md">fixed-wing and comparison-star analysis</a>.</p>
+<h3 id="7-conclusions">7. Conclusions</h3>
+<ol>
+<li>The WFI09 signal repeats across late acquisitions and survives the native-pixel neighbor fit.</li>
+<li>The earlier WFI08 baseline and calibrated wing recovery limit independent phase confirmation.</li>
+<li>The colors favor a blue periodic variable. Its physical subtype and LMC membership remain open.</li>
+</ol>
+<h3 id="data-and-code-availability">Data and Code Availability</h3>
+<p>Roman WFI Level 2 data are available through <a href="https://mast.stsci.edu/">MAST</a> under programs 1018 and 1006. The <a href="../../../docs/discoveries/variable-stars/wfi09-212287/files/measurements.json">measurements</a> include all eight Dataset Q assessments. The <a href="../../../docs/discoveries/variable-stars/wfi09-212287/files/light_curves.csv">F146 light curve</a> gives the usable recentered WFI09 target flux and formal errors relative to the median flux, with archive timestamps and cohort identifiers. The <a href="https://github.com/Aeterna-Data-AI-ML-Research/roman-lmc-variables/blob/main/docs/discoveries/variable-stars/PERIODS_AND_BLEND_CHECKS.md">two-source analysis</a>, <a href="https://github.com/Aeterna-Data-AI-ML-Research/roman-lmc-variables/blob/main/docs/discoveries/variable-stars/VALIDATION_AUDIT.md">field audit</a>, and <a href="https://github.com/Aeterna-Data-AI-ML-Research/roman-lmc-variables/blob/main/docs/ROMAN_WFI08_PHASE_TRANSFER.md">WFI08 transfer report</a> document the archived inputs, SQLite records and offline Docker commands.</p>
+<h3 id="references">References</h3>
+<ul>
+<li><a href="https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets">Roman commissioning datasets</a></li>
+<li><a href="https://doi.org/10.1051/0004-6361/202243940">Gaia Collaboration et al. 2023, Gaia DR3</a></li>
+<li><a href="https://arxiv.org/abs/2012.01771">Gaia EDR3 Magellanic Clouds analysis</a></li>
+<li><a href="https://ogle.astrouw.edu.pl/main/collections.html">OGLE Collection of Variable Stars</a></li>
+</ul>
 </section>
     </article>
     <footer class="site-foot"><a href="../../#discoveries">← All discoveries</a></footer>

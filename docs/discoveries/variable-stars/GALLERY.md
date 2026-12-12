@@ -70,6 +70,8 @@ The homepage discovery cards show the supplied still illustrations. The articles
 
 ## Reproduce
 
+The WFI09 article finder panels show central crops of the verified F146 finder stacks. Sources 184508 and 212287 use 32 × 18 pixels within the stack coverage, and 1272 uses 48 × 27 pixels. The PNG metadata records the input checksum and marker position. `scripts/export_discovery_article_data.py` takes the sealed graphics checkpoint directory, the sealed two-source baseline directory, and an output directory. It also exports the recentered WFI09 light curves for sources 184508 and 212287 with archive timestamps and fluxes and formal errors divided by the median target flux. Use the same offline graphics dependencies and read-only inputs as the figure renderer.
+
 Stage the hash-pinned Python 3.12 ARM64 graphics wheels listed in `config/roman-graphics-requirements.txt` under `tmp/roman-lmc-graphics/wheels/`. The render and verification containers install them offline into their private filesystems. All stages reuse the pinned science image with networking disabled, 1.5 CPU cores, a 2 GiB RAM and memory-plus-swap ceiling, one numerical thread, and read-only science inputs.
 
 ```bash

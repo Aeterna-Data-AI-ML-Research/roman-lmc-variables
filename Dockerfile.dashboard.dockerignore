@@ -17,6 +17,7 @@
 !docs/discoveries/variable-stars/*/*.md
 !docs/discoveries/variable-stars/*/files/
 !docs/discoveries/variable-stars/*/files/card_*.png
+!docs/discoveries/variable-stars/*/files/finder.png
 !docs/discoveries/variable-stars/*/files/measurements.json
 !docs/discoveries/variable-stars/*/files/light_curves.csv
 !docs/discoveries/variable-stars/*/files/illustration.jpg

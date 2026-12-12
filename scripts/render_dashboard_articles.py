@@ -25,19 +25,10 @@ ILLUSTRATIONS = {
     "wfi09-212287": "Blue-white star with a smaller golden point of light in the background",
     "lmc-1272": "Orange star with a textured surface against a dense star field",
 }
-PERIOD_REPORT = RECORDS / "PERIODS_AND_BLEND_CHECKS.md"
-VALIDATION_REPORT = RECORDS / "VALIDATION_AUDIT.md"
-MANUSCRIPT = RECORDS / "lmc-1272/RNAAS_DRAFT.md"
-SOURCE_820_MANUSCRIPT = RECORDS / "wfi01-820/MANUSCRIPT_ROMAN_WFI01_SOURCE_820.md"
-ARTICLE_REPORTS = {
-    "wfi01-820": (SOURCE_820_MANUSCRIPT,),
-    "lmc-1272": (MANUSCRIPT,),
-}
-SUPPORTING_REPORTS = {
-    PERIOD_REPORT: ("period-and-blend-analysis", "Period and blend analysis"),
-    VALIDATION_REPORT: ("validation-audit", "Validation audit"),
-    MANUSCRIPT: ("manuscript", "Manuscript draft"),
-    SOURCE_820_MANUSCRIPT: ("manuscript", "Manuscript"),
+FINDER_CENTERS = {
+    "wfi09-184508": ("51.32033%", "48.38291%"),
+    "wfi09-212287": ("51.78886%", "45.21807%"),
+    "lmc-1272": ("50.11853%", "50.16024%"),
 }
 
 
@@ -48,7 +39,7 @@ def report_url(href, source, embedded_reports):
 
     target = Path(posixpath.normpath((source.parent / url.path).as_posix()))
     if target in embedded_reports:
-        return "#" + (url.fragment or SUPPORTING_REPORTS[target][0])
+        return "#" + (url.fragment or "manuscript")
     if target.parent == source.parent / "files":
         if not (ROOT / target).is_file():
             raise FileNotFoundError(target)
@@ -86,28 +77,34 @@ def render_markdown(markdown, source, embedded_reports, section_id=None):
 
 
 def render_article_media(slug, name, source, reports):
-    finder = ""
-    layout = "article-media"
+    marker_style = ""
     if slug == "wfi01-820":
         poster = "../../images/wfi01-820-illustration.jpg"
         animation = "../../images/wfi01-820-illustration.gif"
-        layout += " article-media-pair"
-        finder = """
-        <figure class="article-media-figure" id="wfi01-820-finder">
-          <div class="source-finder">
-            <img src="../../images/wfi01-820-finder.png" width="960" height="540" loading="lazy" alt="Calibrated Roman near-infrared image showing source 820 and surrounding stars in the Large Magellanic Cloud">
-            <a class="source-finder-link" href="#discovery-card" aria-label="See the WFI01-820 discovery card">
-              <span class="source-finder-ring" aria-hidden="true"></span>
-              <span class="source-finder-tag">WFI01-820 <span aria-hidden="true">→</span></span>
-            </a>
-          </div>
-          <figcaption><span>Roman WFI01 / F146 finder</span><a href="../../images/wfi01-820-finder.png">Full image <span aria-hidden="true">↗</span></a></figcaption>
-        </figure>"""
+        finder_image = "../../images/wfi01-820-finder.png"
+        finder_alt = "Calibrated Roman near-infrared image showing source 820 and surrounding stars in the Large Magellanic Cloud"
+        finder_label = "Roman WFI01 / F146 finder"
     else:
         poster = report_url("files/illustration.jpg", source, reports)
         animation = report_url("files/illustration.gif", source, reports)
+        finder_image = report_url("files/finder.png", source, reports)
+        finder_alt = f"Calibrated Roman near-infrared finder stack showing {name} and surrounding stars in the Large Magellanic Cloud"
+        finder_label = "Roman WFI09 / F146 finder stack"
+        x, y = FINDER_CENTERS[slug]
+        marker_style = f' style="--finder-x: {x}; --finder-y: {y}"'
+    finder = f"""
+        <figure class="article-media-figure" id="{slug}-finder">
+          <div class="source-finder">
+            <img src="{finder_image}" width="960" height="540" loading="lazy" alt="{escape(finder_alt)}">
+            <a class="source-finder-link" href="#discovery-card" aria-label="See the {name} discovery card"{marker_style}>
+              <span class="source-finder-ring" aria-hidden="true"></span>
+              <span class="source-finder-tag">{name} <span aria-hidden="true">→</span></span>
+            </a>
+          </div>
+          <figcaption><span>{finder_label}</span><a href="{finder_image}">Full image <span aria-hidden="true">↗</span></a></figcaption>
+        </figure>"""
     description = escape(f"Artist’s illustration of {name}. {ILLUSTRATIONS[slug]}.")
-    return f"""<div class="{layout}" id="closer-look">{finder}
+    return f"""<div class="article-media article-media-pair" id="closer-look">{finder}
         <figure class="article-media-figure" id="illustration">
           <img id="illustration-image" src="{poster}" data-animation-src="{animation}" alt="{description}" width="2720" height="1530" loading="lazy">
           <figcaption>
@@ -121,17 +118,11 @@ def render_article_media(slug, name, source, reports):
 
 def render_article(markdown, slug, name, card):
     source = RECORDS / slug / "README.md"
-    reports = ARTICLE_REPORTS.get(slug, (PERIOD_REPORT, VALIDATION_REPORT))
+    manuscript_name = "MANUSCRIPT_ROMAN_WFI01_SOURCE_820.md" if slug == "wfi01-820" else "MANUSCRIPT.md"
+    manuscript = source.with_name(manuscript_name)
+    reports = (manuscript,)
     body = render_markdown(markdown, source, reports)
-    sections = []
-    contents = []
-    for report in reports:
-        section_id, label = SUPPORTING_REPORTS[report]
-        contents.append(f'<a href="#{section_id}">{escape(label)}</a>')
-        text = render_markdown(markdown, report, reports, section_id)
-        sections.append(f'<section class="article-report" aria-labelledby="{section_id}">\n{text}</section>')
-    contents_html = "\n          ".join(contents)
-    sections_html = "\n".join(sections)
+    manuscript_html = render_markdown(markdown, manuscript, reports, "manuscript")
     image = "../../../" + (source.parent / "files" / card).as_posix()
     alt = f"Finder images, difference map, and photometry for {name}"
     width, height = 3720, 3420
@@ -170,7 +161,7 @@ def render_article(markdown, slug, name, card):
         <nav class="article-contents" aria-label="Article sections">
           <a href="#closer-look">Closer look</a>
           <a href="#discovery-card">Discovery card</a>
-          {contents_html}
+          <a href="#manuscript">Manuscript</a>
           <a href="#files">Files</a>
         </nav>
       </header>
@@ -184,7 +175,8 @@ def render_article(markdown, slug, name, card):
           <figcaption><a href="{image}">Open the full-resolution discovery card <span aria-hidden="true">↗</span></a></figcaption>
         </figure>
       </div>
-      {sections_html}
+      <section class="article-report" aria-labelledby="manuscript">
+{manuscript_html}</section>
     </article>
     <footer class="site-foot"><a href="../../#discoveries">← All discoveries</a></footer>
   </main>
