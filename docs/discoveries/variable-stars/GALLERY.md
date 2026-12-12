@@ -4,11 +4,11 @@ Roman WFI commissioning data. All finder, difference, and color panels use calib
 
 ## Location map
 
-![ICRS footprint map and full WFI09 discovery exposure](files/fig1_lmc_sky_and_detector_locations.png)
+![ICRS footprint map marking four sources and the full WFI09 discovery exposure](files/fig1_lmc_sky_and_detector_locations.png)
 
 [Vector PDF](files/fig1_lmc_sky_and_detector_locations.pdf)
 
-Panel A uses the ICRS detector outlines for the three representative Dataset M pointings and the exact Dataset Q products displayed. Panel B shows the full 4088 × 4088 calibrated F146 science plane of visit `0101802001001001001` on WFI09. Axes are zero-indexed detector pixels with centers at integer coordinates. The absolute astrometric calibration remains that of the archived WCS.
+Panel A marks all four sources on the ICRS footprints for representative Dataset M pointings and the Dataset Q products displayed. WFI01-820 is at RA 80.3740844430°, Dec −69.5322668474°. Panel B shows the full 4088 × 4088 calibrated F146 science plane of visit `0101802001001001001` on WFI09 with its three source labels. The homepage pairs this WFI09 view with the calibrated WFI01 finder for source 820. Detector axes use zero-indexed pixels with centers at integer coordinates.
 
 ## Finder, difference images, and photometry
 

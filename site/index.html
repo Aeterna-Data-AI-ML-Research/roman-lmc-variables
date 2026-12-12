@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="homepage.css">
 <script src="vendor/d3.v7.min.js"></script>
 <script src="dash-shim.js"></script>
+<script src="sky-map-dialog.js" defer></script>
 </head>
 <body class="roman-site roman-home">
 <a class="skip" href="#main-content">Skip to content</a>
@@ -36,13 +37,40 @@
       <div class="field-plate-label"><span>WFI09 / F146</span><span>Roman commissioning</span></div>
       <div class="field-plate-image">
         <img src="../docs/discoveries/variable-stars/files/fig1_lmc_sky_and_detector_locations.png" alt="Calibrated Roman image of the Large Magellanic Cloud with WFI09-212287, WFI09-184508, and LMC-1272 marked" width="4260" height="2370" fetchpriority="high">
+        <a class="field-plate-preview" href="../docs/discoveries/variable-stars/files/fig1_lmc_sky_and_detector_locations.png" data-sky-map aria-label="Open full sky map" tabindex="-1"></a>
         <a class="field-plate-star" href="discoveries/wfi09-212287/" aria-label="Open discovery article for WFI09-212287" style="--label-left: 2868; --label-center-y: 634; --label-width: 295"></a>
         <a class="field-plate-star" href="discoveries/wfi09-184508/" aria-label="Open discovery article for WFI09-184508" style="--label-left: 3030; --label-center-y: 1223; --label-width: 296"></a>
         <a class="field-plate-star" href="discoveries/lmc-1272/" aria-label="Open discovery article for LMC-1272" style="--label-left: 2512; --label-center-y: 1589; --label-width: 210"></a>
       </div>
-      <figcaption><span>Select a star label to read its article</span><a href="../docs/discoveries/variable-stars/files/fig1_lmc_sky_and_detector_locations.png">Full figure <span aria-hidden="true">↗</span></a></figcaption>
+      <div class="field-plate-companion">
+        <span>WFI01 / F146</span>
+        <div class="source-finder">
+          <img src="images/wfi01-820-finder.png" alt="Calibrated WFI01 finder image around source 820" width="960" height="540" loading="lazy">
+          <a class="source-finder-link" href="discoveries/wfi01-820/" aria-label="Open discovery article for WFI01-820">
+            <span class="source-finder-ring" aria-hidden="true"></span>
+            <span class="source-finder-tag">820 <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
+      <figcaption>
+        <span>Select a star label to read its article</span>
+        <span class="field-plate-downloads">
+          <a href="../docs/discoveries/variable-stars/files/fig1_lmc_sky_and_detector_locations.png" data-sky-map>Full sky map</a>
+          <a href="../docs/discoveries/variable-stars/files/fig1_lmc_sky_and_detector_locations.pdf" aria-label="Sky map PDF">PDF <span aria-hidden="true">↗</span></a>
+        </span>
+      </figcaption>
     </figure>
   </div>
+  <dialog class="sky-map-dialog" id="sky-map-dialog" aria-labelledby="sky-map-title">
+    <div class="sky-map-dialog-content">
+      <header class="sky-map-dialog-header">
+        <h2 id="sky-map-title">Roman LMC sky map</h2>
+        <form method="dialog"><button autofocus>Close <span aria-hidden="true">×</span></button></form>
+      </header>
+      <img src="../docs/discoveries/variable-stars/files/fig1_lmc_sky_and_detector_locations.png" alt="Sky map locating WFI01-820, WFI09-184508, WFI09-212287, and LMC-1272, alongside the full WFI09 detector image" width="4260" height="2370" loading="lazy">
+      <a class="sky-map-dialog-download" href="../docs/discoveries/variable-stars/files/fig1_lmc_sky_and_detector_locations.pdf">Open vector PDF <span aria-hidden="true">↗</span></a>
+    </div>
+  </dialog>
   <section id="discoveries" aria-labelledby="discoveries-title">
     <header class="discovery-header">
       <h2 id="discoveries-title">Discoveries</h2>

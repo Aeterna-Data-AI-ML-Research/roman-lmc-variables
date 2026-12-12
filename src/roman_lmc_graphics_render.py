@@ -22,8 +22,8 @@ MUTED = '#506078'
 GRID = '#dfe6ed'
 PAPER = '#ffffff'
 MASK = '#898d92'
-ACCENTS = {184508:'#005d9a',212287:'#a14519',1272:'#713c83'}
-LABELS = {184508:'WFI09-184508',212287:'WFI09-212287',1272:'LMC-1272'}
+ACCENTS = {184508:'#005d9a',212287:'#a14519',1272:'#713c83',820:'#116a45'}
+LABELS = {184508:'WFI09-184508',212287:'WFI09-212287',1272:'LMC-1272',820:'WFI01-820'}
 FILENAMES = {184508:'card_WFI09_184508',212287:'card_WFI09_212287',1272:'card_LMC_1272'}
 WAVELENGTH = np.array([.62,.87,1.06,1.29,1.46,1.58,1.84,2.13])
 
@@ -89,6 +89,14 @@ def title(fig,heading,subtitle):
     fig.text(.066,.913,subtitle,fontsize=9.5,color=MUTED,va='top')
 
 
+def add_overview_sources(meta, measurements_path):
+    record = json.loads(measurements_path.read_text())
+    sky = np.asarray(record['coordinates_icrs_deg'], dtype=float)
+    if record['source'] != LABELS[820] or record['finder']['detector'] != 'WFI01' or sky.shape != (2,) or not np.isfinite(sky).all():
+        raise ValueError('Invalid WFI01-820 astrometry in the discovery record')
+    meta['overview_source_820'] = dict(sky=sky.tolist(), detector='WFI01', product=record['finder']['product'])
+
+
 def sky_map(ax,meta):
     colors = {'WFI09':'#11738c','WFI08':'#936aa0','WFI01':'#53754e'}
     for entry in meta['dataset_q'].values():
@@ -100,15 +108,16 @@ def sky_map(ax,meta):
         polygons.append(polygon)
         ax.plot(*polygon.T,color=colors[detector],lw=1.5,zorder=2)
         ax.fill(*polygon.T,color=colors[detector],alpha=.032,zorder=0)
-    offsets = {184508:(26,-14),212287:(23,-22),1272:(12,15),198770:(23,17),216152:(-48,5),
+    offsets = {184508:(26,-14),212287:(23,-22),1272:(12,15),820:(20,22),198770:(23,17),216152:(-48,5),
                221094:(17,12),223189:(-49,-13)}
     for key,data in meta['rr_lyrae'].items():
         source = int(key)
         ax.scatter(*data['sky'],marker='D',s=15,facecolors=PAPER,edgecolors=INK,zorder=4)
         ax.annotate(str(key),data['sky'],xytext=offsets[source],textcoords='offset points',fontsize=7.5,
                     arrowprops=dict(arrowstyle='-',lw=.55,color=MUTED),zorder=5)
-    for source in SOURCES:
-        sky = meta['sources'][str(source)]['sky']
+    sky_sources = {source:meta['sources'][str(source)]['sky'] for source in SOURCES}
+    sky_sources[820] = meta['overview_source_820']['sky']
+    for source,sky in sky_sources.items():
         ax.scatter(*sky,s=30,facecolors=ACCENTS[source],edgecolors=PAPER,lw=.65,zorder=6)
         ax.annotate(LABELS[source],sky,xytext=offsets[source],textcoords='offset points',fontsize=8,
                     color=ACCENTS[source],weight='bold',arrowprops=dict(arrowstyle='-',lw=.7,color=ACCENTS[source]),zorder=7)
@@ -170,7 +179,7 @@ def figure_one(meta,full):
     b.set_title('B   WFI09 · F146 · visit 0101802001001001001',loc='left')
     sky_map(a,meta)
     detector_map(b,meta,full)
-    fig.text(.067,.025,'Representative Dataset M footprints and the exact Dataset Q detectors used in the color panels. Gray pixels are masked.',fontsize=8,color=MUTED)
+    fig.text(.067,.025,'Panel A locates four sources. Panel B shows the WFI09 exposure. Gray pixels are masked.',fontsize=8,color=MUTED)
     return fig
 
 
@@ -466,9 +475,9 @@ def gallery(meta,folder):
     lines = ['# Roman LMC discovery graphics','',
              'Roman WFI commissioning data, 11 December 2026. All finder, difference, and color panels use calibrated pixels.',
              '', '## Location map','',
-             '![ICRS footprint map and full WFI09 discovery exposure](fig1_lmc_sky_and_detector_locations.png)',
+             '![ICRS footprint map marking four sources and the full WFI09 discovery exposure](fig1_lmc_sky_and_detector_locations.png)',
              '', '[Vector PDF](fig1_lmc_sky_and_detector_locations.pdf)','',
-             'Panel A uses the ICRS detector outlines for the three representative Dataset M pointings and the exact Dataset Q products displayed. Panel B shows the full 4088 × 4088 calibrated F146 science plane of visit `0101802001001001001` on WFI09. Axes are zero-indexed detector pixels with centers at integer coordinates. The absolute astrometric calibration remains that of the archived WCS.',
+             'Panel A marks WFI01-820 and the three WFI09 sources on the ICRS footprints for representative Dataset M pointings and the Dataset Q products displayed. Panel B shows the full 4088 × 4088 calibrated F146 science plane of visit `0101802001001001001` on WFI09. Axes are zero-indexed detector pixels with centers at integer coordinates. The absolute astrometric calibration remains that of the archived WCS.',
              '', '## Finder, difference images, and photometry','',
              '![Three-source finder, Dataset Q color, difference signal-to-noise, and photometry matrix](fig2_discovery_closeups_and_deblending.png)',
              '', '[Vector PDF](fig2_discovery_closeups_and_deblending.pdf)','',
@@ -509,6 +518,7 @@ def render(record):
     for name,digest in checkpoint.items():
         checks.file(WORK/name,digest)
     meta = json.loads((WORK/'figure_inputs.json').read_text())
+    add_overview_sources(meta,Path('/wfi01-820-measurements.json'))
     if meta['max_wcs_roundtrip_px']>1e-4:
         raise ValueError('A prepared WCS exceeds the round-trip requirement')
     with np.load(WORK/'full_frame.npz') as file:

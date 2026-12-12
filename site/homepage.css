@@ -39,6 +39,7 @@
 .field-plate-label { border-bottom: 1px solid var(--hairline); color: var(--sea); }
 .field-plate figcaption { border-top: 1px solid var(--hairline); }
 .field-plate figcaption a { color: var(--sea); }
+.field-plate-downloads { display: inline-flex; flex-wrap: wrap; gap: 4px 12px; }
 .field-plate-image {
   /* The image crop and link positions use the original Figure 1 PNG pixels. */
   --crop-left: 2500;
@@ -58,6 +59,7 @@
   left: calc(-100% * var(--crop-left) / var(--crop-width));
   top: calc(-100% * var(--crop-top) / var(--crop-height));
 }
+.field-plate-preview { position: absolute; inset: 0; cursor: zoom-in; }
 .field-plate-star {
   position: absolute;
   left: calc(100% * (var(--label-left) - var(--crop-left)) / var(--crop-width));
@@ -72,6 +74,61 @@
   outline: 2px solid var(--sea);
   outline-offset: -2px;
 }
+.field-plate-companion {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 8px 14px;
+  border-top: 1px solid var(--hairline);
+  color: var(--sea);
+  font: 500 11px/1.4 var(--mono);
+  letter-spacing: .04em;
+}
+.field-plate-companion .source-finder {
+  width: min(100%, 224px);
+  justify-self: end;
+  border: 1px solid var(--hairline);
+  border-radius: 5px;
+}
+.field-plate-companion img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.field-plate-companion .source-finder-link { padding-inline-start: 39px; }
+.field-plate-companion .source-finder-ring { width: 18px; }
+
+.sky-map-dialog {
+  width: min(1180px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 1px solid #3a4b66;
+  border-radius: 8px;
+  background: #0b1425;
+  color: var(--ink);
+}
+.sky-map-dialog::backdrop { background: rgb(4 8 16 / .82); }
+.sky-map-dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 6px clamp(8px, 2vw, 16px);
+}
+.sky-map-dialog-header h2 { margin: 0; color: inherit; font: 400 clamp(18px, 3vw, 27px)/1.2 var(--display); }
+.sky-map-dialog-header button {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid #415879;
+  border-radius: 5px;
+  background: var(--color-panel);
+  color: var(--sea);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.sky-map-dialog-header button:hover { background: var(--wash); }
+.sky-map-dialog-header button:focus-visible { outline: 2px solid var(--sea); outline-offset: 2px; }
+.sky-map-dialog img { display: block; width: 100%; height: auto; max-height: calc(100dvh - 130px); object-fit: contain; }
+.sky-map-dialog-download { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-inline: 16px; }
+:root:has(.sky-map-dialog[open]) { overflow: hidden; }
 
 #discoveries, #dashboard, .roman-home [data-view] { scroll-margin-top: 18px; }
 .discovery-header, .dashboard-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 20px; }

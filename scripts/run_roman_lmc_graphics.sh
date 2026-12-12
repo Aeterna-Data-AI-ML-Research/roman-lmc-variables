@@ -16,6 +16,7 @@ docker run --rm --init --platform linux/arm64 --name "roman-graphics-$run-$stage
   -e TMPDIR=/night -e MPLCONFIGDIR=/night/matplotlib -e PYTHONDONTWRITEBYTECODE=1 \
   -e PYTHONPATH=/opt/roman-graphics \
   -v "$PWD/src:/app/src:ro" -v "$PWD/config/roman-graphics-requirements.txt:/graphics-requirements:ro" \
+  -v "$PWD/docs/discoveries/variable-stars/wfi01-820/files/measurements.json:/wfi01-820-measurements.json:ro" \
   -v "$base/wheels:/wheels:ro" -v "$work:/night" -v "$result:/reported" \
   -v "$PWD/outputs:/archive:ro" -v "$PWD/data:/science:ro" \
   -v "$PWD/tmp/roman-lmc-discovery:/discovery-work:ro" \
