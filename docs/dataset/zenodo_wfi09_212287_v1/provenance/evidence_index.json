@@ -1,0 +1,310 @@
+[
+  {
+    "archive": "audit",
+    "path": "catalog_luminosity.json",
+    "sha256": "1d084b048083140ce8d4acb6fad1104125b2989631d3b2e2fb2fd58b935b01ac",
+    "bytes": 12581,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "audit",
+    "path": "field_control_summary.json",
+    "sha256": "9f3f60f8f2b5a2d154c332e1927ac1476b6154c6f4f5e3f345d2371c0f74c166",
+    "bytes": 19617,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "audit",
+    "path": "progress.sqlite3",
+    "sha256": "f87e214ea9bc4f544a2ebbeb5bcc166d5aa0e3a980975657593b44bee3e2ca71",
+    "bytes": 24576,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "calibration",
+    "path": "progress.sqlite3",
+    "sha256": "738e0a9795b0e0402cca47fab3b00b55d58ea57ca0686bfa795729cf7dd30ccd",
+    "bytes": 16384,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "calibration",
+    "path": "wfi08_calibration_holdout.csv",
+    "sha256": "7e447d014de4e323ca7b54970f8d8bb9f49d4890e430424d7cd8d45d86f0e24e",
+    "bytes": 413,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "calibration",
+    "path": "wfi08_calibration_results.json",
+    "sha256": "167065eef965b40eb1873aff9e910aea918cfcb1badf3f43b73c8747f3d3a77c",
+    "bytes": 48570,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "calibration",
+    "path": "wfi08_calibration_scene_geometry.csv",
+    "sha256": "6741a98633fbbfa22d528b99ffde7c7a1447fd2449037a50dc386f8b959c9d0c",
+    "bytes": 4008,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "calibration",
+    "path": "wfi08_calibration_stars.csv",
+    "sha256": "ae63dcd34c72e3500c21ecc4ef13ededb20e57660fb3b729a0a8221aff1fd87f",
+    "bytes": 3361,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "calibration",
+    "path": "wfi08_calibration_visits.csv",
+    "sha256": "a219ccef369bc50ce458f8123334b733e6dfc09ed24682d01c7e6431de781213",
+    "bytes": 38978,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "calibration",
+    "path": "wfi08_transfer_freeze.json",
+    "sha256": "e483e74b56b5594d2086d4b6432ca0a97346b0a6db6378fa5b5bf507b939e6a8",
+    "bytes": 9182,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "discovery",
+    "path": "wfi09-212287/files/card_WFI09_212287.png",
+    "sha256": "d4038a061c5c6cbf02d1eeefd2099dc3906c66904584af7e8f840b3719f42089",
+    "bytes": 900080,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "discovery",
+    "path": "wfi09-212287/files/finder.png",
+    "sha256": "87ba989a698d38f6c877c498972aca49160b29ffba99481074b48b9a399a9f03",
+    "bytes": 4568,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "discovery",
+    "path": "wfi09-212287/files/light_curves.csv",
+    "sha256": "71f00270dc3e6745e67465418e00e24eb7641f339f3e89befc89ddc553f238a9",
+    "bytes": 52250,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "discovery",
+    "path": "wfi09-212287/files/measurements.json",
+    "sha256": "fd4c2eb87dcf6fa2d1332de314cf9e0b6a029062671b583663e89e8248254b5d",
+    "bytes": 11829,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "followup",
+    "path": "develop_flux.npz",
+    "sha256": "7ea4feac1ef3e0000697684129b8ee12f71645ea9643c0ff06086b6baff49c15",
+    "bytes": 13142380,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "original",
+    "path": "holdout_acquisition.json",
+    "sha256": "ee77d6a000b976ec8cd81bd21147f62593babc1386348adfbf91629a99c7e7c1",
+    "bytes": 135988,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "original",
+    "path": "holdout_freeze.json",
+    "sha256": "90d5c0d9f89f15842e01788b1c192e0d8185644ef635095f20cd393c8015fee3",
+    "bytes": 358252,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "phase",
+    "path": "catalog_receipts/gaia_dr3_full.json",
+    "sha256": "5405a2c37ab536348d44167c1f550f6630856171de9af8e10cb7590aadad9a68",
+    "bytes": 7279,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "phase",
+    "path": "catalog_receipts/ogle_iv_ecl.json",
+    "sha256": "0eb1fac53bfec4e55726a6e0568a1ea774983325f008b647478a68d828ac4f93",
+    "bytes": 890,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "phase",
+    "path": "catalog_receipts/ogle_ocs-skvo.science.upjs.sk.json",
+    "sha256": "4d815b5eaf8797c02e6d52aca011e19188fcb5b53d8339bb18554521d44df177",
+    "bytes": 1241,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "phase",
+    "path": "catalog_receipts/vizier-212287.json",
+    "sha256": "172ab2dfd408ddda3636fba36ba2ae3f2b2c2558917cbf4f6225cc36bb3f1d4f",
+    "bytes": 25224,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "phase",
+    "path": "lead_catalogs.json",
+    "sha256": "ff3438416518c73609adad93e1aa4d7c3a2d44d0370be78151d98235cb499544",
+    "bytes": 44265,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "phase",
+    "path": "lead_independent_lightcurves.csv",
+    "sha256": "6ee624893c729ea56fdd5d64758bab87abaad066b946c69c7910e3220ce61cb2",
+    "bytes": 151494,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "phase",
+    "path": "lead_m_products.json",
+    "sha256": "679057162330b68cd79ded252089fbc5b07b8140bc61af40aed79aa97da47a92",
+    "bytes": 1465154,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "phase",
+    "path": "lead_q_apertures.json",
+    "sha256": "1eca98a2461ab3bf28fa54e5e76e9de0c0c9c9dd2fe348778c26f1bce03ea0b2",
+    "bytes": 32331,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "phase",
+    "path": "lead_q_products.json",
+    "sha256": "5cd71beafaa6a1bb1454d8c3d8ca668eb5556c803497981ebb5c310587f135eb",
+    "bytes": 46035,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "phase",
+    "path": "lead_q_retries.json",
+    "sha256": "0b0fe2c043744c927c6fe12da854a25683df798a4cd006a31ad8030d94ce676c",
+    "bytes": 68523,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "phase",
+    "path": "progress.sqlite3",
+    "sha256": "1e138dc9f73186113cc7251ea3e92d6611e6703ddae8d69d6a06f267752850d0",
+    "bytes": 53248,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "scene",
+    "path": "212287_scene_index.json",
+    "sha256": "17fe1f18a3e87ffd4e05ecd5dc4d521c3297cc2b76d3b03cf7a0e89116c285d9",
+    "bytes": 123863,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "scene",
+    "path": "212287_scenes.npz",
+    "sha256": "e9b3f25fc076636a536d06fed5b7c82c3dbeb4118a29b2d8ad54e9c0fda716e6",
+    "bytes": 77043,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "scene",
+    "path": "mode_diagnostics.json",
+    "sha256": "b54b0e046d22a3d00d755e358fb50c30c3f083b4de3d003afa6c646e7395c658",
+    "bytes": 16379,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "scene",
+    "path": "neighbor_leakage.csv",
+    "sha256": "3de4f653037cd4ee085f576bd60a1efed59b9abdfbf1356cad3857592d0d142b",
+    "bytes": 640,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "scene",
+    "path": "progress.sqlite3",
+    "sha256": "ef76be353b055bfa4e2cd921c33036b26a9a16708024656f69671748fee8ba0f",
+    "bytes": 16384,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "scene",
+    "path": "two_lead_results.json",
+    "sha256": "bcce14c42e42ad064416376507609576501ab5c8fcf645a618fb8491c24bf244",
+    "bytes": 13138,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "strict",
+    "path": "progress.sqlite3",
+    "sha256": "db2b2cc76932d1ae6977ff6dec94fefbc27f8f9683c8b61cc2bd32683505c24c",
+    "bytes": 16384,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "strict",
+    "path": "wfi08_mask_replay.csv",
+    "sha256": "c19ec5fc57044cef65dab1d077432dd0e91ed0c48d1dfd3b5bebcacdb5d91c2f",
+    "bytes": 19838,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "strict",
+    "path": "wfi08_transfer_freeze.json",
+    "sha256": "5e0c08fdd4123eb57994a50a72a0b4328bdbc20c433f5afc1653d052a5f7e36e",
+    "bytes": 7305,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "strict",
+    "path": "wfi08_transfer_results.json",
+    "sha256": "c962bf8e208d10e69978a27bcb0421f942b99f2c4a03362eeb1a8fda0e701b5b",
+    "bytes": 8177,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "strict",
+    "path": "wfi08_visit_photometry.csv",
+    "sha256": "7af20d80ab7eebc317378387b672be1c24439fb9dd781719b11c6111a64dacb9",
+    "bytes": 27479,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "wing",
+    "path": "progress.sqlite3",
+    "sha256": "446b63b0499a6c4e9e17be47063e001606660f793437eb646c09dc0e7bb25c72",
+    "bytes": 16384,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "wing",
+    "path": "wfi08_mask_replay.csv",
+    "sha256": "1c5247b6ddf7ae279814afcbc4e3854595afbb2ed2f73275f48471abe77f8071",
+    "bytes": 21703,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "wing",
+    "path": "wfi08_transfer_freeze.json",
+    "sha256": "9dbecdee33b250b9880c8bdac0dfd5510cbbd2f7c5d4ff7fa147af1a16c1fb42",
+    "bytes": 7445,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "wing",
+    "path": "wfi08_transfer_results.json",
+    "sha256": "07f21d0a7ea0ea17d070cfb60a42fdd547796134d138fb85bc258463c8593443",
+    "bytes": 20297,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "wing",
+    "path": "wfi08_visit_photometry.csv",
+    "sha256": "bfe64ea1ed906da94e381e6eb7de592a6c5c8ed3558e93ac6cf3db134533d800",
+    "bytes": 30778,
+    "fixity": "upstream_manifest"
+  }
+]

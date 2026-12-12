@@ -1,0 +1,93 @@
+{
+  "212287_primary": {
+    "period_hours": 10.067,
+    "target_source": 212287,
+    "target_phase_cycles": 0.1143045843106364,
+    "wfi09": {
+      "stars": 374,
+      "median_amplitude_percent": 0.06888036941076285,
+      "p95_amplitude_percent": 0.2945748255276875,
+      "median_noise_scaled_score": 0.8384926997576295,
+      "target_amplitude_percent": 3.0980550573269987,
+      "target_noise_scaled_score": 31.83620103329937,
+      "score_at_least_target": 3,
+      "amplitude_at_least_target": 3,
+      "mean_coherent_amplitude_percent": 0.07525662693129966,
+      "phase_resultant": 0.020060489938037086,
+      "twofold_phase_resultant": 0.10565162022712153,
+      "block_p_mean_coherent": 0.000244081034903588,
+      "block_p_phase_resultant": 0.9262875274591165,
+      "block_p_twofold_phase_resultant": 0.42348059555772516
+    },
+    "target_patch": {
+      "stars": 184,
+      "median_amplitude_percent": 0.06668210201156975,
+      "p95_amplitude_percent": 0.18467248639057912,
+      "median_noise_scaled_score": 0.7930589484457413,
+      "target_amplitude_percent": 3.0980550573269987,
+      "target_noise_scaled_score": 31.83620103329937,
+      "score_at_least_target": 3,
+      "amplitude_at_least_target": 3,
+      "mean_coherent_amplitude_percent": 0.15471432336517618,
+      "phase_resultant": 0.00859730605708182,
+      "twofold_phase_resultant": 0.052945054724135326,
+      "block_p_mean_coherent": 0.000244081034903588,
+      "block_p_phase_resultant": 0.9941420551623139,
+      "block_p_twofold_phase_resultant": 0.8677080790822553
+    },
+    "nearest_same_patch": {
+      "stars": 20,
+      "median_amplitude_percent": 0.0633403762630749,
+      "p95_amplitude_percent": 0.15230137788279635,
+      "median_noise_scaled_score": 0.7815896831631617,
+      "target_amplitude_percent": 3.0980550573269987,
+      "target_noise_scaled_score": 31.83620103329937,
+      "score_at_least_target": 0,
+      "amplitude_at_least_target": 0,
+      "mean_coherent_amplitude_percent": 0.012908107980508426,
+      "phase_resultant": 0.052086137806077175,
+      "twofold_phase_resultant": 0.09852427819609844,
+      "block_p_mean_coherent": 0.45081767146692703,
+      "block_p_phase_resultant": 0.9228703929704662,
+      "block_p_twofold_phase_resultant": 0.8718574566756163
+    },
+    "wfi09_excluding_known": {
+      "stars": 370,
+      "median_amplitude_percent": 0.06820244211197832,
+      "p95_amplitude_percent": 0.2645019032084897,
+      "median_noise_scaled_score": 0.8379175724540912,
+      "target_amplitude_percent": 3.0980550573269987,
+      "target_noise_scaled_score": 31.83620103329937,
+      "score_at_least_target": 0,
+      "amplitude_at_least_target": 0,
+      "mean_coherent_amplitude_percent": 0.002444511057506391,
+      "phase_resultant": 0.02342084845389014,
+      "twofold_phase_resultant": 0.10649957682265611,
+      "block_p_mean_coherent": 0.9162802050280693,
+      "block_p_phase_resultant": 0.8989504515499146,
+      "block_p_twofold_phase_resultant": 0.418843055894557
+    },
+    "target_patch_excluding_known": {
+      "stars": 180,
+      "median_amplitude_percent": 0.06540042784584743,
+      "p95_amplitude_percent": 0.1751400299022136,
+      "median_noise_scaled_score": 0.7764711557705976,
+      "target_amplitude_percent": 3.0980550573269987,
+      "target_noise_scaled_score": 31.83620103329937,
+      "score_at_least_target": 0,
+      "amplitude_at_least_target": 0,
+      "mean_coherent_amplitude_percent": 0.0028731425239186294,
+      "phase_resultant": 0.021265091517802037,
+      "twofold_phase_resultant": 0.05216227429057485,
+      "block_p_mean_coherent": 0.9133512326092262,
+      "block_p_phase_resultant": 0.9563094947522578,
+      "block_p_twofold_phase_resultant": 0.8742982670246522
+    },
+    "target_patch_name": "wfi09-development",
+    "score_at_least_target_source_ids": [
+      216152,
+      221094,
+      223189
+    ]
+  }
+}

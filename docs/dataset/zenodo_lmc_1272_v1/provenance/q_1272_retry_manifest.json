@@ -1,0 +1,163 @@
+{
+  "F062": {
+    "visit": "0100601002001002004",
+    "detector": "WFI12",
+    "filter": "F062",
+    "product": "r0100601002001002004_0001_wfi12_f062_cal.asdf",
+    "uri": "r0100601002001002004_0001_wfi12_f062/r0100601002001002004_0001_wfi12_f062_cal.asdf",
+    "margin_px": 1674.461204870563,
+    "nominal_margin_arcsec": 161.21954697744192,
+    "header_sha256": "8e76296941286196f6f5111a6b68910fe1d7082c3261eb75198144672f249faa",
+    "parent_sha256": "35dc772095c41e6e00596ab6a0e68ea6996b1cfeaf5275a6199ff94a908153ea",
+    "cloud_object": "roman-hlpp-arch-stor-l2-ops.s3.us-east-1.amazonaws.com/science_wfi_level_2/r0100601002001002004_0001_wfi12_f062_cal.asdf",
+    "status": "verified",
+    "bounds": [
+      1752,
+      1559
+    ],
+    "utc": "2026-11-10T02:09:25.419000+00:00",
+    "pixelarea_steradians": 2.631280067964814e-13,
+    "conversion_megajanskys": 0.5000011920928955,
+    "conversion_uncertainty": 0.02555430494248867,
+    "pipeline_version": "1.2.0",
+    "cutout_sha256": "30517c6449eca90052e3bb72110de67668f309ffdbf9856c0049a31768b7d00e"
+  },
+  "F087": {
+    "visit": "0100601002001008017",
+    "detector": "WFI06",
+    "filter": "F087",
+    "product": "r0100601002001008017_0001_wfi06_f087_cal.asdf",
+    "uri": "r0100601002001008017_0001_wfi06_f087/r0100601002001008017_0001_wfi06_f087_cal.asdf",
+    "margin_px": 1678.4487370263187,
+    "nominal_margin_arcsec": 161.61120899855064,
+    "header_sha256": "6b23d15da98d71fb4f2d7aca0252d305a94471fc6d8523292959d250dbfcec37",
+    "parent_sha256": "85a88d764e5f6a0cc22fd7f35b6cc1f2e2c420b83530ab8c636af87427d1d7f9",
+    "cloud_object": "roman-hlpp-arch-stor-l2-ops.s3.us-east-1.amazonaws.com/science_wfi_level_2/r0100601002001008017_0001_wfi06_f087_cal.asdf",
+    "status": "verified",
+    "bounds": [
+      1746,
+      2289
+    ],
+    "utc": "2026-11-10T11:19:36.937000+00:00",
+    "pixelarea_steradians": 2.6329532629675023e-13,
+    "conversion_megajanskys": 0.5831096768379211,
+    "conversion_uncertainty": 0.03241301327943802,
+    "pipeline_version": "1.2.0",
+    "cutout_sha256": "2efce55ec2ff695c5dcdac4852018207a98ab759d736e226f55d61c3846ae00e"
+  },
+  "F106": {
+    "visit": "0100601002001003017",
+    "detector": "WFI06",
+    "filter": "F106",
+    "product": "r0100601002001003017_0001_wfi06_f106_cal.asdf",
+    "uri": "r0100601002001003017_0001_wfi06_f106/r0100601002001003017_0001_wfi06_f106_cal.asdf",
+    "margin_px": 1678.494937220245,
+    "nominal_margin_arcsec": 161.61120899855064,
+    "header_sha256": "a36d0d2f79431693b946c50338f4650f04455d34fd33d507608ac398111c3868",
+    "parent_sha256": "21ae9c7c2c6a9160388778d9672a52af436f674481ed07db7353c6826b4a7a10",
+    "cloud_object": "roman-hlpp-arch-stor-l2-ops.s3.us-east-1.amazonaws.com/science_wfi_level_2/r0100601002001003017_0001_wfi06_f106_cal.asdf",
+    "status": "verified",
+    "bounds": [
+      1747,
+      2289
+    ],
+    "utc": "2026-11-10T04:03:25.293000+00:00",
+    "pixelarea_steradians": 2.6329532629675023e-13,
+    "conversion_megajanskys": 0.537733256816864,
+    "conversion_uncertainty": 0.030263472348451614,
+    "pipeline_version": "1.2.0",
+    "cutout_sha256": "e8e5bab3f7a13d58463c8f74841c64f994f8d67a98c3a91913d48d90ea4720dd"
+  },
+  "F129": {
+    "visit": "0100601002001004017",
+    "detector": "WFI06",
+    "filter": "F129",
+    "product": "r0100601002001004017_0001_wfi06_f129_cal.asdf",
+    "uri": "r0100601002001004017_0001_wfi06_f129/r0100601002001004017_0001_wfi06_f129_cal.asdf",
+    "margin_px": 1678.5696445258363,
+    "nominal_margin_arcsec": 161.611771652782,
+    "header_sha256": "60ab8ae052c2eae7aed42765b1ef9ad8170a528ed1d30c5c075e7ee94a596700",
+    "parent_sha256": "d5fed0a7da7b32e9604895247b2a37796805d16ce24ee36e2b4996bc57456e7a",
+    "cloud_object": "roman-hlpp-arch-stor-l2-ops.s3.us-east-1.amazonaws.com/science_wfi_level_2/r0100601002001004017_0001_wfi06_f129_cal.asdf",
+    "status": "verified",
+    "bounds": [
+      1747,
+      2288
+    ],
+    "utc": "2026-11-10T05:33:17.674000+00:00",
+    "pixelarea_steradians": 2.6329532629675023e-13,
+    "conversion_megajanskys": 0.5241417288780212,
+    "conversion_uncertainty": 0.030291220173239708,
+    "pipeline_version": "1.2.0",
+    "cutout_sha256": "68e2e66e0ef5020d1aa866e7ed41c5fe0e02ce5684473d2d25f88726cb11ec92"
+  },
+  "F146": {
+    "visit": "0100601002001007017",
+    "detector": "WFI06",
+    "filter": "F146",
+    "product": "r0100601002001007017_0001_wfi06_f146_cal.asdf",
+    "uri": "r0100601002001007017_0001_wfi06_f146/r0100601002001007017_0001_wfi06_f146_cal.asdf",
+    "margin_px": 1678.5728655553548,
+    "nominal_margin_arcsec": 161.61120899855064,
+    "header_sha256": "2250fa022e5100b8ab6c03be88ccfa4f30f5ec232f9b01dd2ac75c692298290d",
+    "parent_sha256": "a3c21fd38f8fa48bc9fb62b6c4a718272ef58c6477dac6ee8d8da0d8dc002bb6",
+    "cloud_object": "roman-hlpp-arch-stor-l2-ops.s3.us-east-1.amazonaws.com/science_wfi_level_2/r0100601002001007017_0001_wfi06_f146_cal.asdf",
+    "status": "verified",
+    "bounds": [
+      1747,
+      2288
+    ],
+    "utc": "2026-11-10T09:54:40.767000+00:00",
+    "pixelarea_steradians": 2.6329532629675023e-13,
+    "conversion_megajanskys": 0.16898711025714874,
+    "conversion_uncertainty": 0.010497108101844788,
+    "pipeline_version": "1.2.0",
+    "cutout_sha256": "75d31384fbb94466e681ad4b716ae3e230b9f73e75358c0a3baa3f59126838f8"
+  },
+  "F158": {
+    "visit": "0100601001001005036",
+    "detector": "WFI09",
+    "filter": "F158",
+    "product": "r0100601001001005036_0001_wfi09_f158_cal.asdf",
+    "uri": "r0100601001001005036_0001_wfi09_f158/r0100601001001005036_0001_wfi09_f158_cal.asdf",
+    "margin_px": 1547.6094597986862,
+    "nominal_margin_arcsec": 180.9979104256853,
+    "header_sha256": "43c458e83a2f08cc22c4c5f5f7915a96fca6ccee97cf35bc01eba0c4d0655f77",
+    "parent_sha256": "9ba65b7e2fc225f31d9c40dc92dc6c40877d6fcdaa1bc3bb6c1768adc2f8f093",
+    "cloud_object": "roman-hlpp-arch-stor-l2-ops.s3.us-east-1.amazonaws.com/science_wfi_level_2/r0100601001001005036_0001_wfi09_f158_cal.asdf",
+    "status": "verified",
+    "bounds": [
+      2082,
+      1432
+    ],
+    "utc": "2026-11-09T19:26:42.850000+00:00",
+    "pixelarea_steradians": 2.6410739372394187e-13,
+    "conversion_megajanskys": 0.5449776649475098,
+    "conversion_uncertainty": 0.03478601947426796,
+    "pipeline_version": "1.2.0",
+    "cutout_sha256": "0be86d8509d2cc727e8998c2a742665c9e3e2eba50b6eb2e2513f00fe453bae9"
+  },
+  "F184": {
+    "visit": "0100601002001006010",
+    "detector": "WFI01",
+    "filter": "F184",
+    "product": "r0100601002001006010_0001_wfi01_f184_cal.asdf",
+    "uri": "r0100601002001006010_0001_wfi01_f184/r0100601002001006010_0001_wfi01_f184_cal.asdf",
+    "margin_px": 1398.5299248414299,
+    "nominal_margin_arcsec": 151.05797882690035,
+    "header_sha256": "1ac6b9bd5246a0a8bb142a9c97068691bbe233815affdc10a40f9acf84f7fed2",
+    "parent_sha256": "ceee2e829af37136b96f63e89576abee1fa7a5fc3c265cdd2f6eb48fb10932e7",
+    "cloud_object": "roman-hlpp-arch-stor-l2-ops.s3.us-east-1.amazonaws.com/science_wfi_level_2/r0100601002001006010_0001_wfi01_f184_cal.asdf",
+    "status": "verified",
+    "bounds": [
+      1730,
+      1283
+    ],
+    "utc": "2026-11-10T08:14:41.592000+00:00",
+    "pixelarea_steradians": 2.802227579753319e-13,
+    "conversion_megajanskys": 1.003968596458435,
+    "conversion_uncertainty": 0.06010407209396362,
+    "pipeline_version": "1.2.0",
+    "cutout_sha256": "85bbc87021dbf99502db8bc5f78af613da7a779a319af6492151015bd1c2ca53"
+  }
+}

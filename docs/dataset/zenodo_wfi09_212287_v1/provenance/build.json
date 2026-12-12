@@ -1,0 +1,47 @@
+{
+  "source": "WFI09-212287",
+  "ra_deg": 80.27708535783702,
+  "dec_deg": -69.23790119389882,
+  "frame": "ICRS",
+  "version": "1.0.0",
+  "archive_paths": {
+    "audit": "outputs/roman-lmc-two-leads/20261211T072713Z",
+    "calibration": "outputs/roman-lmc-two-leads/20261211T130820Z",
+    "discovery": "docs/discoveries/variable-stars",
+    "followup": "outputs/roman-lmc-followup/20261211T052729Z",
+    "original": "outputs/roman-lmc-holdout/20261211T044638Z",
+    "phase": "outputs/roman-lmc-phase/20261211T054459Z",
+    "scene": "outputs/roman-lmc-two-leads/20261211T065959Z",
+    "strict": "outputs/roman-lmc-two-leads/20261211T124305Z",
+    "wing": "outputs/roman-lmc-two-leads/20261211T125248Z"
+  },
+  "ledger_run_ids": {
+    "phase": [
+      1,
+      4,
+      5,
+      6
+    ],
+    "scene": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "audit": [
+      2,
+      3
+    ],
+    "strict": [
+      1
+    ],
+    "wing": [
+      1
+    ],
+    "calibration": [
+      1
+    ]
+  },
+  "archive_analysis_image": "sha256:e30b983ce15858ae8408e6eb3e730d16e1580c4f93fb8809b864e65acc5ec502",
+  "release_build_image": "sha256:9665fba5e966ddf97c20b23ab5e60f09f3c680f648aabf1b05d49bc8ec462d0c"
+}

@@ -1,0 +1,36 @@
+{
+  "title": "Roman WFI09-212287 — LMC commissioning light curves, multiband photometry, and validation data",
+  "upload_type": "dataset",
+  "version": "1.0.0",
+  "language": "eng",
+  "description": "Source-specific Roman WFI commissioning release for WFI09-212287. Includes Dataset M (PID 1018) F146 light curves, Dataset Q (PID 1006) band assessments, native-pixel provenance, archived validation and catalog evidence, and offline reproduction scripts.",
+  "creators": [
+    {
+      "name": "Zavdi, Moran",
+      "affiliation": "Independent Researcher, Tel Aviv, Israel",
+      "orcid": "0009-0006-0494-9741"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": [
+    "WFI09-212287",
+    "Roman Space Telescope",
+    "Large Magellanic Cloud",
+    "variable stars",
+    "photometry",
+    "time series analysis"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://aeterna-data-ai-ml-research.github.io/roman-lmc-variables/site/discoveries/wfi09-212287/",
+      "scheme": "url",
+      "relation": "isSupplementTo"
+    },
+    {
+      "identifier": "https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets",
+      "scheme": "url",
+      "relation": "isDerivedFrom"
+    }
+  ]
+}

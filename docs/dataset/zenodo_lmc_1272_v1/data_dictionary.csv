@@ -1,0 +1,101 @@
+table,column,unit,description
+cutouts/manifest.csv,visit,text,Roman visit identifier. Read as a string to preserve initial zeroes.
+cutouts/manifest.csv,product,text,Archived parent Roman Level 2 product filename.
+cutouts/manifest.csv,program_id,text,Roman commissioning program identifier.
+cutouts/manifest.csv,detector,text,Roman WFI detector identifier.
+cutouts/manifest.csv,filter,text,Roman WFI filter identifier.
+cutouts/manifest.csv,utc,UTC ISO 8601,Archived exposure start timestamp or Q timestamp as recorded by the acquisition.
+cutouts/manifest.csv,cohort,text,Acquisition cohort defined in the README.
+cutouts/manifest.csv,format,text,Native file representation. npz_row indexes an array in the named NPZ.
+cutouts/manifest.csv,width_px,pixel,Cutout width.
+cutouts/manifest.csv,height_px,pixel,Cutout height.
+cutouts/manifest.csv,bundle_path,text,Path within the full release.
+cutouts/manifest.csv,row_index,dimensionless,"Zero-based native array row index, shared by data, err, dq, origins and visit."
+cutouts/manifest.csv,sha256,text,SHA-256 of the packaged file.
+cutouts/manifest.csv,parent_cloud,text,Archived cloud host and object path for the parent product.
+cutouts/manifest.csv,parent_etag,text,Archived parent HTTP entity tag.
+cutouts/manifest.csv,source_pack_sha256,text,SHA-256 of the upstream multi-source pack from which the target was extracted.
+cutouts/manifest.csv,header_sha256,text,SHA-256 of the original ASDF header byte prefix.
+data/derived/centroid_extrema.csv,visit,text,Roman visit identifier. Read as a string to preserve initial zeroes.
+data/derived/centroid_extrema.csv,block,text,Observation block identifier.
+data/derived/centroid_extrema.csv,group,text,Flux-extrema group or comparison-star calibration partition.
+data/derived/centroid_extrema.csv,flux,relative scene rate,Archived gain-aligned scene flux.
+data/derived/centroid_extrema.csv,dx,reference pixel,Fitted target X displacement.
+data/derived/centroid_extrema.csv,dy,reference pixel,Fitted target Y displacement.
+data/derived/centroid_extrema.csv,neighbor_dx,reference pixel,Fitted neighbor X displacement.
+data/derived/centroid_extrema.csv,neighbor_dy,reference pixel,Fitted neighbor Y displacement.
+data/derived/centroid_extrema.csv,target_fit,boolean,The target centroid solution passed the archived fit check.
+data/derived/centroid_extrema.csv,neighbor_fit,boolean,The neighbor centroid solution passed the archived fit check.
+data/derived/centroid_extrema.csv,chi2_gain,dimensionless,Chi-square decrease from allowing the target centroid to move.
+data/multiband/bands.csv,filter,text,Roman WFI filter identifier.
+data/multiband/bands.csv,product,text,Archived parent Roman Level 2 product filename.
+data/multiband/bands.csv,detector,text,Roman WFI detector identifier.
+data/multiband/bands.csv,utc,UTC ISO 8601,Archived exposure start timestamp or Q timestamp as recorded by the acquisition.
+data/multiband/bands.csv,status,text,"Archived acquisition, photometry, or execution status."
+data/multiband/bands.csv,reason,text,Archived explanation of the status.
+data/multiband/bands.csv,flux_microjy,uJy,"Recorded F-nu estimate, including a sub-threshold estimate where available."
+data/multiband/bands.csv,error_microjy,uJy,Paired one-sigma flux uncertainty.
+data/multiband/bands.csv,ab_mag,mag (AB),AB-system apparent magnitude.
+data/multiband/bands.csv,ab_mag_error,mag (AB),Paired magnitude uncertainty.
+data/multiband/bands.csv,ab_mag_error_origin,text,Archived uncertainty or propagation through AB magnitude from the same flux error.
+data/multiband/bands.csv,upper_3sigma_microjy,uJy,Archived three-sigma upper limit.
+data/multiband/bands.csv,flagged_core_pixels,count,Native nonzero-DQ pixels in the recorded target core.
+data/multiband/exposures.csv,ab_mag,mag (AB),AB-system apparent magnitude.
+data/multiband/exposures.csv,ab_mag_error,mag (AB),Paired magnitude uncertainty.
+data/multiband/exposures.csv,contamination,DN/s,Modeled neighbor contribution to the aperture rate.
+data/multiband/exposures.csv,core_calibrators,count,Comparison stars available to the core error estimate.
+data/multiband/exposures.csv,core_floor_microjy,uJy,PSF-core systematic uncertainty contribution.
+data/multiband/exposures.csv,core_inflation,dimensionless,Error inflation factor from core checks.
+data/multiband/exposures.csv,dither,text,Dataset Q alternate-pointing label.
+data/multiband/exposures.csv,error_microjy,uJy,Paired one-sigma flux uncertainty.
+data/multiband/exposures.csv,filter,text,Roman WFI filter identifier.
+data/multiband/exposures.csv,flux_microjy,uJy,"Recorded F-nu estimate, including a sub-threshold estimate where available."
+data/multiband/exposures.csv,formal,DN/s,Propagated formal aperture rate uncertainty.
+data/multiband/exposures.csv,full_scene_chi2,dimensionless,Archived full-scene fit statistic.
+data/multiband/exposures.csv,heldout_core_floor_fraction,dimensionless,Fractional PSF-core systematic floor from held-out stars.
+data/multiband/exposures.csv,product,text,Archived parent Roman Level 2 product filename.
+data/multiband/exposures.csv,psf_split_microjy,uJy,Flux difference attributable to independent PSF training splits.
+data/multiband/exposures.csv,rate,DN/s,Weighted native aperture rate.
+data/multiband/exposures.csv,reason,text,Archived explanation of the status.
+data/multiband/exposures.csv,shift,pixel,JSON-style pair of fitted native-pixel X and Y shifts.
+data/multiband/exposures.csv,status,text,"Archived acquisition, photometry, or execution status."
+data/multiband/exposures.csv,throughput,dimensionless,Estimated aperture throughput.
+data/multiband/exposures.csv,upper_3sigma_microjy,uJy,Archived three-sigma upper limit.
+data/multiband/exposures.csv,utc,UTC ISO 8601,Archived exposure start timestamp or Q timestamp as recorded by the acquisition.
+data/multiband/exposures.csv,ab_mag_error_origin,text,Archived uncertainty or propagation through AB magnitude from the same flux error.
+data/timeseries/neighbor_1252.csv,visit,text,Roman visit identifier. Read as a string to preserve initial zeroes.
+data/timeseries/neighbor_1252.csv,block,text,Observation block identifier.
+data/timeseries/neighbor_1252.csv,source_id,text,Internal Roman scene component identifier.
+data/timeseries/neighbor_1252.csv,sample,text,Original discovery or targeted holdout sample designation.
+data/timeseries/neighbor_1252.csv,model,text,Native-pixel fit variant.
+data/timeseries/neighbor_1252.csv,flux,relative scene rate,Archived gain-aligned scene flux.
+data/timeseries/neighbor_1252.csv,effective_error,relative scene rate,Archived effective scene flux uncertainty.
+data/timeseries/neighbor_1252.csv,reduced_chi2,dimensionless,Fit chi-square per degree of freedom.
+data/timeseries/neighbor_1252.csv,heldout_pixel_mse,dimensionless,Mean squared error of the standardized held-out pixel residuals.
+data/timeseries/neighbor_1252.csv,core_dq,dimensionless,Roman native data-quality bitfield in the fitted core.
+data/timeseries/neighbor_1252.csv,usable,boolean,Fit is usable under the archived scene rule.
+data/timeseries/neighbor_1252.csv,start_utc,UTC ISO 8601,Roman calibrated exposure start.
+data/timeseries/neighbor_1252.csv,mjd_start_utc,day (MJD UTC),Calibrated exposure start as Modified Julian Date.
+data/timeseries/neighbor_1252.csv,exposure_seconds,s,Effective exposure length.
+data/timeseries/neighbor_1252.csv,product,text,Archived parent Roman Level 2 product filename.
+data/timeseries/target.csv,visit,text,Roman visit identifier. Read as a string to preserve initial zeroes.
+data/timeseries/target.csv,block,text,Observation block identifier.
+data/timeseries/target.csv,source_id,text,Internal Roman scene component identifier.
+data/timeseries/target.csv,sample,text,Original discovery or targeted holdout sample designation.
+data/timeseries/target.csv,model,text,Native-pixel fit variant.
+data/timeseries/target.csv,flux,relative scene rate,Archived gain-aligned scene flux.
+data/timeseries/target.csv,effective_error,relative scene rate,Archived effective scene flux uncertainty.
+data/timeseries/target.csv,reduced_chi2,dimensionless,Fit chi-square per degree of freedom.
+data/timeseries/target.csv,heldout_pixel_mse,dimensionless,Mean squared error of the standardized held-out pixel residuals.
+data/timeseries/target.csv,core_dq,dimensionless,Roman native data-quality bitfield in the fitted core.
+data/timeseries/target.csv,usable,boolean,Fit is usable under the archived scene rule.
+data/timeseries/target.csv,start_utc,UTC ISO 8601,Roman calibrated exposure start.
+data/timeseries/target.csv,mjd_start_utc,day (MJD UTC),Calibrated exposure start as Modified Julian Date.
+data/timeseries/target.csv,exposure_seconds,s,Effective exposure length.
+data/timeseries/target.csv,product,text,Archived parent Roman Level 2 product filename.
+provenance/sqlite_runs.csv,id,text,Original SQLite run identifier within the archive.
+provenance/sqlite_runs.csv,job,text,Original SQLite job name.
+provenance/sqlite_runs.csv,status,text,"Archived acquisition, photometry, or execution status."
+provenance/sqlite_runs.csv,started_at,UTC ISO 8601,Original SQLite run start.
+provenance/sqlite_runs.csv,finished_at,UTC ISO 8601,Original SQLite run finish.
+provenance/sqlite_runs.csv,archive,text,Original archive key used alongside the SQLite ID.

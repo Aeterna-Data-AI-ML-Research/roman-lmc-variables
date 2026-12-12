@@ -1,0 +1,277 @@
+{
+  "gaia": {
+    "source_id": "4658273975407332480",
+    "ra": "80.20726412286035",
+    "dec": "-69.21614312579469",
+    "parallax": "",
+    "parallax_error": "",
+    "pmra": "",
+    "pmdec": "",
+    "pmra_error": "",
+    "pmdec_error": "",
+    "bp_rp": "",
+    "ruwe": "",
+    "phot_g_mean_mag": "20.357355",
+    "phot_variable_flag": "NOT_AVAILABLE",
+    "vari_summary_id": "",
+    "separation_arcsec": 0.022802290827927636
+  },
+  "vmc": {
+    "table": "II/375/vmc_dr6",
+    "separation_arcsec": 0.036590793127081286,
+    "fields": {
+      "_r": "0.037",
+      "_RAJ2000": "080.20725374",
+      "_DEJ2000": "-69.21613902",
+      "SrcID": "558385872747",
+      "RAJ2000": "080.207254",
+      "DEJ2000": "-69.216139",
+      "Name": "vmc J052049.74-691258.10",
+      "CuID": "450871",
+      "FrID": "558345748553",
+      "GLON": "279.885981",
+      "GLAT": "-33.225780",
+      "priOrSec": "           0",
+      "Y-Jpnt": "       ",
+      "e_Y-Jpnt": "        ",
+      "J-Kspnt": "       ",
+      "e_J-Kspnt": "         ",
+      "Y-Jext": "       ",
+      "e_Y-Jext": "        ",
+      "J-Ksext": "       ",
+      "e_J-Ksext": "         ",
+      "Clst": "  0.6305",
+      "Cl": " 1",
+      "pStar": " 0.050000",
+      "pGal": " 0.900000",
+      "pNoise": " 0.050000",
+      "KsMJD": "              ",
+      "Kspmag": "       ",
+      "e_Kspmag": "            ",
+      "Ksap3": "       ",
+      "e_Ksap3": "         ",
+      "Ksap4": "       ",
+      "e_Ksap4": "          ",
+      "Ksap6": "       ",
+      "e_Ksap6": "            ",
+      "Ksapc3": "       ",
+      "Ksapc4": "       ",
+      "Ksapc6": "       ",
+      "Ksrms": "        ",
+      "Ksell": "       ",
+      "KsPA": "     ",
+      "Kserrb": "  ",
+      "Ksavg": "       ",
+      "KsCl": "  ",
+      "KsClst": "       ",
+      "Ksperrb": "        ",
+      "Ksseq": "       ",
+      "JMJD": "              ",
+      "Jpmag": "       ",
+      "e_Jpmag": "            ",
+      "Jap3": "       ",
+      "e_Jap3": "         ",
+      "Jap4": "       ",
+      "e_Jap4": "           ",
+      "Jap6": "       ",
+      "e_Jap6": "            ",
+      "Japc3": "       ",
+      "Japc4": "       ",
+      "Japc6": "       ",
+      "Jrms": "        ",
+      "Jell": "       ",
+      "JPA": "     ",
+      "Jerrb": "  ",
+      "Javg": "       ",
+      "JCl": "  ",
+      "JClst": "       ",
+      "Jperrb": "        ",
+      "Jseq": "       ",
+      "Jxi": "         ",
+      "Jeta": "         ",
+      "YMJD": "56277.22263743",
+      "Ypmag": "20.0260",
+      "e_Ypmag": "     0.2546",
+      "Yap3": "20.5842",
+      "e_Yap3": "  0.3326",
+      "Yap4": "20.3594",
+      "e_Yap4": "     0.3415",
+      "Yap6": "19.5978",
+      "e_Yap6": "     0.2978",
+      "Yapc3": "20.9464",
+      "Yapc4": "20.5793",
+      "Yapc6": "19.6773",
+      "Yrms": "  0.9698",
+      "Yell": " 0.2602",
+      "YPA": " 87.2",
+      "Yerrb": " 0",
+      "Yavg": "101.345",
+      "YCl": " 1",
+      "YClst": "  0.630",
+      "Yperrb": "        ",
+      "Yseq": " 421053",
+      "Yxi": " 0.000000",
+      "Yeta": " 0.000000",
+      "Var": "0",
+      "Prim": "1"
+    }
+  },
+  "roman": {
+    "F129": {
+      "ab_mag": 20.793718993690952,
+      "ab_error": 0.35256019689710527
+    },
+    "F213": {
+      "ab_mag": 21.146888292188944,
+      "ab_error": 0.24929091291704586
+    }
+  },
+  "absolute_G_before_extinction_at_lmc": 1.880354999999998,
+  "plr_checks": [
+    {
+      "period_hours": 2.641,
+      "relation": "fundamental",
+      "bands": {
+        "G": {
+          "expected_at_lmc_unextincted": 19.882375335017766,
+          "reference_scatter": 0.21,
+          "observed": 20.357355,
+          "observed_minus_predicted": {
+            "A_V=0.0": 0.4749796649822322,
+            "A_V=0.5": 0.045349664982232196,
+            "A_V=1.0": -0.3842803350177678
+          }
+        },
+        "J": {
+          "expected_at_lmc_unextincted": 19.33561465888059,
+          "reference_scatter": 0.188,
+          "observed": 19.843718993690953,
+          "observed_minus_predicted": {
+            "A_V=0.0": 0.508104334810362,
+            "A_V=0.5": 0.36093433481036197,
+            "A_V=1.0": 0.213764334810362
+          }
+        },
+        "Ks": {
+          "expected_at_lmc_unextincted": 19.203830329194403,
+          "reference_scatter": 0.183,
+          "observed": 19.327888292188945,
+          "observed_minus_predicted": {
+            "A_V=0.0": 0.12405796299454153,
+            "A_V=0.5": 0.06486796299454153,
+            "A_V=1.0": 0.005677962994541527
+          }
+        }
+      }
+    },
+    {
+      "period_hours": 2.641,
+      "relation": "population_overtone",
+      "bands": {
+        "G": {
+          "expected_at_lmc_unextincted": 19.054173952953718,
+          "reference_scatter": 0.263,
+          "observed": 20.357355,
+          "observed_minus_predicted": {
+            "A_V=0.0": 1.3031810470462801,
+            "A_V=0.5": 0.8735510470462802,
+            "A_V=1.0": 0.4439210470462801
+          }
+        },
+        "J": {
+          "expected_at_lmc_unextincted": 18.562015608832077,
+          "reference_scatter": 0.223,
+          "observed": 19.843718993690953,
+          "observed_minus_predicted": {
+            "A_V=0.0": 1.2817033848588757,
+            "A_V=0.5": 1.1345333848588757,
+            "A_V=1.0": 0.9873633848588756
+          }
+        },
+        "Ks": {
+          "expected_at_lmc_unextincted": 18.39664208799092,
+          "reference_scatter": 0.209,
+          "observed": 19.327888292188945,
+          "observed_minus_predicted": {
+            "A_V=0.0": 0.9312462041980254,
+            "A_V=0.5": 0.8720562041980254,
+            "A_V=1.0": 0.8128662041980254
+          }
+        }
+      }
+    },
+    {
+      "period_hours": 2.31,
+      "relation": "fundamental",
+      "bands": {
+        "G": {
+          "expected_at_lmc_unextincted": 20.0595779507639,
+          "reference_scatter": 0.21,
+          "observed": 20.357355,
+          "observed_minus_predicted": {
+            "A_V=0.0": 0.2977770492360996,
+            "A_V=0.5": -0.1318529507639004,
+            "A_V=1.0": -0.5614829507639004
+          }
+        },
+        "J": {
+          "expected_at_lmc_unextincted": 19.52927554185881,
+          "reference_scatter": 0.188,
+          "observed": 19.843718993690953,
+          "observed_minus_predicted": {
+            "A_V=0.0": 0.31444345183214395,
+            "A_V=0.5": 0.16727345183214395,
+            "A_V=1.0": 0.02010345183214396
+          }
+        },
+        "Ks": {
+          "expected_at_lmc_unextincted": 19.40138769240071,
+          "reference_scatter": 0.183,
+          "observed": 19.327888292188945,
+          "observed_minus_predicted": {
+            "A_V=0.0": -0.07349940021176593,
+            "A_V=0.5": -0.13268940021176592,
+            "A_V=1.0": -0.19187940021176592
+          }
+        }
+      }
+    },
+    {
+      "period_hours": 2.31,
+      "relation": "population_overtone",
+      "bands": {
+        "G": {
+          "expected_at_lmc_unextincted": 19.16868394652252,
+          "reference_scatter": 0.263,
+          "observed": 20.357355,
+          "observed_minus_predicted": {
+            "A_V=0.0": 1.1886710534774778,
+            "A_V=0.5": 0.7590410534774779,
+            "A_V=1.0": 0.3294110534774778
+          }
+        },
+        "J": {
+          "expected_at_lmc_unextincted": 18.6809454904208,
+          "reference_scatter": 0.223,
+          "observed": 19.843718993690953,
+          "observed_minus_predicted": {
+            "A_V=0.0": 1.1627735032701523,
+            "A_V=0.5": 1.0156035032701523,
+            "A_V=1.0": 0.8684335032701522
+          }
+        },
+        "Ks": {
+          "expected_at_lmc_unextincted": 18.53848559957767,
+          "reference_scatter": 0.209,
+          "observed": 19.327888292188945,
+          "observed_minus_predicted": {
+            "A_V=0.0": 0.7894026926112758,
+            "A_V=0.5": 0.7302126926112759,
+            "A_V=1.0": 0.6710226926112758
+          }
+        }
+      }
+    }
+  ],
+  "assumed_lmc_distance_modulus": 18.477
+}

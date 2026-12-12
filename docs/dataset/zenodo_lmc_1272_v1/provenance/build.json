@@ -1,0 +1,36 @@
+{
+  "source": "LMC-1272",
+  "ra_deg": 80.08874886378563,
+  "dec_deg": -69.21384381868442,
+  "frame": "ICRS",
+  "version": "1.0.0",
+  "archive_paths": {
+    "aperture1272": "outputs/roman-lmc-discovery/offline-refinement",
+    "audit1272": "outputs/roman-audit-followup/source1272",
+    "deposit": "tmp/roman-1272-release/dataset",
+    "deposit-run": "outputs/roman-1272-release",
+    "discovery": "docs/discoveries/variable-stars",
+    "q1272": "outputs/roman-lmc-discovery"
+  },
+  "ledger_run_ids": {
+    "deposit-run": [
+      1,
+      2,
+      3
+    ],
+    "audit1272": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "aperture1272": [
+      2,
+      6
+    ]
+  },
+  "archive_analysis_image": "sha256:e30b983ce15858ae8408e6eb3e730d16e1580c4f93fb8809b864e65acc5ec502",
+  "release_build_image": "sha256:9665fba5e966ddf97c20b23ab5e60f09f3c680f648aabf1b05d49bc8ec462d0c"
+}

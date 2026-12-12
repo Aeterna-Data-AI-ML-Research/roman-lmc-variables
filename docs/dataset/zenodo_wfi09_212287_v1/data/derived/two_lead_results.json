@@ -1,0 +1,235 @@
+{
+  "late_visits": 491,
+  "late_span_hours": 21.20569777777778,
+  "aliases": [
+    {
+      "frequency": 0.09933394433945508,
+      "period_hours": 10.067052170833849,
+      "power": 1314.309909908398,
+      "semi_amplitude": 0.03162061470000295,
+      "delta_chi2": 0.0,
+      "window_power": 0.9999999999999998
+    },
+    {
+      "frequency": 0.1274724433431806,
+      "period_hours": 7.844832763641358,
+      "power": 452.0676954237075,
+      "semi_amplitude": 0.020083929556252423,
+      "delta_chi2": 862.2422144846904,
+      "window_power": 0.27017378921980806
+    },
+    {
+      "frequency": 0.07021019942881584,
+      "period_hours": 14.242944873185726,
+      "power": 330.49501897082865,
+      "semi_amplitude": 0.01822161040181677,
+      "delta_chi2": 983.8148909375693,
+      "window_power": 0.24201826108443666
+    },
+    {
+      "frequency": 0.1676414634954822,
+      "period_hours": 5.9651113701172696,
+      "power": 85.5223945086734,
+      "semi_amplitude": 0.008261358185723551,
+      "delta_chi2": 1228.7875153997245,
+      "window_power": 0.04062749729655337
+    },
+    {
+      "frequency": 0.21693694262079674,
+      "period_hours": 4.609634430720213,
+      "power": 19.46939824774569,
+      "semi_amplitude": 0.0039149602332950026,
+      "delta_chi2": 1294.8405116606523,
+      "window_power": 0.015248096225290173
+    },
+    {
+      "frequency": 0.3077121247014203,
+      "period_hours": 3.24979069632151,
+      "power": 15.243452576637706,
+      "semi_amplitude": 0.003481910668719785,
+      "delta_chi2": 1299.0664573317601,
+      "window_power": 0.005554821031041345
+    }
+  ],
+  "uncertainty": {
+    "period_q025_q50_q975": [
+      9.950662168958536,
+      10.063704702058498,
+      10.173718553002413
+    ],
+    "principal_lobe_fraction": 1.0,
+    "semi_amplitude_pp": 3.162061470000295
+  },
+  "secondary": {
+    "primary_harmonic_kept": false,
+    "primary_harmonic_pp": 0.03185133439530548,
+    "harmonic_delta_bic": -12.255479609845933,
+    "strongest_residual_period_hours": 0.3937504766030265,
+    "residual_global_p": 0.005194805194805195,
+    "half_frequency_model_delta_bic": -6.538735195924827
+  },
+  "dataset_q": {
+    "measured": 5,
+    "upper_limits": 2,
+    "flagged": 1,
+    "color_filters": [
+      "F062",
+      "F213"
+    ],
+    "color_ab": -1.3663484501527456,
+    "color_error": 0.32861396997913966,
+    "fnu_spectral_index": 0.9737147472038087,
+    "index_formal_error": 0.2148842518318784,
+    "continuum_fit_chi2": 0.8577155119683779
+  },
+  "cross_detector": {
+    "early_visits": 62,
+    "late_frequency_cycles_per_hour": 0.09933394433945508,
+    "early_amplitude_pp": 1.1735963612196938,
+    "phase_displacement_cycles": 0.11284313039416205,
+    "prediction_amplitude_scale": 0.14012682983831037,
+    "fixed_late_phase_minus_free_phase_chi2": 0.19523158383314707,
+    "extrapolated_phase_q10_q90_cycles": [
+      -0.234916496493215,
+      0.20815540478746325
+    ],
+    "phase_resultant_length": 0.5552789244453249,
+    "compatible_aliases": [
+      {
+        "period_hours": 10.064124669226187,
+        "delta_chi2": 0.0,
+        "cycle_count": 29.989253363108375
+      },
+      {
+        "period_hours": 9.848427438239307,
+        "delta_chi2": 5.661715166315844,
+        "cycle_count": 30.646068773523062
+      },
+      {
+        "period_hours": 10.289481735888806,
+        "delta_chi2": 5.693270619904524,
+        "cycle_count": 29.332437952693688
+      },
+      {
+        "period_hours": 10.525162414114638,
+        "delta_chi2": 20.794467888997133,
+        "cycle_count": 28.675622542279
+      },
+      {
+        "period_hours": 9.64178197797512,
+        "delta_chi2": 22.13793691215733,
+        "cycle_count": 31.302884183937746
+      },
+      {
+        "period_hours": 10.771892720589607,
+        "delta_chi2": 48.201054093522544,
+        "cycle_count": 28.018807131864314
+      }
+    ]
+  },
+  "native_aliases": {
+    "wcs_native": {
+      "visits": 491,
+      "peaks": [
+        {
+          "frequency": 0.09934545481642972,
+          "period_hours": 10.065885770494457,
+          "power": 1435.2488465019708,
+          "semi_amplitude": 0.03166796661063041,
+          "delta_chi2": 0.0,
+          "window_power": 0.9999999999999998
+        },
+        {
+          "frequency": 0.1274724433431806,
+          "period_hours": 7.844832763641358,
+          "power": 488.479780774805,
+          "semi_amplitude": 0.019928339640006457,
+          "delta_chi2": 946.7690657271658,
+          "window_power": 0.27051068841171977
+        },
+        {
+          "frequency": 0.07021019942881584,
+          "period_hours": 14.242944873185726,
+          "power": 358.3953001846988,
+          "semi_amplitude": 0.01802563499725157,
+          "delta_chi2": 1076.853546317272,
+          "window_power": 0.24169748162524082
+        }
+      ],
+      "early_wfi08_at_late_frequency": {
+        "visits": 62,
+        "semi_amplitude_pp": 4.330331829727558,
+        "phase_cycles": 0.40803461416949666,
+        "power": 2.877755678819119
+      }
+    },
+    "locally_centered_native": {
+      "visits": 484,
+      "peaks": [
+        {
+          "frequency": 0.09925492153469848,
+          "period_hours": 10.0750671557421,
+          "power": 3183.5188041608817,
+          "semi_amplitude": 0.031915993401199376,
+          "delta_chi2": 0.0,
+          "window_power": 1.0
+        },
+        {
+          "frequency": 0.1274724433431806,
+          "period_hours": 7.844832763641358,
+          "power": 1069.3302849915076,
+          "semi_amplitude": 0.01980591544016039,
+          "delta_chi2": 2114.188519169374,
+          "window_power": 0.2674369218404255
+        },
+        {
+          "frequency": 0.07021019942881584,
+          "period_hours": 14.242944873185726,
+          "power": 795.2803646873496,
+          "semi_amplitude": 0.018073846795338133,
+          "delta_chi2": 2388.2384394735323,
+          "window_power": 0.24380662646824178
+        }
+      ],
+      "early_wfi08_at_late_frequency": {
+        "visits": 62,
+        "semi_amplitude_pp": 3.0923101999239733,
+        "phase_cycles": 0.3397396552793623,
+        "power": 0.6266268822568036
+      }
+    }
+  },
+  "epochs": [
+    {
+      "subset": "original",
+      "visits": 378,
+      "best_period_hours": 9.997006865376719,
+      "fixed_frequency_semi_amplitude_pp": 3.0980561307999515,
+      "fixed_frequency_phase": 0.1143113984643399,
+      "power": 1013.5431270037375
+    },
+    {
+      "subset": "independent",
+      "visits": 113,
+      "best_period_hours": 10.096293047250581,
+      "fixed_frequency_semi_amplitude_pp": 3.3961459738384736,
+      "fixed_frequency_phase": 0.13588570777360093,
+      "power": 330.9390478551171
+    }
+  ],
+  "blend": {
+    "target_semiamplitude_pp": 3.1911139966438435,
+    "photocenter": [
+      {
+        "semimagnitude_px": 0.0004570522053505477,
+        "score": 0.294482307653108,
+        "scatter_px": 0.01935136231842831
+      },
+      {
+        "semimagnitude_px": 0.0006232830068697795,
+        "score": 0.3070764799222908,
+        "scatter_px": 0.021029618947078246
+      }
+    ]
+  }
+}

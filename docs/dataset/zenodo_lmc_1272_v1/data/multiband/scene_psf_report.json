@@ -1,0 +1,735 @@
+{
+  "manifest_sha256": "3b4d95b1af67bb9f2a7f7b8de02d2503ea548a826f026536aa6e869a77d5bb10",
+  "retry_manifest_sha256": "700e0221cf384b6e0b0f7d8e4f5a19a75e1edd8a463d759b23c72eaed439c2f8",
+  "bands": {
+    "F062": {
+      "status": "fit_requires_review",
+      "filter": "F062",
+      "product": "r0100601002001002004_0001_wfi12_f062_cal.asdf",
+      "utc": "2026-11-10T02:09:25.419000+00:00",
+      "cutout_sha256": "30517c6449eca90052e3bb72110de67668f309ffdbf9856c0049a31768b7d00e",
+      "native_rate_dn_s": 37.52466489333443,
+      "native_formal_error_dn_s": 0.7708938626933178,
+      "flux_microjy": 4.936906910019739,
+      "error_microjy": 0.49153341810722695,
+      "neighbor_flux_microjy": 1.671123216846108,
+      "target_neighbor_covariance_dn2_s2": 0.0001075457639610616,
+      "local_psf_training_stars": 44,
+      "psf_method": "iterative_local_epsf",
+      "ab_mag": 22.166362654326047,
+      "ab_mag_error": 0.10809918793575098,
+      "upper_3sigma_microjy": null,
+      "chi2": 14.974187100544556,
+      "alternate_psf_chi2": 16.39598111795121,
+      "astrometric_shift_px": [
+        0.0022035879828751527,
+        -0.10639684313763549
+      ],
+      "additional_sources": 2,
+      "heldout_psf_median_chi2": 4.980945717013363,
+      "comparison_psf_scores": {
+        "iterative_local_epsf": 4.980945717013363,
+        "smooth_local_epsf": 5.089649474884445
+      },
+      "psf_split_difference_microjy": 0.1546273505901731
+    },
+    "F087": {
+      "status": "fit_requires_review",
+      "filter": "F087",
+      "product": "r0100601001001008037_0001_wfi09_f087_cal.asdf",
+      "utc": "2026-11-10T00:09:39.911000+00:00",
+      "cutout_sha256": "fff447b3d50267c7f134cb246ec8eaa43513f8c9af4570bd705c9df515349708",
+      "native_rate_dn_s": 31.70185022174966,
+      "native_formal_error_dn_s": 0.6594104378553219,
+      "flux_microjy": 4.9953367762835486,
+      "error_microjy": 0.6137082234499701,
+      "neighbor_flux_microjy": 1.579624734338361,
+      "target_neighbor_covariance_dn2_s2": -0.005135366744844273,
+      "local_psf_training_stars": 26,
+      "psf_method": "smooth_local_epsf",
+      "ab_mag": 22.15358806781863,
+      "ab_mag_error": 0.13338945244311634,
+      "upper_3sigma_microjy": null,
+      "chi2": 18.540286498013256,
+      "alternate_psf_chi2": 18.481463725407725,
+      "astrometric_shift_px": [
+        0.0094995542081124,
+        -0.025478674971677086
+      ],
+      "additional_sources": 1,
+      "heldout_psf_median_chi2": 10.346026602588992,
+      "comparison_psf_scores": {
+        "iterative_local_epsf": 17.75148805127441,
+        "smooth_local_epsf": 10.346026602588992
+      },
+      "psf_split_difference_microjy": 0.28102275420195766
+    },
+    "F106": {
+      "status": "fit_requires_review",
+      "filter": "F106",
+      "product": "r0100601001001003037_0001_wfi09_f106_cal.asdf",
+      "utc": "2026-11-09T16:18:37.191000+00:00",
+      "cutout_sha256": "03a011c0bb8eaeb9138f96c94b4a66af3754e0ea86c9c21b5e34ea6990d5013d",
+      "native_rate_dn_s": 10.147116232688271,
+      "native_formal_error_dn_s": 0.8918611700078459,
+      "flux_microjy": 1.5298734391875932,
+      "error_microjy": 1.7397541075332101,
+      "neighbor_flux_microjy": 0.1690034869426928,
+      "target_neighbor_covariance_dn2_s2": 0.002590054840205978,
+      "local_psf_training_stars": 20,
+      "psf_method": "iterative_local_epsf",
+      "ab_mag": null,
+      "ab_mag_error": null,
+      "upper_3sigma_microjy": null,
+      "chi2": 15.414696951466455,
+      "alternate_psf_chi2": 15.704265741255643,
+      "astrometric_shift_px": [
+        -0.22559550362210842,
+        -0.003837679575698864
+      ],
+      "additional_sources": 1,
+      "heldout_psf_median_chi2": 13.076673294984207,
+      "comparison_psf_scores": {
+        "iterative_local_epsf": 13.076673294984207
+      },
+      "psf_split_difference_microjy": 1.6549426462680474
+    },
+    "F129": {
+      "status": "fit_requires_review",
+      "filter": "F129",
+      "product": "r0100601002001004017_0001_wfi06_f129_cal.asdf",
+      "utc": "2026-11-10T05:33:17.674000+00:00",
+      "cutout_sha256": "68e2e66e0ef5020d1aa866e7ed41c5fe0e02ce5684473d2d25f88726cb11ec92",
+      "native_rate_dn_s": 25.07568677559692,
+      "native_formal_error_dn_s": 0.6924288093760229,
+      "flux_microjy": 3.460546771157692,
+      "error_microjy": 0.4419850472763199,
+      "neighbor_flux_microjy": 1.6301392330029696,
+      "target_neighbor_covariance_dn2_s2": -0.0030192061422007976,
+      "local_psf_training_stars": 44,
+      "psf_method": "smooth_local_epsf",
+      "ab_mag": 22.552138191647984,
+      "ab_mag_error": 0.13867148734680879,
+      "upper_3sigma_microjy": null,
+      "chi2": 16.472125809529,
+      "alternate_psf_chi2": 16.40289385639643,
+      "astrometric_shift_px": [
+        0.006306648917657292,
+        -0.03539266854765164
+      ],
+      "additional_sources": 2,
+      "heldout_psf_median_chi2": 14.30884308238354,
+      "comparison_psf_scores": {
+        "iterative_local_epsf": 21.770257763769116,
+        "smooth_local_epsf": 14.30884308238354
+      },
+      "psf_split_difference_microjy": 0.0702961130589468
+    },
+    "F146": {
+      "status": "fit_requires_review",
+      "filter": "F146",
+      "product": "r0100601002001007017_0001_wfi06_f146_cal.asdf",
+      "utc": "2026-11-10T09:54:40.767000+00:00",
+      "cutout_sha256": "75d31384fbb94466e681ad4b716ae3e230b9f73e75358c0a3baa3f59126838f8",
+      "native_rate_dn_s": 68.9982891458499,
+      "native_formal_error_dn_s": 1.1592261531536108,
+      "flux_microjy": 3.069976505204887,
+      "error_microjy": 0.3906190581247808,
+      "neighbor_flux_microjy": 1.490763434258039,
+      "target_neighbor_covariance_dn2_s2": -0.01257621430772491,
+      "local_psf_training_stars": 40,
+      "psf_method": "smooth_local_epsf",
+      "ab_mag": 22.682162370508102,
+      "ab_mag_error": 0.13814739394765826,
+      "upper_3sigma_microjy": null,
+      "chi2": 42.257707686437634,
+      "alternate_psf_chi2": 42.39118187162445,
+      "astrometric_shift_px": [
+        -0.004570919108578448,
+        -0.03111301788993005
+      ],
+      "additional_sources": 2,
+      "heldout_psf_median_chi2": 13.324439863379352,
+      "comparison_psf_scores": {
+        "iterative_local_epsf": 18.035594093179974,
+        "smooth_local_epsf": 13.324439863379352
+      },
+      "psf_split_difference_microjy": 0.06163371117291849
+    },
+    "F158": {
+      "status": "fit_requires_review",
+      "filter": "F158",
+      "product": "r0100601001001005036_0001_wfi09_f158_cal.asdf",
+      "utc": "2026-11-09T19:26:42.850000+00:00",
+      "cutout_sha256": "0be86d8509d2cc727e8998c2a742665c9e3e2eba50b6eb2e2513f00fe453bae9",
+      "native_rate_dn_s": 26.763339120965725,
+      "native_formal_error_dn_s": 0.6534122083135879,
+      "flux_microjy": 3.852117806720675,
+      "error_microjy": 0.5110273339117692,
+      "neighbor_flux_microjy": 1.5008016955114951,
+      "target_neighbor_covariance_dn2_s2": -0.003437605723527491,
+      "local_psf_training_stars": 40,
+      "psf_method": "smooth_local_epsf",
+      "ab_mag": 22.43575109902298,
+      "ab_mag_error": 0.14403528289841377,
+      "upper_3sigma_microjy": null,
+      "chi2": 11.979347423079545,
+      "alternate_psf_chi2": 11.979800052872328,
+      "astrometric_shift_px": [
+        -0.018315070986442514,
+        -0.05566054038482938
+      ],
+      "additional_sources": 1,
+      "heldout_psf_median_chi2": 6.407014881250152,
+      "comparison_psf_scores": {
+        "iterative_local_epsf": 7.749650887878576,
+        "smooth_local_epsf": 6.407014881250152
+      },
+      "psf_split_difference_microjy": 0.3077907489766316
+    },
+    "F184": {
+      "status": "fit_requires_review",
+      "filter": "F184",
+      "product": "r0100601002001006010_0001_wfi01_f184_cal.asdf",
+      "utc": "2026-11-10T08:14:41.592000+00:00",
+      "cutout_sha256": "85bbc87021dbf99502db8bc5f78af613da7a779a319af6492151015bd1c2ca53",
+      "native_rate_dn_s": 12.787566375982555,
+      "native_formal_error_dn_s": 0.5892428544295318,
+      "flux_microjy": 3.5975880557229116,
+      "error_microjy": 0.5459471278888745,
+      "neighbor_flux_microjy": 1.3574311409677589,
+      "target_neighbor_covariance_dn2_s2": -0.017952142235583248,
+      "local_psf_training_stars": 47,
+      "psf_method": "smooth_local_epsf",
+      "ab_mag": 22.509971418324433,
+      "ab_mag_error": 0.16476443479673428,
+      "upper_3sigma_microjy": null,
+      "chi2": 6.082911204481952,
+      "alternate_psf_chi2": 6.043061757282484,
+      "astrometric_shift_px": [
+        -0.01542624378955306,
+        -0.0866294981021829
+      ],
+      "additional_sources": 0,
+      "heldout_psf_median_chi2": 5.587492691328292,
+      "comparison_psf_scores": {
+        "iterative_local_epsf": 6.800548022076809,
+        "smooth_local_epsf": 5.587492691328292
+      },
+      "psf_split_difference_microjy": 0.29069948041967736
+    },
+    "F213": {
+      "status": "measured",
+      "filter": "F213",
+      "product": "r0100601001001001037_0001_wfi09_f213_cal.asdf",
+      "utc": "2026-11-09T13:07:43.610000+00:00",
+      "cutout_sha256": "2165fa75c3695d7d94d68e062f2a10d00612653bb092142c1fbf936833c68611",
+      "native_rate_dn_s": 6.971938717999038,
+      "native_formal_error_dn_s": 0.7228645482187694,
+      "flux_microjy": 1.6008874328864262,
+      "error_microjy": 0.31387519186277646,
+      "neighbor_flux_microjy": 0.9681780294470399,
+      "target_neighbor_covariance_dn2_s2": -0.02336782199005233,
+      "local_psf_training_stars": 39,
+      "psf_method": "smooth_local_epsf",
+      "ab_mag": 23.38909801154309,
+      "ab_mag_error": 0.21287296819263457,
+      "upper_3sigma_microjy": null,
+      "chi2": 2.8607368050349606,
+      "alternate_psf_chi2": 2.8646891612509404,
+      "astrometric_shift_px": [
+        -0.0021651577320329005,
+        0.0005819640654020645
+      ],
+      "additional_sources": 0,
+      "heldout_psf_median_chi2": 4.166117540188068,
+      "comparison_psf_scores": {
+        "smooth_local_epsf": 4.166117540188068
+      },
+      "psf_split_difference_microjy": 0.09394340983751255
+    }
+  },
+  "attempts": {
+    "F062": [
+      {
+        "status": "fit_requires_review",
+        "filter": "F062",
+        "product": "r0100601002001002017_0001_wfi06_f062_cal.asdf",
+        "utc": "2026-11-10T02:35:22.580000+00:00",
+        "cutout_sha256": "4e3747a3f42523b5a3a7e47ddc84a0fd01541faeff8b184ed31e1ad59ddb57af",
+        "native_rate_dn_s": 40.710215613535645,
+        "native_formal_error_dn_s": 0.7789606312293724,
+        "flux_microjy": 4.790999230604283,
+        "error_microjy": 0.7065399368388287,
+        "neighbor_flux_microjy": 1.204467688401206,
+        "target_neighbor_covariance_dn2_s2": -0.00963933936129791,
+        "local_psf_training_stars": 44,
+        "psf_method": "iterative_local_epsf",
+        "ab_mag": 22.198934747215073,
+        "ab_mag_error": 0.16011607445753712,
+        "upper_3sigma_microjy": null,
+        "chi2": 23.045854395779774,
+        "alternate_psf_chi2": 23.462057069293568,
+        "astrometric_shift_px": [
+          0.005327130224864126,
+          0.037057300705020196
+        ],
+        "additional_sources": 1,
+        "heldout_psf_median_chi2": 20.72115548054753,
+        "comparison_psf_scores": {
+          "iterative_local_epsf": 20.72115548054753,
+          "smooth_local_epsf": 22.6703935239578
+        },
+        "psf_split_difference_microjy": 0.48226212686441783
+      },
+      {
+        "status": "fit_requires_review",
+        "filter": "F062",
+        "product": "r0100601002001002004_0001_wfi12_f062_cal.asdf",
+        "utc": "2026-11-10T02:09:25.419000+00:00",
+        "cutout_sha256": "30517c6449eca90052e3bb72110de67668f309ffdbf9856c0049a31768b7d00e",
+        "native_rate_dn_s": 37.52466489333443,
+        "native_formal_error_dn_s": 0.7708938626933178,
+        "flux_microjy": 4.936906910019739,
+        "error_microjy": 0.49153341810722695,
+        "neighbor_flux_microjy": 1.671123216846108,
+        "target_neighbor_covariance_dn2_s2": 0.0001075457639610616,
+        "local_psf_training_stars": 44,
+        "psf_method": "iterative_local_epsf",
+        "ab_mag": 22.166362654326047,
+        "ab_mag_error": 0.10809918793575098,
+        "upper_3sigma_microjy": null,
+        "chi2": 14.974187100544556,
+        "alternate_psf_chi2": 16.39598111795121,
+        "astrometric_shift_px": [
+          0.0022035879828751527,
+          -0.10639684313763549
+        ],
+        "additional_sources": 2,
+        "heldout_psf_median_chi2": 4.980945717013363,
+        "comparison_psf_scores": {
+          "iterative_local_epsf": 4.980945717013363,
+          "smooth_local_epsf": 5.089649474884445
+        },
+        "psf_split_difference_microjy": 0.1546273505901731
+      }
+    ],
+    "F087": [
+      {
+        "status": "fit_requires_review",
+        "filter": "F087",
+        "product": "r0100601001001008037_0001_wfi09_f087_cal.asdf",
+        "utc": "2026-11-10T00:09:39.911000+00:00",
+        "cutout_sha256": "fff447b3d50267c7f134cb246ec8eaa43513f8c9af4570bd705c9df515349708",
+        "native_rate_dn_s": 31.70185022174966,
+        "native_formal_error_dn_s": 0.6594104378553219,
+        "flux_microjy": 4.9953367762835486,
+        "error_microjy": 0.6137082234499701,
+        "neighbor_flux_microjy": 1.579624734338361,
+        "target_neighbor_covariance_dn2_s2": -0.005135366744844273,
+        "local_psf_training_stars": 26,
+        "psf_method": "smooth_local_epsf",
+        "ab_mag": 22.15358806781863,
+        "ab_mag_error": 0.13338945244311634,
+        "upper_3sigma_microjy": null,
+        "chi2": 18.540286498013256,
+        "alternate_psf_chi2": 18.481463725407725,
+        "astrometric_shift_px": [
+          0.0094995542081124,
+          -0.025478674971677086
+        ],
+        "additional_sources": 1,
+        "heldout_psf_median_chi2": 10.346026602588992,
+        "comparison_psf_scores": {
+          "iterative_local_epsf": 17.75148805127441,
+          "smooth_local_epsf": 10.346026602588992
+        },
+        "psf_split_difference_microjy": 0.28102275420195766
+      },
+      {
+        "status": "fit_requires_review",
+        "filter": "F087",
+        "product": "r0100601002001008017_0001_wfi06_f087_cal.asdf",
+        "utc": "2026-11-10T11:19:36.937000+00:00",
+        "cutout_sha256": "2efce55ec2ff695c5dcdac4852018207a98ab759d736e226f55d61c3846ae00e",
+        "native_rate_dn_s": 31.101089656076752,
+        "native_formal_error_dn_s": 0.667448840768915,
+        "flux_microjy": 4.774951931742619,
+        "error_microjy": 0.5319341218922893,
+        "neighbor_flux_microjy": 1.765333310332316,
+        "target_neighbor_covariance_dn2_s2": -0.001829410761513467,
+        "local_psf_training_stars": 34,
+        "psf_method": "smooth_local_epsf",
+        "ab_mag": 22.20257748998279,
+        "ab_mag_error": 0.12095203112838647,
+        "upper_3sigma_microjy": null,
+        "chi2": 19.074672828836537,
+        "alternate_psf_chi2": 19.061678344320242,
+        "astrometric_shift_px": [
+          -0.04777639510244344,
+          -0.01600637825922764
+        ],
+        "additional_sources": 1,
+        "heldout_psf_median_chi2": 6.592795258498467,
+        "comparison_psf_scores": {
+          "smooth_local_epsf": 6.592795258498467
+        },
+        "psf_split_difference_microjy": 0.11047700993887022
+      }
+    ],
+    "F106": [
+      {
+        "status": "fit_requires_review",
+        "filter": "F106",
+        "product": "r0100601001001003037_0001_wfi09_f106_cal.asdf",
+        "utc": "2026-11-09T16:18:37.191000+00:00",
+        "cutout_sha256": "03a011c0bb8eaeb9138f96c94b4a66af3754e0ea86c9c21b5e34ea6990d5013d",
+        "native_rate_dn_s": 10.147116232688271,
+        "native_formal_error_dn_s": 0.8918611700078459,
+        "flux_microjy": 1.5298734391875932,
+        "error_microjy": 1.7397541075332101,
+        "neighbor_flux_microjy": 0.1690034869426928,
+        "target_neighbor_covariance_dn2_s2": 0.002590054840205978,
+        "local_psf_training_stars": 20,
+        "psf_method": "iterative_local_epsf",
+        "ab_mag": null,
+        "ab_mag_error": null,
+        "upper_3sigma_microjy": null,
+        "chi2": 15.414696951466455,
+        "alternate_psf_chi2": 15.704265741255643,
+        "astrometric_shift_px": [
+          -0.22559550362210842,
+          -0.003837679575698864
+        ],
+        "additional_sources": 1,
+        "heldout_psf_median_chi2": 13.076673294984207,
+        "comparison_psf_scores": {
+          "iterative_local_epsf": 13.076673294984207
+        },
+        "psf_split_difference_microjy": 1.6549426462680474
+      },
+      {
+        "status": "fit_requires_review",
+        "filter": "F106",
+        "product": "r0100601002001003017_0001_wfi06_f106_cal.asdf",
+        "utc": "2026-11-10T04:03:25.293000+00:00",
+        "cutout_sha256": "e8e5bab3f7a13d58463c8f74841c64f994f8d67a98c3a91913d48d90ea4720dd",
+        "native_rate_dn_s": 36.21225841326921,
+        "native_formal_error_dn_s": 0.78077013785524,
+        "flux_microjy": 5.127027628650494,
+        "error_microjy": 0.5616981658689598,
+        "neighbor_flux_microjy": 1.6131790728515532,
+        "target_neighbor_covariance_dn2_s2": -0.0010934686495744823,
+        "local_psf_training_stars": 52,
+        "psf_method": "smooth_local_epsf",
+        "ab_mag": 22.125335855541714,
+        "ab_mag_error": 0.11894923901369522,
+        "upper_3sigma_microjy": null,
+        "chi2": 18.732340387542454,
+        "alternate_psf_chi2": 18.7015736131019,
+        "astrometric_shift_px": [
+          0.009928531254814854,
+          -0.018766440239109106
+        ],
+        "additional_sources": 1,
+        "heldout_psf_median_chi2": 17.122759398810594,
+        "comparison_psf_scores": {
+          "iterative_local_epsf": 26.173139745362352,
+          "smooth_local_epsf": 17.122759398810594
+        },
+        "psf_split_difference_microjy": 0.05777873719659626
+      }
+    ],
+    "F129": [
+      {
+        "status": "fit_requires_review",
+        "filter": "F129",
+        "product": "r0100601001001004037_0001_wfi09_f129_cal.asdf",
+        "utc": "2026-11-09T17:53:25.930000+00:00",
+        "cutout_sha256": "7a8e6ce361365db5d00dcfc93fc92f0fb89f733969184abb8e51cfc2e2adfc3d",
+        "native_rate_dn_s": 27.296621055625693,
+        "native_formal_error_dn_s": 0.6623480986005604,
+        "flux_microjy": 4.004947153786316,
+        "error_microjy": 0.49251441699374765,
+        "neighbor_flux_microjy": 1.57349774277798,
+        "target_neighbor_covariance_dn2_s2": -0.005714091075004221,
+        "local_psf_training_stars": 33,
+        "psf_method": "smooth_local_epsf",
+        "ab_mag": 22.393508025397804,
+        "ab_mag_error": 0.13352004742182558,
+        "upper_3sigma_microjy": null,
+        "chi2": 17.356877156591484,
+        "alternate_psf_chi2": 17.369895555546044,
+        "astrometric_shift_px": [
+          -0.04280296039167708,
+          -0.018318615091953743
+        ],
+        "additional_sources": 1,
+        "heldout_psf_median_chi2": 8.218926274319486,
+        "comparison_psf_scores": {
+          "iterative_local_epsf": 19.058950535645977,
+          "smooth_local_epsf": 8.218926274319486
+        },
+        "psf_split_difference_microjy": 0.11404889769032735
+      },
+      {
+        "status": "fit_requires_review",
+        "filter": "F129",
+        "product": "r0100601002001004017_0001_wfi06_f129_cal.asdf",
+        "utc": "2026-11-10T05:33:17.674000+00:00",
+        "cutout_sha256": "68e2e66e0ef5020d1aa866e7ed41c5fe0e02ce5684473d2d25f88726cb11ec92",
+        "native_rate_dn_s": 25.07568677559692,
+        "native_formal_error_dn_s": 0.6924288093760229,
+        "flux_microjy": 3.460546771157692,
+        "error_microjy": 0.4419850472763199,
+        "neighbor_flux_microjy": 1.6301392330029696,
+        "target_neighbor_covariance_dn2_s2": -0.0030192061422007976,
+        "local_psf_training_stars": 44,
+        "psf_method": "smooth_local_epsf",
+        "ab_mag": 22.552138191647984,
+        "ab_mag_error": 0.13867148734680879,
+        "upper_3sigma_microjy": null,
+        "chi2": 16.472125809529,
+        "alternate_psf_chi2": 16.40289385639643,
+        "astrometric_shift_px": [
+          0.006306648917657292,
+          -0.03539266854765164
+        ],
+        "additional_sources": 2,
+        "heldout_psf_median_chi2": 14.30884308238354,
+        "comparison_psf_scores": {
+          "iterative_local_epsf": 21.770257763769116,
+          "smooth_local_epsf": 14.30884308238354
+        },
+        "psf_split_difference_microjy": 0.0702961130589468
+      }
+    ],
+    "F146": [
+      {
+        "status": "fit_requires_review",
+        "filter": "F146",
+        "product": "r0100601001001007037_0001_wfi09_f146_cal.asdf",
+        "utc": "2026-11-09T22:35:22.973000+00:00",
+        "cutout_sha256": "05a198af5a313ff6cabf3e88fe2269cd91ff066194ccfbeab87d729c3a5efa41",
+        "native_rate_dn_s": 87.92990684727157,
+        "native_formal_error_dn_s": 1.2749109427196683,
+        "flux_microjy": 4.212019223704257,
+        "error_microjy": 0.6473416080124761,
+        "neighbor_flux_microjy": 1.6354089160564094,
+        "target_neighbor_covariance_dn2_s2": -0.04040550872721758,
+        "local_psf_training_stars": 27,
+        "psf_method": "smooth_local_epsf",
+        "ab_mag": 22.338774138392523,
+        "ab_mag_error": 0.16686586250842808,
+        "upper_3sigma_microjy": null,
+        "chi2": 42.30829340039585,
+        "alternate_psf_chi2": 42.17132921843631,
+        "astrometric_shift_px": [
+          -0.0243477528810435,
+          -0.021027786398776404
+        ],
+        "additional_sources": 1,
+        "heldout_psf_median_chi2": 12.159730906685693,
+        "comparison_psf_scores": {
+          "iterative_local_epsf": 27.49732094802611,
+          "smooth_local_epsf": 12.159730906685693
+        },
+        "psf_split_difference_microjy": 0.4366022181527656
+      },
+      {
+        "status": "fit_requires_review",
+        "filter": "F146",
+        "product": "r0100601002001007017_0001_wfi06_f146_cal.asdf",
+        "utc": "2026-11-10T09:54:40.767000+00:00",
+        "cutout_sha256": "75d31384fbb94466e681ad4b716ae3e230b9f73e75358c0a3baa3f59126838f8",
+        "native_rate_dn_s": 68.9982891458499,
+        "native_formal_error_dn_s": 1.1592261531536108,
+        "flux_microjy": 3.069976505204887,
+        "error_microjy": 0.3906190581247808,
+        "neighbor_flux_microjy": 1.490763434258039,
+        "target_neighbor_covariance_dn2_s2": -0.01257621430772491,
+        "local_psf_training_stars": 40,
+        "psf_method": "smooth_local_epsf",
+        "ab_mag": 22.682162370508102,
+        "ab_mag_error": 0.13814739394765826,
+        "upper_3sigma_microjy": null,
+        "chi2": 42.257707686437634,
+        "alternate_psf_chi2": 42.39118187162445,
+        "astrometric_shift_px": [
+          -0.004570919108578448,
+          -0.03111301788993005
+        ],
+        "additional_sources": 2,
+        "heldout_psf_median_chi2": 13.324439863379352,
+        "comparison_psf_scores": {
+          "iterative_local_epsf": 18.035594093179974,
+          "smooth_local_epsf": 13.324439863379352
+        },
+        "psf_split_difference_microjy": 0.06163371117291849
+      }
+    ],
+    "F158": [
+      {
+        "status": "fit_requires_review",
+        "filter": "F158",
+        "product": "r0100601002001005017_0001_wfi06_f158_cal.asdf",
+        "utc": "2026-11-10T07:00:48.386000+00:00",
+        "cutout_sha256": "6d8fc1fc273bf8e564ff112c7b541626cf6bf6b7dc1148e69dcee442139a2bc2",
+        "native_rate_dn_s": 25.902320712496437,
+        "native_formal_error_dn_s": 0.8748083590781381,
+        "flux_microjy": 3.494210718179349,
+        "error_microjy": 0.505748795068268,
+        "neighbor_flux_microjy": 1.3584800434942215,
+        "target_neighbor_covariance_dn2_s2": 0.0014761153248037718,
+        "local_psf_training_stars": 48,
+        "psf_method": "iterative_local_epsf",
+        "ab_mag": 22.541627271148098,
+        "ab_mag_error": 0.15714844398523586,
+        "upper_3sigma_microjy": null,
+        "chi2": 14.066231184596667,
+        "alternate_psf_chi2": 14.136786356816252,
+        "astrometric_shift_px": [
+          0.09116977826545361,
+          -0.11573722264436334
+        ],
+        "additional_sources": 1,
+        "heldout_psf_median_chi2": 13.299695261014392,
+        "comparison_psf_scores": {
+          "iterative_local_epsf": 13.299695261014392,
+          "smooth_local_epsf": 17.188051354138455
+        },
+        "psf_split_difference_microjy": 0.13996986083853324
+      },
+      {
+        "status": "fit_requires_review",
+        "filter": "F158",
+        "product": "r0100601001001005036_0001_wfi09_f158_cal.asdf",
+        "utc": "2026-11-09T19:26:42.850000+00:00",
+        "cutout_sha256": "0be86d8509d2cc727e8998c2a742665c9e3e2eba50b6eb2e2513f00fe453bae9",
+        "native_rate_dn_s": 26.763339120965725,
+        "native_formal_error_dn_s": 0.6534122083135879,
+        "flux_microjy": 3.852117806720675,
+        "error_microjy": 0.5110273339117692,
+        "neighbor_flux_microjy": 1.5008016955114951,
+        "target_neighbor_covariance_dn2_s2": -0.003437605723527491,
+        "local_psf_training_stars": 40,
+        "psf_method": "smooth_local_epsf",
+        "ab_mag": 22.43575109902298,
+        "ab_mag_error": 0.14403528289841377,
+        "upper_3sigma_microjy": null,
+        "chi2": 11.979347423079545,
+        "alternate_psf_chi2": 11.979800052872328,
+        "astrometric_shift_px": [
+          -0.018315070986442514,
+          -0.05566054038482938
+        ],
+        "additional_sources": 1,
+        "heldout_psf_median_chi2": 6.407014881250152,
+        "comparison_psf_scores": {
+          "iterative_local_epsf": 7.749650887878576,
+          "smooth_local_epsf": 6.407014881250152
+        },
+        "psf_split_difference_microjy": 0.3077907489766316
+      }
+    ],
+    "F184": [
+      {
+        "status": "fit_requires_review",
+        "filter": "F184",
+        "product": "r0100601001001006037_0001_wfi09_f184_cal.asdf",
+        "utc": "2026-11-09T21:03:53.832000+00:00",
+        "cutout_sha256": "28648efe756d1a449c65e388a65db29196ecba4d0bad2dc3b2dee1abcfd9c4e8",
+        "native_rate_dn_s": 8.698659672756023,
+        "native_formal_error_dn_s": 0.5307904780432776,
+        "flux_microjy": 1.901663892321228,
+        "error_microjy": 0.7305518809974668,
+        "neighbor_flux_microjy": 1.8740538801728617,
+        "target_neighbor_covariance_dn2_s2": -0.01748418965435657,
+        "local_psf_training_stars": 39,
+        "psf_method": "iterative_local_epsf",
+        "ab_mag": null,
+        "ab_mag_error": null,
+        "upper_3sigma_microjy": null,
+        "chi2": 6.210713675314607,
+        "alternate_psf_chi2": 6.220835298290929,
+        "astrometric_shift_px": [
+          -0.0787725667874476,
+          0.12053789569544546
+        ],
+        "additional_sources": 0,
+        "heldout_psf_median_chi2": 3.750296653925078,
+        "comparison_psf_scores": {
+          "iterative_local_epsf": 3.750296653925078,
+          "smooth_local_epsf": 4.527127948132792
+        },
+        "psf_split_difference_microjy": 0.6592502954942495
+      },
+      {
+        "status": "fit_requires_review",
+        "filter": "F184",
+        "product": "r0100601002001006010_0001_wfi01_f184_cal.asdf",
+        "utc": "2026-11-10T08:14:41.592000+00:00",
+        "cutout_sha256": "85bbc87021dbf99502db8bc5f78af613da7a779a319af6492151015bd1c2ca53",
+        "native_rate_dn_s": 12.787566375982555,
+        "native_formal_error_dn_s": 0.5892428544295318,
+        "flux_microjy": 3.5975880557229116,
+        "error_microjy": 0.5459471278888745,
+        "neighbor_flux_microjy": 1.3574311409677589,
+        "target_neighbor_covariance_dn2_s2": -0.017952142235583248,
+        "local_psf_training_stars": 47,
+        "psf_method": "smooth_local_epsf",
+        "ab_mag": 22.509971418324433,
+        "ab_mag_error": 0.16476443479673428,
+        "upper_3sigma_microjy": null,
+        "chi2": 6.082911204481952,
+        "alternate_psf_chi2": 6.043061757282484,
+        "astrometric_shift_px": [
+          -0.01542624378955306,
+          -0.0866294981021829
+        ],
+        "additional_sources": 0,
+        "heldout_psf_median_chi2": 5.587492691328292,
+        "comparison_psf_scores": {
+          "iterative_local_epsf": 6.800548022076809,
+          "smooth_local_epsf": 5.587492691328292
+        },
+        "psf_split_difference_microjy": 0.29069948041967736
+      }
+    ],
+    "F213": [
+      {
+        "status": "measured",
+        "filter": "F213",
+        "product": "r0100601001001001037_0001_wfi09_f213_cal.asdf",
+        "utc": "2026-11-09T13:07:43.610000+00:00",
+        "cutout_sha256": "2165fa75c3695d7d94d68e062f2a10d00612653bb092142c1fbf936833c68611",
+        "native_rate_dn_s": 6.971938717999038,
+        "native_formal_error_dn_s": 0.7228645482187694,
+        "flux_microjy": 1.6008874328864262,
+        "error_microjy": 0.31387519186277646,
+        "neighbor_flux_microjy": 0.9681780294470399,
+        "target_neighbor_covariance_dn2_s2": -0.02336782199005233,
+        "local_psf_training_stars": 39,
+        "psf_method": "smooth_local_epsf",
+        "ab_mag": 23.38909801154309,
+        "ab_mag_error": 0.21287296819263457,
+        "upper_3sigma_microjy": null,
+        "chi2": 2.8607368050349606,
+        "alternate_psf_chi2": 2.8646891612509404,
+        "astrometric_shift_px": [
+          -0.0021651577320329005,
+          0.0005819640654020645
+        ],
+        "additional_sources": 0,
+        "heldout_psf_median_chi2": 4.166117540188068,
+        "comparison_psf_scores": {
+          "smooth_local_epsf": 4.166117540188068
+        },
+        "psf_split_difference_microjy": 0.09394340983751255
+      }
+    ]
+  },
+  "colors": {},
+  "classification": "unclassified",
+  "uncertainty": "ERR, fit residual inflation, alternate local PSF, and the delivered flux conversion uncertainty. Inter-band variability remains open."
+}

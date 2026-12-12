@@ -1,0 +1,37 @@
+[
+  {
+    "archive": "audit1272",
+    "path": "eros2_periodic_0.ecsv",
+    "sha256": "93894bf8c0d8a149d061cacaa8e0f5f7b061c8cfe6dac9a446880dca8e4135d0",
+    "bytes": 4063,
+    "fixity": "snapshot_at_build"
+  },
+  {
+    "archive": "audit1272",
+    "path": "gaia_dr3_sources_0.ecsv",
+    "sha256": "2d4f0baeb30f898a32c70a8aff93296b448c79c1343f197526a7ffe202f5319f",
+    "bytes": 342738,
+    "fixity": "snapshot_at_build"
+  },
+  {
+    "archive": "audit1272",
+    "path": "gaia_dr3_variables_0.ecsv",
+    "sha256": "60a41c4ab9edc92e44725f5078f6306a7a2e43ec4d708a79a0853944d8ca3568",
+    "bytes": 20362,
+    "fixity": "snapshot_at_build"
+  },
+  {
+    "archive": "audit1272",
+    "path": "macho_variables_0.ecsv",
+    "sha256": "80da13e794bcf31cfa178a171ed7a27f1b77e161573dee3c9fa0ebcc3203e035",
+    "bytes": 5765,
+    "fixity": "snapshot_at_build"
+  },
+  {
+    "archive": "audit1272",
+    "path": "ogle_iii_lpv_0.ecsv",
+    "sha256": "7f19e4af8f5c0a8651041cc1e0853a8b40b0cae92ca3f750bc074628a13f0f82",
+    "bytes": 5416,
+    "fixity": "snapshot_at_build"
+  }
+]

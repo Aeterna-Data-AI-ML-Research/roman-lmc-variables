@@ -1,0 +1,872 @@
+[
+  {
+    "id": 1,
+    "run_id": 1,
+    "stage": "exception",
+    "status": "failed",
+    "recorded_at": "2026-12-10T15:38:40.041Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "deposit-run",
+    "details_sha256": "7c01af59f97929aa46e1d4a533f311dab859ce1af4a038b1ef2fcec8f09e25f3"
+  },
+  {
+    "id": 2,
+    "run_id": 2,
+    "stage": "verify_native_deposit_cutouts",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T15:40:10.649Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "deposit-run",
+    "details_sha256": "26c510917abe0ab7a2a6046122bffb53d1c47812c97852a1b37d10945e335033"
+  },
+  {
+    "id": 3,
+    "run_id": 2,
+    "stage": "verify_native_deposit_cutouts",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T15:40:45.746Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "deposit-run",
+    "details_sha256": "f5d3597394fe7c05324911c675400a9365756b2b79441cb367c7635ec5cfc98c"
+  },
+  {
+    "id": 4,
+    "run_id": 2,
+    "stage": "verify_native_deposit_cutouts",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T15:41:14.195Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "deposit-run",
+    "details_sha256": "835ff3ac498b239e303938bc4e420296e54745c7de72d0a2e1c7b46966584b27"
+  },
+  {
+    "id": 5,
+    "run_id": 2,
+    "stage": "verify_native_deposit_cutouts",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T15:41:45.663Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "deposit-run",
+    "details_sha256": "17ef2a0eeceebdc34de262bc942bc64f2e5449bcfd6068ba12812232b818feb0"
+  },
+  {
+    "id": 6,
+    "run_id": 2,
+    "stage": "verify_native_deposit_cutouts",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T15:42:15.563Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "deposit-run",
+    "details_sha256": "c9fc2a3530586c528b6340d7668d50e7bd73cfaf5c19e466c96ea6e79fa867e8"
+  },
+  {
+    "id": 7,
+    "run_id": 2,
+    "stage": "verify_native_deposit_cutouts",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T15:42:56.807Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "deposit-run",
+    "details_sha256": "6027148b855c23b0d2f7ac8804a24c3cef961854256c2e8c946a3350bc591c4f"
+  },
+  {
+    "id": 8,
+    "run_id": 2,
+    "stage": "verify_native_deposit_cutouts",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T15:43:27.827Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "deposit-run",
+    "details_sha256": "85a5e421d0470ae9588f53a3dc860018b9cd7e9bf41a3cf16a6e661929a7f41a"
+  },
+  {
+    "id": 9,
+    "run_id": 2,
+    "stage": "verify_native_deposit_cutouts",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T15:44:01.392Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "deposit-run",
+    "details_sha256": "e4c50ccaa4dfc98c82a9e3a7c2056034543ceeb82447091e7f6eab54ab6c3df6"
+  },
+  {
+    "id": 10,
+    "run_id": 2,
+    "stage": "verify_native_deposit_cutouts",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T15:44:34.000Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "deposit-run",
+    "details_sha256": "a23f2926633920fec5590015fe2563a07f31a53ac729b0122440c770819bf376"
+  },
+  {
+    "id": 11,
+    "run_id": 2,
+    "stage": "exception",
+    "status": "failed",
+    "recorded_at": "2026-12-10T15:44:36.157Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "deposit-run",
+    "details_sha256": "0654602c2b049fd153cf9c6a8528b09f9a997deb388bca18f29f919b908da607"
+  },
+  {
+    "id": 12,
+    "run_id": 3,
+    "stage": "verify_saved_native_deposit_cutouts",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T15:45:15.292Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "deposit-run",
+    "details_sha256": "a23f2926633920fec5590015fe2563a07f31a53ac729b0122440c770819bf376"
+  },
+  {
+    "id": 13,
+    "run_id": 3,
+    "stage": "export_1272_light_curves",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T15:45:21.030Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "deposit-run",
+    "details_sha256": "fb1669e14bcb025d1b5a10736cb817b943cba6c6333874c9340c8048feedff9e"
+  },
+  {
+    "id": 14,
+    "run_id": 3,
+    "stage": "resource_monitor",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T15:45:22.273Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "deposit-run",
+    "details_sha256": "7338a150e8cc6ceffb71f98712d96176d0781c78af0a3bfaf9e936e0b67f8cc6"
+  },
+  {
+    "id": 1,
+    "run_id": 1,
+    "stage": "exception",
+    "status": "failed",
+    "recorded_at": "2026-12-10T14:43:46.453Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "audit1272",
+    "details_sha256": "1ea43af689c663593b0ddace5606bb3d921cbd850de59204004b11d30b8e5389"
+  },
+  {
+    "id": 2,
+    "run_id": 2,
+    "stage": "common_footprint",
+    "status": "started",
+    "recorded_at": "2026-12-10T14:43:48.367Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "audit1272",
+    "details_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+  },
+  {
+    "id": 3,
+    "run_id": 2,
+    "stage": "common_footprint",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T14:43:51.096Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "audit1272",
+    "details_sha256": "90e8d8c6ebd21f886d21861af8e72beb99250dbffc31a730f4446eec8cc87f76"
+  },
+  {
+    "id": 4,
+    "run_id": 2,
+    "stage": "train_block_psf",
+    "status": "started",
+    "recorded_at": "2026-12-10T14:43:57.213Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "audit1272",
+    "details_sha256": "76dd15081a0f217bcd5f8c4c41a2ab7002a3732ca2a7ec5bdffc5e50b7bfc599"
+  },
+  {
+    "id": 5,
+    "run_id": 2,
+    "stage": "train_block_psf",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T14:44:15.387Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "audit1272",
+    "details_sha256": "886391054433e68fdbd4bae8ae62f9c9b9a773c6d82f13e6f95bf66b1c038ec5"
+  },
+  {
+    "id": 6,
+    "run_id": 2,
+    "stage": "train_block_psf",
+    "status": "started",
+    "recorded_at": "2026-12-10T14:44:15.401Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "audit1272",
+    "details_sha256": "aaa7bbb574981f30355f03d3c42a1b7ad1e76ffde0b5b75269e5c247facc4beb"
+  },
+  {
+    "id": 7,
+    "run_id": 2,
+    "stage": "train_block_psf",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T14:44:38.549Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "audit1272",
+    "details_sha256": "8ed6a6110abd7dd65e856e86587eacd89f854846d66f3efbbe7a8093d2d1507b"
+  },
+  {
+    "id": 8,
+    "run_id": 3,
+    "stage": "exception",
+    "status": "failed",
+    "recorded_at": "2026-12-10T14:46:21.323Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "audit1272",
+    "details_sha256": "490b26948775cd807f2967397cec6bd29875eacb07d2dfe764f1872fb11fb6bc"
+  },
+  {
+    "id": 9,
+    "run_id": 4,
+    "stage": "exception",
+    "status": "failed",
+    "recorded_at": "2026-12-10T14:50:06.378Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "audit1272",
+    "details_sha256": "7c01af59f97929aa46e1d4a533f311dab859ce1af4a038b1ef2fcec8f09e25f3"
+  },
+  {
+    "id": 10,
+    "run_id": 2,
+    "stage": "compare_flux_extrema_astrometry",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T14:50:41.157Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "audit1272",
+    "details_sha256": "3c21d283cd682234fe10652401e736c5004e17d269b3e4383725641cf782a740"
+  },
+  {
+    "id": 11,
+    "run_id": 2,
+    "stage": "resource_monitor",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T14:50:41.786Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "audit1272",
+    "details_sha256": "abe111c19ef6d7408751d9ed3134e2d20e3da0e8dabbaef7ce16594359930bca"
+  },
+  {
+    "id": 12,
+    "run_id": 5,
+    "stage": "crossmatch_1272",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T14:51:02.492Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "audit1272",
+    "details_sha256": "80c92983e4c5f2f435f3efcdeee4cf1c551de92155b626905f8b2eb8c828f26d"
+  },
+  {
+    "id": 13,
+    "run_id": 5,
+    "stage": "crossmatch_1272",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T14:51:02.727Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "audit1272",
+    "details_sha256": "f1f59b54097f92e0af3f5f5156e8f8013a97f3e0cf6d7723cd6fd44afc19fd6c"
+  },
+  {
+    "id": 14,
+    "run_id": 5,
+    "stage": "crossmatch_1272",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T14:51:02.937Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "audit1272",
+    "details_sha256": "a04a0e641be573c84090c0582bdd4afc23633e8742dd2622a98e613b8144277e"
+  },
+  {
+    "id": 15,
+    "run_id": 5,
+    "stage": "crossmatch_1272",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T14:51:03.202Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "audit1272",
+    "details_sha256": "3afa0044f6fccd3bc7c377f3cc4cd3af3796595032d5db2ef79db268ffad33c1"
+  },
+  {
+    "id": 16,
+    "run_id": 5,
+    "stage": "crossmatch_1272",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T14:51:03.331Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "audit1272",
+    "details_sha256": "7a86df0238ff4706849456d081b356aebf693fe249554be9a961a14be7b406fc"
+  },
+  {
+    "id": 17,
+    "run_id": 5,
+    "stage": "crossmatch_1272",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T14:51:03.361Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "audit1272",
+    "details_sha256": "f57adc938c9a79934efaaab3baa92b620e5453147ca2f5bf727dd405882a92af"
+  },
+  {
+    "id": 18,
+    "run_id": 5,
+    "stage": "crossmatch_1272",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T14:51:03.679Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "audit1272",
+    "details_sha256": "db7509c00f0615710d79446667b6172634d1bbeb318e7158803de22a83dabf73"
+  },
+  {
+    "id": 19,
+    "run_id": 5,
+    "stage": "crossmatch_1272",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T14:51:03.745Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "audit1272",
+    "details_sha256": "42ca7dea9b9acf1eae56917471f963336e3d2f402b1ce7f67dfcc9747a387e06"
+  },
+  {
+    "id": 20,
+    "run_id": 5,
+    "stage": "crossmatch_1272",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T14:51:03.800Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "audit1272",
+    "details_sha256": "f77c006a0c28ab6c77f686ade0fc473c2d14a32cb5dfd5fed0b783e91792321f"
+  },
+  {
+    "id": 21,
+    "run_id": 5,
+    "stage": "crossmatch_1272",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T14:51:03.946Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "audit1272",
+    "details_sha256": "e8a584706b457772d494d51ea4f82da1dcd80e688b96abb92f24787d1bde615a"
+  },
+  {
+    "id": 22,
+    "run_id": 5,
+    "stage": "crossmatch_1272",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T14:51:04.149Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "audit1272",
+    "details_sha256": "23d448cc2df1fa28a9d4209abf0efa62e903466502ce4bcde80c0af54fe563a0"
+  },
+  {
+    "id": 23,
+    "run_id": 5,
+    "stage": "crossmatch_1272",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T14:51:04.496Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "audit1272",
+    "details_sha256": "1fe5ed7f59f1fe02abe859fd886dd4a7f48491a686b4dab30ad61538cd45e0de"
+  },
+  {
+    "id": 24,
+    "run_id": 5,
+    "stage": "crossmatch_1272",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T14:51:04.763Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "audit1272",
+    "details_sha256": "b74f001f8e44f43f45af0e6055a4c59c7d946fe8d75a38614aceee443e6255cd"
+  },
+  {
+    "id": 25,
+    "run_id": 5,
+    "stage": "resource_monitor",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T14:51:05.363Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "audit1272",
+    "details_sha256": "157a533186f28c3f9388e36b055135ea342747ba9d029277526f3f32b64e6e2a"
+  },
+  {
+    "id": 26,
+    "run_id": 6,
+    "stage": "crossmatch_1272",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T14:52:39.106Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "audit1272",
+    "details_sha256": "0e9ca26684c9fc2d3fa541ce74f8cf0c8c4c90e8547b3dbdd43951378baa2c97"
+  },
+  {
+    "id": 27,
+    "run_id": 6,
+    "stage": "crossmatch_1272",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T14:52:39.542Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "audit1272",
+    "details_sha256": "57c941bb34b071a4183a0b9d7cbff7083511e4e38fbf6703746a826f79187fe4"
+  },
+  {
+    "id": 28,
+    "run_id": 6,
+    "stage": "crossmatch_1272",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T14:52:39.692Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "audit1272",
+    "details_sha256": "e1f2da9c45b31d9c90a06a4796f668f5d8b4942928d990edc5bce3436ec962fa"
+  },
+  {
+    "id": 29,
+    "run_id": 6,
+    "stage": "crossmatch_1272",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T14:52:40.229Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "audit1272",
+    "details_sha256": "3afa0044f6fccd3bc7c377f3cc4cd3af3796595032d5db2ef79db268ffad33c1"
+  },
+  {
+    "id": 30,
+    "run_id": 6,
+    "stage": "crossmatch_1272",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T14:52:40.841Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "audit1272",
+    "details_sha256": "e533303796445ec972d37c384a07eb6ba4eb1285c36f9489e53b72ad497d0c2a"
+  },
+  {
+    "id": 31,
+    "run_id": 6,
+    "stage": "crossmatch_1272",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T14:52:41.559Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "audit1272",
+    "details_sha256": "6e65441c3ae9365ff94403d77ee797abe767a4f83a0abaedbd05c8375837b01a"
+  },
+  {
+    "id": 32,
+    "run_id": 6,
+    "stage": "crossmatch_1272",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T14:52:42.078Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "audit1272",
+    "details_sha256": "db7509c00f0615710d79446667b6172634d1bbeb318e7158803de22a83dabf73"
+  },
+  {
+    "id": 33,
+    "run_id": 6,
+    "stage": "crossmatch_1272",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T14:52:42.768Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "audit1272",
+    "details_sha256": "42ca7dea9b9acf1eae56917471f963336e3d2f402b1ce7f67dfcc9747a387e06"
+  },
+  {
+    "id": 34,
+    "run_id": 6,
+    "stage": "crossmatch_1272",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T14:52:43.382Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "audit1272",
+    "details_sha256": "f77c006a0c28ab6c77f686ade0fc473c2d14a32cb5dfd5fed0b783e91792321f"
+  },
+  {
+    "id": 35,
+    "run_id": 6,
+    "stage": "crossmatch_1272",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T14:52:43.539Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "audit1272",
+    "details_sha256": "e8a584706b457772d494d51ea4f82da1dcd80e688b96abb92f24787d1bde615a"
+  },
+  {
+    "id": 36,
+    "run_id": 6,
+    "stage": "crossmatch_1272",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T14:52:44.075Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "audit1272",
+    "details_sha256": "23d448cc2df1fa28a9d4209abf0efa62e903466502ce4bcde80c0af54fe563a0"
+  },
+  {
+    "id": 37,
+    "run_id": 6,
+    "stage": "crossmatch_1272",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T14:52:44.634Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "audit1272",
+    "details_sha256": "1fe5ed7f59f1fe02abe859fd886dd4a7f48491a686b4dab30ad61538cd45e0de"
+  },
+  {
+    "id": 38,
+    "run_id": 6,
+    "stage": "crossmatch_1272",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T14:52:45.130Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "audit1272",
+    "details_sha256": "b74f001f8e44f43f45af0e6055a4c59c7d946fe8d75a38614aceee443e6255cd"
+  },
+  {
+    "id": 39,
+    "run_id": 6,
+    "stage": "resource_monitor",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T14:52:46.457Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "audit1272",
+    "details_sha256": "8688a2d35023dbf1f9e18ede454a83c2a17266644d83c7cd5949a3b1aba469b5"
+  },
+  {
+    "id": 24,
+    "run_id": 2,
+    "stage": "q_neighbor_subtracted_aperture",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T18:07:09.906Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "aperture1272",
+    "details_sha256": "3d327c3236118382c142b0217edcbbd6de526a87d175a18580a7d005a56e4912"
+  },
+  {
+    "id": 26,
+    "run_id": 2,
+    "stage": "q_neighbor_subtracted_aperture",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T18:07:15.259Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "aperture1272",
+    "details_sha256": "e38b544dbafa244c455dc5d422163643d88ac2fe7f8168ab9fa85fd2daf1f28f"
+  },
+  {
+    "id": 27,
+    "run_id": 2,
+    "stage": "q_smooth_psf_training",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T18:07:18.418Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "aperture1272",
+    "details_sha256": "b59ebcc2efa69906e3dbd022865eeb743fd5bc63b1fd7550a79c7e82214392c5"
+  },
+  {
+    "id": 28,
+    "run_id": 2,
+    "stage": "q_neighbor_subtracted_aperture",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T18:07:21.750Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "aperture1272",
+    "details_sha256": "05de6407f177df3cf0bcdd27fe147dc7298158086e5dcc72e6532ca5ec4e5b5a"
+  },
+  {
+    "id": 30,
+    "run_id": 2,
+    "stage": "q_neighbor_subtracted_aperture",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T18:07:23.456Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "aperture1272",
+    "details_sha256": "a7378cde07af62956efc769382c3f59ea0d26079b4e2a74e86ef0eaa67f2536b"
+  },
+  {
+    "id": 31,
+    "run_id": 2,
+    "stage": "q_neighbor_subtracted_aperture",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T18:07:26.597Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "aperture1272",
+    "details_sha256": "3e9adfecc2fc6572b970d72fd9bbe2c8e48ba1563271873ab7f7dbe8c88efde0"
+  },
+  {
+    "id": 33,
+    "run_id": 2,
+    "stage": "q_neighbor_subtracted_aperture",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T18:07:32.093Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "aperture1272",
+    "details_sha256": "8b5232487ba0b5bfdd9229470d0ac94d33ab843f271fd068791159bc9788c50b"
+  },
+  {
+    "id": 35,
+    "run_id": 2,
+    "stage": "q_neighbor_subtracted_aperture",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T18:07:41.100Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "aperture1272",
+    "details_sha256": "c18b7fb11662d6d2fc2b40e91f4bed8f4e2f8d2705c54b11fa20617ac6a42b23"
+  },
+  {
+    "id": 36,
+    "run_id": 2,
+    "stage": "q_neighbor_subtracted_aperture",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T18:07:43.366Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "aperture1272",
+    "details_sha256": "c57b1e4ae0dbfb0a07475f90c71fe30d6f023b11bd61f5b07af9d3b3b3433972"
+  },
+  {
+    "id": 38,
+    "run_id": 2,
+    "stage": "q_neighbor_subtracted_aperture",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T18:07:47.415Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "aperture1272",
+    "details_sha256": "7dab242b7764a9434b6494d70025947658857ee0b348089a35d8df1aa52d29a7"
+  },
+  {
+    "id": 39,
+    "run_id": 2,
+    "stage": "q_neighbor_subtracted_aperture",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T18:07:49.536Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "aperture1272",
+    "details_sha256": "aef60511b9fc89fdbab8a76a0ff547c7cdb066296b0fe40a10c783014f823eab"
+  },
+  {
+    "id": 41,
+    "run_id": 2,
+    "stage": "q_neighbor_subtracted_aperture",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T18:07:53.919Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "aperture1272",
+    "details_sha256": "b0b5745bfd6d6efacf8756e471d6f2221d36d31853e97def318cacd482e65961"
+  },
+  {
+    "id": 42,
+    "run_id": 2,
+    "stage": "q_neighbor_subtracted_aperture",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T18:07:56.342Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "aperture1272",
+    "details_sha256": "be9c65c7d4424b2f635938b2ebc3dc73afa0dc1e1d3af923a4ec29c85fb32f34"
+  },
+  {
+    "id": 44,
+    "run_id": 2,
+    "stage": "q_neighbor_subtracted_aperture",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T18:07:59.652Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "aperture1272",
+    "details_sha256": "2e5cb49e76d7b8dbfb30b1bb6d36c08a53938c2ffd53809e16984e1411666f5d"
+  },
+  {
+    "id": 45,
+    "run_id": 2,
+    "stage": "q_neighbor_subtracted_aperture",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T18:08:02.111Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "aperture1272",
+    "details_sha256": "2e013698a17e94fcc88678f179a6e29cfc0b3aca742e52f8c0eae8c633dd8a7d"
+  },
+  {
+    "id": 46,
+    "run_id": 2,
+    "stage": "q_neighbor_subtracted_aperture",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T18:08:05.729Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "aperture1272",
+    "details_sha256": "0bc7871409569ad07d22d79c2c2067c520232b4b6b8102eb62892e92cbcb3a2e"
+  },
+  {
+    "id": 47,
+    "run_id": 2,
+    "stage": "resource_monitor",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T18:08:09.536Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "aperture1272",
+    "details_sha256": "d7cc663175f1367e5c703eab99d14bbf2ffa2179e8afef786e49b9af9e6f9e68"
+  },
+  {
+    "id": 221,
+    "run_id": 6,
+    "stage": "q_neighbor_subtracted_aperture",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T18:12:04.020Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "aperture1272",
+    "details_sha256": "81e7811881f2c052446d4bf25446c60eff5d85e1fbf2a9f6641c45589a764721"
+  },
+  {
+    "id": 222,
+    "run_id": 6,
+    "stage": "q_neighbor_subtracted_aperture",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T18:12:06.474Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "aperture1272",
+    "details_sha256": "bb7e472c2621d07e58e9d6fde526dc96a5a61f56811f874b9eb505fbb5ec07fa"
+  },
+  {
+    "id": 224,
+    "run_id": 6,
+    "stage": "q_smooth_psf_training",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T18:12:11.525Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "aperture1272",
+    "details_sha256": "b59ebcc2efa69906e3dbd022865eeb743fd5bc63b1fd7550a79c7e82214392c5"
+  },
+  {
+    "id": 225,
+    "run_id": 6,
+    "stage": "q_neighbor_subtracted_aperture",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T18:12:11.695Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "aperture1272",
+    "details_sha256": "a32069929ea792a059efcf8b8e9ab1efef861db6b5cfceb851ff75fc58574405"
+  },
+  {
+    "id": 226,
+    "run_id": 6,
+    "stage": "q_neighbor_subtracted_aperture",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T18:12:13.629Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "aperture1272",
+    "details_sha256": "4bf936d3a2cfebf29f0851352d99e0e4e97357cc1d1bbb6abd2a6d18e00903dd"
+  },
+  {
+    "id": 228,
+    "run_id": 6,
+    "stage": "q_neighbor_subtracted_aperture",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T18:12:17.795Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "aperture1272",
+    "details_sha256": "d941f50fb17d05df79776ade64f38d0f85ee0d4ece02d4f293e9a3d49a867f30"
+  },
+  {
+    "id": 230,
+    "run_id": 6,
+    "stage": "q_neighbor_subtracted_aperture",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T18:12:23.860Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "aperture1272",
+    "details_sha256": "99639b8e2952470f2459e4df8bb7118367640c7330135c5fd57a668ce19d46d7"
+  },
+  {
+    "id": 231,
+    "run_id": 6,
+    "stage": "q_neighbor_subtracted_aperture",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T18:12:26.017Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "aperture1272",
+    "details_sha256": "96137ea6a960b12b18ac13f616c773e714feeaba371731e09dfb4b87d975126b"
+  },
+  {
+    "id": 233,
+    "run_id": 6,
+    "stage": "q_neighbor_subtracted_aperture",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T18:12:27.426Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "aperture1272",
+    "details_sha256": "5b94ce5459ccb59bf0efc85e28d5949c3f13b05e606436cdfd40395e30d82f27"
+  },
+  {
+    "id": 234,
+    "run_id": 6,
+    "stage": "q_neighbor_subtracted_aperture",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T18:12:32.853Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "aperture1272",
+    "details_sha256": "7dab242b7764a9434b6494d70025947658857ee0b348089a35d8df1aa52d29a7"
+  },
+  {
+    "id": 236,
+    "run_id": 6,
+    "stage": "q_neighbor_subtracted_aperture",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T18:12:34.411Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "aperture1272",
+    "details_sha256": "b387bc5bc50f0e5c5bb1c1539033f2dae1754946761b9b0924645a742d59fdc5"
+  },
+  {
+    "id": 237,
+    "run_id": 6,
+    "stage": "q_neighbor_subtracted_aperture",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T18:12:38.611Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "aperture1272",
+    "details_sha256": "b0b5745bfd6d6efacf8756e471d6f2221d36d31853e97def318cacd482e65961"
+  },
+  {
+    "id": 239,
+    "run_id": 6,
+    "stage": "q_neighbor_subtracted_aperture",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T18:12:40.057Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "aperture1272",
+    "details_sha256": "be9c65c7d4424b2f635938b2ebc3dc73afa0dc1e1d3af923a4ec29c85fb32f34"
+  },
+  {
+    "id": 240,
+    "run_id": 6,
+    "stage": "q_neighbor_subtracted_aperture",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T18:12:44.728Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "aperture1272",
+    "details_sha256": "2e5cb49e76d7b8dbfb30b1bb6d36c08a53938c2ffd53809e16984e1411666f5d"
+  },
+  {
+    "id": 242,
+    "run_id": 6,
+    "stage": "q_neighbor_subtracted_aperture",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T18:12:47.648Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "aperture1272",
+    "details_sha256": "2e013698a17e94fcc88678f179a6e29cfc0b3aca742e52f8c0eae8c633dd8a7d"
+  },
+  {
+    "id": 244,
+    "run_id": 6,
+    "stage": "q_neighbor_subtracted_aperture",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T18:12:53.634Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "aperture1272",
+    "details_sha256": "0bc7871409569ad07d22d79c2c2067c520232b4b6b8102eb62892e92cbcb3a2e"
+  },
+  {
+    "id": 245,
+    "run_id": 6,
+    "stage": "resource_monitor",
+    "status": "succeeded",
+    "recorded_at": "2026-12-10T18:12:54.372Z",
+    "details": "Shared event. Full payload retained in the upstream ledger.",
+    "archive": "aperture1272",
+    "details_sha256": "4bdc445f57deca3839dae9411c7432458d8ab19fc9824471594db20bb0233043"
+  }
+]

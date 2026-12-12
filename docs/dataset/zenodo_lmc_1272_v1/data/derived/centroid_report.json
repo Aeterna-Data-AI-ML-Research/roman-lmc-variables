@@ -1,0 +1,41 @@
+{
+  "method": "free centroids at archived flux extrema, differential against 1252",
+  "blocks": {
+    "1": {
+      "shift_ref_pixels": [
+        -0.05631494733377552,
+        -0.011458668601796056
+      ],
+      "bootstrap_interval_95": [
+        [
+          -0.1775640243967663,
+          -0.08337350472745785
+        ],
+        [
+          0.07335330182896174,
+          0.04868865075421351
+        ]
+      ],
+      "extrema_per_group": 4,
+      "boundary_fits": 0
+    },
+    "2": {
+      "shift_ref_pixels": [
+        0.05591071645454245,
+        -0.006050197563126504
+      ],
+      "bootstrap_interval_95": [
+        [
+          -0.06200376375537904,
+          -0.036285813591604835
+        ],
+        [
+          0.18472404096809936,
+          0.02115953739790269
+        ]
+      ],
+      "extrema_per_group": 4,
+      "boundary_fits": 0
+    }
+  }
+}

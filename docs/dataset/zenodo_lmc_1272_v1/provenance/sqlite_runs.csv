@@ -1,0 +1,12 @@
+id,job,status,started_at,finished_at,archive
+1,roman_1272_deposit,failed,2026-12-10T15:38:34.067Z,2026-12-10T15:38:40.049Z,deposit-run
+2,roman_1272_deposit,failed,2026-12-10T15:39:46.055Z,2026-12-10T15:44:36.902Z,deposit-run
+3,roman_1272_deposit,succeeded,2026-12-10T15:45:09.866Z,2026-12-10T15:45:23.196Z,deposit-run
+1,roman_1272_catalogs,failed,2026-12-10T14:43:33.084Z,2026-12-10T14:43:46.458Z,audit1272
+2,roman_1272_centroid,succeeded,2026-12-10T14:43:47.919Z,2026-12-10T14:50:42.506Z,audit1272
+3,roman_1272_catalogs,failed,2026-12-10T14:46:03.155Z,2026-12-10T14:46:22.032Z,audit1272
+4,roman_1272_catalogs,failed,2026-12-10T14:49:52.336Z,2026-12-10T14:50:07.218Z,audit1272
+5,roman_1272_catalogs,succeeded,2026-12-10T14:50:49.210Z,2026-12-10T14:51:05.489Z,audit1272
+6,roman_1272_catalogs,succeeded,2026-12-10T14:52:34.610Z,2026-12-10T14:52:46.729Z,audit1272
+2,roman_offline_colors,succeeded,2026-12-10T18:07:08.071Z,2026-12-10T18:08:10.828Z,aperture1272
+6,roman_offline_colors,succeeded,2026-12-10T18:12:01.799Z,2026-12-10T18:12:54.583Z,aperture1272

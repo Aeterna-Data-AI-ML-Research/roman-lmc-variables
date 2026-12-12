@@ -1,0 +1,471 @@
+[
+  {
+    "archive": "aperture1272",
+    "path": "progress.sqlite3",
+    "sha256": "b425169de62d18290ccb40935c74b96c445ece8260c329ae9611d022ca89f270",
+    "bytes": 155648,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "aperture1272",
+    "path": "q1272_aperture_exposures.csv",
+    "sha256": "f5cc2d9476bcf90f12b48fca8d112cb6d6b350cf0e50b0112b2414e54000d5ef",
+    "bytes": 5710,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "audit1272",
+    "path": "eros2_periodic_0.ecsv",
+    "sha256": "93894bf8c0d8a149d061cacaa8e0f5f7b061c8cfe6dac9a446880dca8e4135d0",
+    "bytes": 4063,
+    "fixity": "snapshot_at_build"
+  },
+  {
+    "archive": "audit1272",
+    "path": "gaia_dr3_sources_0.ecsv",
+    "sha256": "2d4f0baeb30f898a32c70a8aff93296b448c79c1343f197526a7ffe202f5319f",
+    "bytes": 342738,
+    "fixity": "snapshot_at_build"
+  },
+  {
+    "archive": "audit1272",
+    "path": "gaia_dr3_variables_0.ecsv",
+    "sha256": "60a41c4ab9edc92e44725f5078f6306a7a2e43ec4d708a79a0853944d8ca3568",
+    "bytes": 20362,
+    "fixity": "snapshot_at_build"
+  },
+  {
+    "archive": "audit1272",
+    "path": "macho_variables_0.ecsv",
+    "sha256": "80da13e794bcf31cfa178a171ed7a27f1b77e161573dee3c9fa0ebcc3203e035",
+    "bytes": 5765,
+    "fixity": "snapshot_at_build"
+  },
+  {
+    "archive": "audit1272",
+    "path": "ogle_iii_lpv_0.ecsv",
+    "sha256": "7f19e4af8f5c0a8651041cc1e0853a8b40b0cae92ca3f750bc074628a13f0f82",
+    "bytes": 5416,
+    "fixity": "snapshot_at_build"
+  },
+  {
+    "archive": "audit1272",
+    "path": "progress.sqlite3",
+    "sha256": "d65178969efb6f3ff1620bafcc0a7e3bb2c210b9cc4990283fd348057f3b548d",
+    "bytes": 28672,
+    "fixity": "snapshot_at_build"
+  },
+  {
+    "archive": "deposit",
+    "path": "catalog_report.json",
+    "sha256": "cdb28c50951859f22fe2710c0775ebc8925f91f6cb35cbe7c016e4bce4061e00",
+    "bytes": 4728,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "centroid_extrema.csv",
+    "sha256": "bfc914371e4b86dab353601af4c40ca14908dc26f8bdcae0567406fb6b5fdea9",
+    "bytes": 2632,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "centroid_report.json",
+    "sha256": "1b6d02392636671d941ea2d7251b7d39af8c0b1f709c24233047473601c5b32b",
+    "bytes": 856,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101801003001001001.asdf",
+    "sha256": "f49cceb4f845a18b0bb763f3a3ce24d6399155e76f809a48cd7278965145b570",
+    "bytes": 63577,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101801003001001009.asdf",
+    "sha256": "eef804fae0a84080fe5d1164a5840d2c830b9b1c1172ae8179089386573ba3dd",
+    "bytes": 63575,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101801003001001017.asdf",
+    "sha256": "80a1dbe45373e227400da22484e86049113e8443ac381fbea9147b44b5ed3cd7",
+    "bytes": 63579,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101801003001001032.asdf",
+    "sha256": "baa1d77e6c2e93287fb7b8c8ac96cc456cd5a4d55eaa0e00494a543dcf67af8f",
+    "bytes": 63578,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101801003001001042.asdf",
+    "sha256": "f96b3c02dabf0ac73b7a57dcc16ee2e11d8622e37811c4da766569a464b42293",
+    "bytes": 63578,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101801003001001051.asdf",
+    "sha256": "0bf1bf6000f60eaf1a7d7da9371c2e335de0e4184ded816da622ff3ecae0c191",
+    "bytes": 63575,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101801003001001066.asdf",
+    "sha256": "b5f5e0244f7736616f9b6c3d3361044c551d573abcbdc391fc830c83199f3325",
+    "bytes": 63578,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101801003001001078.asdf",
+    "sha256": "33a6967fec2836fedcf12d8f7e990263f324e4bb3b6898f54b92eac29ca4f266",
+    "bytes": 63577,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101801003001001087.asdf",
+    "sha256": "d9962e26638c41946d2a881200f11cb3526d35eddfc4229c937c9603e19c2d30",
+    "bytes": 63579,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101801003001001095.asdf",
+    "sha256": "f1fa14a0800e9e6a321bb30b7b45e307a75b46d3c7ab851e718e0fbc0611b8f5",
+    "bytes": 63578,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101801003001001107.asdf",
+    "sha256": "a8cdcf997f5fca67faed5da0bdcdd53c6156b7251ec1af257351e0a18f31e126",
+    "bytes": 63573,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101801003001001116.asdf",
+    "sha256": "89b1a1d8532b1286bf42c1e2d46ccefc96c4df9c3628a136597d14a806741d7a",
+    "bytes": 63576,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101801003001001125.asdf",
+    "sha256": "82fb06ef248593970c223022d8d18a77f0e1c615935131ff563f4a2e1801dd8f",
+    "bytes": 63576,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101801003001001139.asdf",
+    "sha256": "620d49605f98346925c922a17c5c625096859c2d5f63f7ddad268302f8ca3f65",
+    "bytes": 63577,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101801003001001147.asdf",
+    "sha256": "4fbd906de2d8e2cb85deb16a4b881e4eda7e403f4471880a3be72d38966e77fd",
+    "bytes": 63579,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101801003001001156.asdf",
+    "sha256": "050d3036964cada093c00a4b700b86003eae870c5fe9219a4ad8b4114dc2e795",
+    "bytes": 63578,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101801003001001173.asdf",
+    "sha256": "512f7089dc82694930d430236a930b8ffb71663316d6ad1ccc0d2bc044e75019",
+    "bytes": 63579,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101801003001001187.asdf",
+    "sha256": "d0ccb021e3d717c6c46f2c0f6ed92c4297b3e3f3c6c57abb580605b095e1f0d6",
+    "bytes": 63578,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101801003001001197.asdf",
+    "sha256": "6bac3e6514443b9209f7326d7dddbcc8eef2c5c4cd11b975a6af86bdab43e46c",
+    "bytes": 63577,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101801003001001206.asdf",
+    "sha256": "faf4330af76c7d1ce6edbcd2f7fc65bc14e5d4a298ddb616b400398fbfe4cdbe",
+    "bytes": 63577,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101801003001001216.asdf",
+    "sha256": "a174a23a6920e07045bc7a591940ebf47b72fbaf843250d05a420bef80f5881d",
+    "bytes": 63578,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101802001001001001.asdf",
+    "sha256": "9f1750321a3dc7dbc05c5ca635b2ea6d5d50eb8d9e775c20a5584aa484c330b9",
+    "bytes": 63577,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101802001001001026.asdf",
+    "sha256": "cb89471d919af5805a6345db75062ce91879cd03e451072f5fba136420380007",
+    "bytes": 63577,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101802001001001051.asdf",
+    "sha256": "e26c77819eab2b7eae89355aea61de0692e1611a751a684c9ac7af93f0e91147",
+    "bytes": 63576,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101802001001001089.asdf",
+    "sha256": "e7c2fa6a3d6117d9a2df8e45af0c50eeb7d3cefa0cf42fe2d32dbfc5df2a6583",
+    "bytes": 63574,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101802001001001136.asdf",
+    "sha256": "87949881273d14bfdf468b8bae1fb29cadf4e4b42126436aa00df8aadc620419",
+    "bytes": 63575,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101802001001001173.asdf",
+    "sha256": "ddae55fd155e55bdba57bd09fd3951d77fa7f38d8ef9592ea9d0c6d62732804c",
+    "bytes": 63573,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101802001001001197.asdf",
+    "sha256": "e68f4db4db30f8e190c10d7f45f1b9414281ff336e67be1ee1d8e67bf4875bb9",
+    "bytes": 63572,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101802001001002005.asdf",
+    "sha256": "23811b08238b86e38766d2f3085bf8dd480f402241970cc6af6f468375cd05ba",
+    "bytes": 63577,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101802001001002039.asdf",
+    "sha256": "726bc957eeb8b79d459e32aee33aa4cb9fa73e5b6e49d060ad2bf28151b23117",
+    "bytes": 63574,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101802001001002072.asdf",
+    "sha256": "ca248f8148a4039b0a9b0e429b9cf731313ee35d9c1add10749b944c8702557e",
+    "bytes": 63573,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101802001001002106.asdf",
+    "sha256": "1b5a8d90f27757623bedffe1153f44c338cd192b44fd9bf93e133751a6ea871e",
+    "bytes": 63574,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101802001001002133.asdf",
+    "sha256": "15767fcf3cfd1447f19df042467e3671f56c73076f2ff0ae6fd1a364924e93c0",
+    "bytes": 63572,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101802001001002159.asdf",
+    "sha256": "00f680a9c896ae147ac1ca6aeed4f642a3fce52a90d3b900a03871e11d2161fa",
+    "bytes": 63576,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101802001001002194.asdf",
+    "sha256": "c724d16c6bf320c6ddbe27dcbffe2007bc6dec623c98ffd3070cde9ea177fc67",
+    "bytes": 63576,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101802001001002195.asdf",
+    "sha256": "9dd881657494e1443df7a918fe9c42a20af70a3f98f50695d5585395a3147d2b",
+    "bytes": 63574,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101802001001002196.asdf",
+    "sha256": "2c6282bb161bc5d208bd78f5cf49e584bc16b1d7c5dd78a3e14827911f834ae7",
+    "bytes": 63577,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101802001001002198.asdf",
+    "sha256": "bfde33624c5f83a528015ad2145e91d89dcd3ab5610254f6d4321ac7742816c2",
+    "bytes": 63576,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101802001001003026.asdf",
+    "sha256": "539cabe43c54c094fba35ff6e03d2118b768f4e777735506be4d3d76c1560dad",
+    "bytes": 63572,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101802001001003050.asdf",
+    "sha256": "b9c8da1d29283f960afda3e6040968e15581bc0d92d08d21566b74387345b91a",
+    "bytes": 63577,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101802001001003074.asdf",
+    "sha256": "2dbf58f344cd474a1d47d625fa387a5348d32be8a94b0f39e0892e6ed96c1a63",
+    "bytes": 63577,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101802001001003120.asdf",
+    "sha256": "2fb038aea072b97171d9d2c41bb927ab6055bff2ee80c299e9e39cf904faaca1",
+    "bytes": 63576,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101802001001003146.asdf",
+    "sha256": "46079bb59ad9f7651635cd9f58ec2823846983ed9cc2265ca2eb56ef870664ee",
+    "bytes": 63574,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101802001001003173.asdf",
+    "sha256": "ada6500e83d98cc9e319026a3af0057508815be07c895639530afa374b9c433b",
+    "bytes": 63577,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "cutouts/0101802001001003216.asdf",
+    "sha256": "8d8472dd2068309ce56a239df54294498e08ec760b3d8abdea812250893dd71f",
+    "bytes": 63576,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "light_curves.csv",
+    "sha256": "9115763ca0b4f84020fa40f51b4173aa9202efc1893bd066bd9af3da531db724",
+    "bytes": 41307,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit",
+    "path": "scene_manifest.json",
+    "sha256": "785ba11bee6baafca5110289631efd970e175267acea43e89ddcbbc78ce17fce",
+    "bytes": 32883,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "deposit-run",
+    "path": "progress.sqlite3",
+    "sha256": "abaddbf760329c2c6d79ac51d56791efc205588c2a074f47a1fd2e882b99b25c",
+    "bytes": 16384,
+    "fixity": "snapshot_at_build"
+  },
+  {
+    "archive": "discovery",
+    "path": "lmc-1272/files/card_LMC_1272.png",
+    "sha256": "86e3da38479462c7da4cd43ba801421e6dbb651eea5788cd8d51a816af22c038",
+    "bytes": 848799,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "discovery",
+    "path": "lmc-1272/files/finder.png",
+    "sha256": "8627c4cfda1ee382b8c0a7baa45fbf0ba0c7b7f40ebaebac1883e7740e11c5f0",
+    "bytes": 7216,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "discovery",
+    "path": "lmc-1272/files/measurements.json",
+    "sha256": "a598290add66018e84cf1507b818bb501432083912801fdc4c8fa1ea296f5456",
+    "bytes": 8162,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "q1272",
+    "path": "q_1272_coverage.json",
+    "sha256": "d54bd259e7de51d2f275f4fc0676d5bd7998f0f4bd04c63bf276d99b7ac8470a",
+    "bytes": 30866,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "q1272",
+    "path": "q_1272_manifest.json",
+    "sha256": "3b4d95b1af67bb9f2a7f7b8de02d2503ea548a826f026536aa6e869a77d5bb10",
+    "bytes": 8492,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "q1272",
+    "path": "q_1272_retry_manifest.json",
+    "sha256": "700e0221cf384b6e0b0f7d8e4f5a19a75e1edd8a463d759b23c72eaed439c2f8",
+    "bytes": 7432,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "q1272",
+    "path": "q_1272_sed.json",
+    "sha256": "354c95760f002637ca458e227caee865beb9097d6ed04c82c9358cd1925602bb",
+    "bytes": 29733,
+    "fixity": "upstream_manifest"
+  },
+  {
+    "archive": "q1272",
+    "path": "roman-lmc-1272-dataset-q-supplement.zip",
+    "sha256": "ccc1068beab33f4bf32e002b14fa92777fe8a861350f3106f2e5f777a5a50b99",
+    "bytes": 4625430,
+    "fixity": "upstream_manifest"
+  }
+]

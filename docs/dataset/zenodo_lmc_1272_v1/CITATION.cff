@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite this dataset and the Roman commissioning observations."
+title: "Roman LMC-1272 — LMC commissioning light curves, multiband photometry, and validation data"
+type: dataset
+authors:
+  - family-names: Zavdi
+    given-names: Moran
+    affiliation: "Independent Researcher, Tel Aviv, Israel"
+    orcid: "https://orcid.org/0009-0006-0494-9741"
+version: "1.0.0"
+license: CC-BY-4.0
+url: "https://github.com/Aeterna-Data-AI-ML-Research/roman-lmc-variables/tree/main/docs/dataset/zenodo_lmc_1272_v1"

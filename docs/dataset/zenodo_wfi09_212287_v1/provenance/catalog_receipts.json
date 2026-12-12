@@ -1,0 +1,32 @@
+[
+  {
+    "file": "gaia_dr3_full.json",
+    "bytes": 7279,
+    "sha256": "5405a2c37ab536348d44167c1f550f6630856171de9af8e10cb7590aadad9a68",
+    "status": 200,
+    "response_body_sha256": "0ef565a2b2740da69eed3bdbc46de64979cec5d5fc77ba78ffac8bf39c775979"
+  },
+  {
+    "file": "ogle_iv_ecl.json",
+    "bytes": 890,
+    "sha256": "0eb1fac53bfec4e55726a6e0568a1ea774983325f008b647478a68d828ac4f93",
+    "status": null,
+    "response_body_sha256": null,
+    "endpoint": "https://www.astrouw.edu.pl/ogle/ogle4/OCVS/lmc/ecl/ident.dat"
+  },
+  {
+    "file": "ogle_ocs-skvo.science.upjs.sk.json",
+    "bytes": 1241,
+    "sha256": "4d815b5eaf8797c02e6d52aca011e19188fcb5b53d8339bb18554521d44df177",
+    "status": 200,
+    "response_body_sha256": "49c279687141767876698e73eca2cb6e2ca1de1247567879d3104bb83671ecc7"
+  },
+  {
+    "file": "vizier-212287.json",
+    "bytes": 25224,
+    "sha256": "172ab2dfd408ddda3636fba36ba2ae3f2b2c2558917cbf4f6225cc36bb3f1d4f",
+    "status": 200,
+    "response_body_sha256": "855d43c67a7f6f488930f3c1d05c46e862243c26214c2920ed97059425e37409",
+    "target_request": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=II%2F247%2CJ%2FApJ%2F663%2F249%2CJ%2FA%2BA%2F566%2FA43%2CII%2F375%2Fvmc_dr6&-c=80.27708535783702+-69.23790119389882&-c.rs=2.0&-out.max=200&-out.add=_r%2C_RAJ2000%2C_DEJ2000&-out=%2A%2A"
+  }
+]

@@ -1,0 +1,188 @@
+table,column,unit,description
+cutouts/manifest.csv,visit,text,Roman visit identifier. Read as a string to preserve initial zeroes.
+cutouts/manifest.csv,product,text,Archived parent Roman Level 2 product filename.
+cutouts/manifest.csv,program_id,text,Roman commissioning program identifier.
+cutouts/manifest.csv,detector,text,Roman WFI detector identifier.
+cutouts/manifest.csv,filter,text,Roman WFI filter identifier.
+cutouts/manifest.csv,utc,UTC ISO 8601,Archived exposure start timestamp or Q timestamp as recorded by the acquisition.
+cutouts/manifest.csv,cohort,text,Acquisition cohort defined in the README.
+cutouts/manifest.csv,format,text,Native file representation. npz_row indexes an array in the named NPZ.
+cutouts/manifest.csv,width_px,pixel,Cutout width.
+cutouts/manifest.csv,height_px,pixel,Cutout height.
+cutouts/manifest.csv,bundle_path,text,Path within the full release.
+cutouts/manifest.csv,row_index,dimensionless,"Zero-based native array row index, shared by data, err, dq, origins and visit."
+cutouts/manifest.csv,sha256,text,SHA-256 of the packaged file.
+cutouts/manifest.csv,parent_cloud,text,Archived cloud host and object path for the parent product.
+cutouts/manifest.csv,parent_etag,text,Archived parent HTTP entity tag.
+cutouts/manifest.csv,source_pack_sha256,text,SHA-256 of the upstream multi-source pack from which the target was extracted.
+cutouts/manifest.csv,header_sha256,text,SHA-256 of the original ASDF header byte prefix.
+data/derived/calibration/wfi08_calibration_holdout.csv,comparison,text,Local comparison-star identifier.
+data/derived/calibration/wfi08_calibration_holdout.csv,visits,count,Number of exposures represented by the summary.
+data/derived/calibration/wfi08_calibration_holdout.csv,raw_median,dimensionless,Median uncalibrated wing/core flux ratio.
+data/derived/calibration/wfi08_calibration_holdout.csv,static_median,dimensionless,Median constant-gain wing/core flux ratio.
+data/derived/calibration/wfi08_calibration_holdout.csv,visit_gain_median,dimensionless,Median visit-gain calibrated wing/core flux ratio.
+data/derived/calibration/wfi08_calibration_holdout.csv,static_relative_mad,dimensionless,Relative median absolute deviation after constant gain calibration.
+data/derived/calibration/wfi08_calibration_holdout.csv,visit_gain_relative_mad,dimensionless,Relative median absolute deviation after visit gain calibration.
+data/derived/calibration/wfi08_calibration_scene_geometry.csv,visit,text,Roman visit identifier. Read as a string to preserve initial zeroes.
+data/derived/calibration/wfi08_calibration_scene_geometry.csv,usable_core_pixels,count,Unmasked native pixels in the modeled WFI08 core.
+data/derived/calibration/wfi08_calibration_scene_geometry.csv,expanded_reduced_chi2,dimensionless,Reduced chi-square for the expanded scene.
+data/derived/calibration/wfi08_calibration_scene_geometry.csv,two_component_reduced_chi2,dimensionless,Reduced chi-square for the two-component scene.
+data/derived/calibration/wfi08_calibration_scene_geometry.csv,two_component_wing_template_fraction,dimensionless,Template retained in the two-component wing fit.
+data/derived/calibration/wfi08_calibration_stars.csv,comparison,text,Local comparison-star identifier.
+data/derived/calibration/wfi08_calibration_stars.csv,ra_deg,degree,ICRS right ascension.
+data/derived/calibration/wfi08_calibration_stars.csv,dec_deg,degree,ICRS declination.
+data/derived/calibration/wfi08_calibration_stars.csv,target_distance_px,pixel,Distance from the target in native detector pixels.
+data/derived/calibration/wfi08_calibration_stars.csv,group,text,Flux-extrema group or comparison-star calibration partition.
+data/derived/calibration/wfi08_calibration_stars.csv,strict_visits,count,Visits passing the strict-core fit.
+data/derived/calibration/wfi08_calibration_stars.csv,paired_visits,count,Visits with both wing and core fits.
+data/derived/calibration/wfi08_calibration_stars.csv,strict_flux_median,DN/s,Median strict-core comparison-star rate.
+data/derived/calibration/wfi08_calibration_stars.csv,strict_relative_mad,dimensionless,Relative median absolute deviation of comparison strict-core flux.
+data/derived/calibration/wfi08_calibration_stars.csv,paired_wing_to_core_median,dimensionless,Median paired wing/core flux ratio.
+data/derived/neighbor_leakage.csv,source,text,Internal Roman target identifier.
+data/derived/neighbor_leakage.csv,component,text,Scene component label. The first component in the archive is the target.
+data/derived/neighbor_leakage.csv,separation_arcsec,arcsec,Scene component separation from the target.
+data/derived/neighbor_leakage.csv,median_in_frame_psf_fraction,dimensionless,Median fraction of the modeled PSF in the scene.
+data/derived/neighbor_leakage.csv,alt_response_q95,dimensionless,95th percentile of the absolute alternate-PSF leakage response.
+data/derived/neighbor_leakage.csv,measured_visits,count,Number of usable scene measurements.
+data/derived/neighbor_leakage.csv,neighbor_semiamplitude_relative_target_pp,percentage point,Neighbor modulation relative to the target median.
+data/derived/neighbor_leakage.csv,projected_blend_fraction,dimensionless,Predicted contaminating amplitude divided by the target amplitude.
+data/derived/neighbor_leakage.csv,neighbor_coherent_score,dimensionless,Square root of the nonnegative coherent fit improvement.
+data/derived/strict/wfi08_mask_replay.csv,clean_visit,text,Visit supplying originally usable pixels.
+data/derived/strict/wfi08_mask_replay.csv,donor_visit,text,Visit supplying the imposed bad-core mask.
+data/derived/strict/wfi08_mask_replay.csv,pixel_phase_distance,pixel,Distance between clean and donor pointing phases.
+data/derived/strict/wfi08_mask_replay.csv,newly_masked_pixels,count,Pixels added to the mask by applying a donor pattern.
+data/derived/strict/wfi08_mask_replay.csv,accepted,boolean,Original mask-replay measurement accepted.
+data/derived/strict/wfi08_mask_replay.csv,paired_flux_change_pp,percentage point,Paired flux change relative to the clean fit.
+data/derived/wing/wfi08_mask_replay.csv,clean_visit,text,Visit supplying originally usable pixels.
+data/derived/wing/wfi08_mask_replay.csv,donor_visit,text,Visit supplying the imposed bad-core mask.
+data/derived/wing/wfi08_mask_replay.csv,pixel_phase_distance,pixel,Distance between clean and donor pointing phases.
+data/derived/wing/wfi08_mask_replay.csv,newly_masked_pixels,count,Pixels added to the mask by applying a donor pattern.
+data/derived/wing/wfi08_mask_replay.csv,accepted,boolean,Original mask-replay measurement accepted.
+data/derived/wing/wfi08_mask_replay.csv,paired_flux_change_pp,percentage point,Paired flux change relative to the clean fit.
+data/derived/wing/wfi08_mask_replay.csv,wing_accepted,boolean,Fixed-wing mask-replay measurement accepted.
+data/derived/wing/wfi08_mask_replay.csv,wing_paired_flux_change_pp,percentage point,Fixed-wing paired flux change relative to the clean fit.
+data/multiband/bands.csv,filter,text,Roman WFI filter identifier.
+data/multiband/bands.csv,product,text,Archived parent Roman Level 2 product filename.
+data/multiband/bands.csv,detector,text,Roman WFI detector identifier.
+data/multiband/bands.csv,utc,UTC ISO 8601,Archived exposure start timestamp or Q timestamp as recorded by the acquisition.
+data/multiband/bands.csv,status,text,"Archived acquisition, photometry, or execution status."
+data/multiband/bands.csv,reason,text,Archived explanation of the status.
+data/multiband/bands.csv,flux_microjy,uJy,"Recorded F-nu estimate, including a sub-threshold estimate where available."
+data/multiband/bands.csv,error_microjy,uJy,Paired one-sigma flux uncertainty.
+data/multiband/bands.csv,ab_mag,mag (AB),AB-system apparent magnitude.
+data/multiband/bands.csv,ab_mag_error,mag (AB),Paired magnitude uncertainty.
+data/multiband/bands.csv,ab_mag_error_origin,text,Archived uncertainty or propagation through AB magnitude from the same flux error.
+data/multiband/bands.csv,upper_3sigma_microjy,uJy,Archived three-sigma upper limit.
+data/multiband/bands.csv,flagged_core_pixels,count,Native nonzero-DQ pixels in the recorded target core.
+data/multiband/exposures.csv,source,text,Internal Roman target identifier.
+data/multiband/exposures.csv,filter,text,Roman WFI filter identifier.
+data/multiband/exposures.csv,product,text,Archived parent Roman Level 2 product filename.
+data/multiband/exposures.csv,utc,UTC ISO 8601,Archived exposure start timestamp or Q timestamp as recorded by the acquisition.
+data/multiband/exposures.csv,status,text,"Archived acquisition, photometry, or execution status."
+data/multiband/exposures.csv,flux_microjy,uJy,"Recorded F-nu estimate, including a sub-threshold estimate where available."
+data/multiband/exposures.csv,error_microjy,uJy,Paired one-sigma flux uncertainty.
+data/multiband/exposures.csv,upper_3sigma_microjy,uJy,Archived three-sigma upper limit.
+data/multiband/exposures.csv,ab_mag,mag (AB),AB-system apparent magnitude.
+data/multiband/exposures.csv,ab_mag_error,mag (AB),Paired magnitude uncertainty.
+data/multiband/exposures.csv,heldout_core_floor_fraction,dimensionless,Fractional PSF-core systematic floor from held-out stars.
+data/multiband/exposures.csv,core_calibrators,count,Comparison stars available to the core error estimate.
+data/multiband/exposures.csv,core_floor_microjy,uJy,PSF-core systematic uncertainty contribution.
+data/multiband/exposures.csv,psf_split_microjy,uJy,Flux difference attributable to independent PSF training splits.
+data/multiband/exposures.csv,rate,DN/s,Weighted native aperture rate.
+data/multiband/exposures.csv,formal,DN/s,Propagated formal aperture rate uncertainty.
+data/multiband/exposures.csv,contamination,DN/s,Modeled neighbor contribution to the aperture rate.
+data/multiband/exposures.csv,throughput,dimensionless,Estimated aperture throughput.
+data/multiband/exposures.csv,core_inflation,dimensionless,Error inflation factor from core checks.
+data/multiband/exposures.csv,full_scene_chi2,dimensionless,Archived full-scene fit statistic.
+data/multiband/exposures.csv,shift,pixel,JSON-style pair of fitted native-pixel X and Y shifts.
+data/multiband/exposures.csv,ab_mag_error_origin,text,Archived uncertainty or propagation through AB magnitude from the same flux error.
+data/multiband/exposures.csv,reason,text,Archived explanation of the status.
+data/timeseries/calibration/wfi08_calibration_visits.csv,visit,text,Roman visit identifier. Read as a string to preserve initial zeroes.
+data/timeseries/calibration/wfi08_calibration_visits.csv,elapsed_hours,h,Elapsed time on the WFI08 reduction's relative clock.
+data/timeseries/calibration/wfi08_calibration_visits.csv,strict_core_flux,DN/s,Fitted native rate.
+data/timeseries/calibration/wfi08_calibration_visits.csv,expanded_core_flux,DN/s,Fitted native rate.
+data/timeseries/calibration/wfi08_calibration_visits.csv,comparison_stars,count,Comparison stars contributing to the visit gain.
+data/timeseries/calibration/wfi08_calibration_visits.csv,visit_gain,dimensionless,Relative wing-to-core throughput correction for the visit.
+data/timeseries/calibration/wfi08_calibration_visits.csv,two_component_flux,DN/s,Fitted native rate.
+data/timeseries/calibration/wfi08_calibration_visits.csv,two_component_error,DN/s,Paired one-sigma rate uncertainty.
+data/timeseries/calibration/wfi08_calibration_visits.csv,two_component_response,dimensionless,Response to a synthetic source in this arm.
+data/timeseries/calibration/wfi08_calibration_visits.csv,expanded_scene_flux,DN/s,Fitted native rate.
+data/timeseries/calibration/wfi08_calibration_visits.csv,expanded_scene_error,DN/s,Paired one-sigma rate uncertainty.
+data/timeseries/calibration/wfi08_calibration_visits.csv,expanded_scene_response,dimensionless,Response to a synthetic source in this arm.
+data/timeseries/calibration/wfi08_calibration_visits.csv,constant_gain_only_flux,DN/s,Fitted native rate.
+data/timeseries/calibration/wfi08_calibration_visits.csv,constant_gain_only_error,DN/s,Paired one-sigma rate uncertainty.
+data/timeseries/calibration/wfi08_calibration_visits.csv,constant_gain_only_response,dimensionless,Response to a synthetic source in this arm.
+data/timeseries/calibration/wfi08_calibration_visits.csv,expanded_constant_gain_flux,DN/s,Fitted native rate.
+data/timeseries/calibration/wfi08_calibration_visits.csv,expanded_constant_gain_error,DN/s,Paired one-sigma rate uncertainty.
+data/timeseries/calibration/wfi08_calibration_visits.csv,expanded_constant_gain_response,dimensionless,Response to a synthetic source in this arm.
+data/timeseries/calibration/wfi08_calibration_visits.csv,expanded_visit_gain_flux,DN/s,Fitted native rate.
+data/timeseries/calibration/wfi08_calibration_visits.csv,expanded_visit_gain_error,DN/s,Paired one-sigma rate uncertainty.
+data/timeseries/calibration/wfi08_calibration_visits.csv,expanded_visit_gain_response,dimensionless,Response to a synthetic source in this arm.
+data/timeseries/native_neighbors.csv,visit,text,Roman visit identifier. Read as a string to preserve initial zeroes.
+data/timeseries/native_neighbors.csv,utc,UTC ISO 8601,Archived exposure start timestamp or Q timestamp as recorded by the acquisition.
+data/timeseries/native_neighbors.csv,detector,text,Roman WFI detector identifier.
+data/timeseries/native_neighbors.csv,cohort,text,Acquisition cohort defined in the README.
+data/timeseries/native_neighbors.csv,model,text,Native-pixel fit variant.
+data/timeseries/native_neighbors.csv,component,text,Scene component label. The first component in the archive is the target.
+data/timeseries/native_neighbors.csv,flux,DN/s,Summed native aperture or fitted scene rate.
+data/timeseries/native_neighbors.csv,flux_error,DN/s,Paired formal rate uncertainty.
+data/timeseries/native_neighbors.csv,usable,boolean,Fit is usable under the archived scene rule.
+data/timeseries/native_neighbors.csv,alternate_response,dimensionless,Modeled leakage response with an alternate PSF.
+data/timeseries/native_neighbors.csv,psf_support,dimensionless,Fraction of the modeled PSF supported by the pixels.
+data/timeseries/native_neighbors.csv,local_dx_px,pixel,Measured local registration shift along detector X.
+data/timeseries/native_neighbors.csv,local_dy_px,pixel,Measured local registration shift along detector Y.
+data/timeseries/native_target.csv,visit,text,Roman visit identifier. Read as a string to preserve initial zeroes.
+data/timeseries/native_target.csv,utc,UTC ISO 8601,Archived exposure start timestamp or Q timestamp as recorded by the acquisition.
+data/timeseries/native_target.csv,detector,text,Roman WFI detector identifier.
+data/timeseries/native_target.csv,cohort,text,Acquisition cohort defined in the README.
+data/timeseries/native_target.csv,model,text,Native-pixel fit variant.
+data/timeseries/native_target.csv,component,text,Scene component label. The first component in the archive is the target.
+data/timeseries/native_target.csv,flux,DN/s,Summed native aperture or fitted scene rate.
+data/timeseries/native_target.csv,flux_error,DN/s,Paired formal rate uncertainty.
+data/timeseries/native_target.csv,usable,boolean,Fit is usable under the archived scene rule.
+data/timeseries/native_target.csv,alternate_response,dimensionless,Modeled leakage response with an alternate PSF.
+data/timeseries/native_target.csv,psf_support,dimensionless,Fraction of the modeled PSF supported by the pixels.
+data/timeseries/native_target.csv,local_dx_px,pixel,Measured local registration shift along detector X.
+data/timeseries/native_target.csv,local_dy_px,pixel,Measured local registration shift along detector Y.
+data/timeseries/published_relative_f146.csv,cohort,text,Acquisition cohort defined in the README.
+data/timeseries/published_relative_f146.csv,visit,text,Roman visit identifier. Read as a string to preserve initial zeroes.
+data/timeseries/published_relative_f146.csv,utc,UTC ISO 8601,Archived exposure start timestamp or Q timestamp as recorded by the acquisition.
+data/timeseries/published_relative_f146.csv,relative_f146_flux,dimensionless,Publication flux divided by the median accepted WFI09 scene rate.
+data/timeseries/published_relative_f146.csv,relative_f146_error,dimensionless,Formal uncertainty on the same median-normalized scale.
+data/timeseries/strict/wfi08_visit_photometry.csv,visit,text,Roman visit identifier. Read as a string to preserve initial zeroes.
+data/timeseries/strict/wfi08_visit_photometry.csv,utc,UTC ISO 8601,Archived exposure start timestamp or Q timestamp as recorded by the acquisition.
+data/timeseries/strict/wfi08_visit_photometry.csv,elapsed_hours,h,Elapsed time on the WFI08 reduction's relative clock.
+data/timeseries/strict/wfi08_visit_photometry.csv,masked_core_pixels,count,Masked native pixels in the WFI08 target core.
+data/timeseries/strict/wfi08_visit_photometry.csv,strict_core_flux,DN/s,Fitted native rate.
+data/timeseries/strict/wfi08_visit_photometry.csv,strict_core_error,DN/s,Paired one-sigma rate uncertainty.
+data/timeseries/strict/wfi08_visit_photometry.csv,strict_core_response,dimensionless,Response to a synthetic source in this arm.
+data/timeseries/strict/wfi08_visit_photometry.csv,partial_core_flux,DN/s,Fitted native rate.
+data/timeseries/strict/wfi08_visit_photometry.csv,partial_core_error,DN/s,Paired one-sigma rate uncertainty.
+data/timeseries/strict/wfi08_visit_photometry.csv,partial_core_response,dimensionless,Response to a synthetic source in this arm.
+data/timeseries/wcs_aperture.csv,visit,text,Roman visit identifier. Read as a string to preserve initial zeroes.
+data/timeseries/wcs_aperture.csv,utc,UTC ISO 8601,Archived exposure start timestamp or Q timestamp as recorded by the acquisition.
+data/timeseries/wcs_aperture.csv,detector,text,Roman WFI detector identifier.
+data/timeseries/wcs_aperture.csv,cohort,text,Acquisition cohort defined in the README.
+data/timeseries/wcs_aperture.csv,flux,DN/s,Summed native aperture or fitted scene rate.
+data/timeseries/wcs_aperture.csv,flux_error,DN/s,Paired formal rate uncertainty.
+data/timeseries/wcs_aperture.csv,phase_x,dimensionless,Fractional detector X coordinate.
+data/timeseries/wcs_aperture.csv,phase_y,dimensionless,Fractional detector Y coordinate.
+data/timeseries/wing/wfi08_visit_photometry.csv,visit,text,Roman visit identifier. Read as a string to preserve initial zeroes.
+data/timeseries/wing/wfi08_visit_photometry.csv,utc,UTC ISO 8601,Archived exposure start timestamp or Q timestamp as recorded by the acquisition.
+data/timeseries/wing/wfi08_visit_photometry.csv,elapsed_hours,h,Elapsed time on the WFI08 reduction's relative clock.
+data/timeseries/wing/wfi08_visit_photometry.csv,masked_core_pixels,count,Masked native pixels in the WFI08 target core.
+data/timeseries/wing/wfi08_visit_photometry.csv,strict_core_flux,DN/s,Fitted native rate.
+data/timeseries/wing/wfi08_visit_photometry.csv,strict_core_error,DN/s,Paired one-sigma rate uncertainty.
+data/timeseries/wing/wfi08_visit_photometry.csv,strict_core_response,dimensionless,Response to a synthetic source in this arm.
+data/timeseries/wing/wfi08_visit_photometry.csv,partial_core_flux,DN/s,Fitted native rate.
+data/timeseries/wing/wfi08_visit_photometry.csv,partial_core_error,DN/s,Paired one-sigma rate uncertainty.
+data/timeseries/wing/wfi08_visit_photometry.csv,partial_core_response,dimensionless,Response to a synthetic source in this arm.
+data/timeseries/wing/wfi08_visit_photometry.csv,fixed_wings_flux,DN/s,Fitted native rate.
+data/timeseries/wing/wfi08_visit_photometry.csv,fixed_wings_error,DN/s,Paired one-sigma rate uncertainty.
+data/timeseries/wing/wfi08_visit_photometry.csv,fixed_wings_response,dimensionless,Response to a synthetic source in this arm.
+provenance/sqlite_runs.csv,id,text,Original SQLite run identifier within the archive.
+provenance/sqlite_runs.csv,job,text,Original SQLite job name.
+provenance/sqlite_runs.csv,status,text,"Archived acquisition, photometry, or execution status."
+provenance/sqlite_runs.csv,started_at,UTC ISO 8601,Original SQLite run start.
+provenance/sqlite_runs.csv,finished_at,UTC ISO 8601,Original SQLite run finish.
+provenance/sqlite_runs.csv,archive,text,Original archive key used alongside the SQLite ID.

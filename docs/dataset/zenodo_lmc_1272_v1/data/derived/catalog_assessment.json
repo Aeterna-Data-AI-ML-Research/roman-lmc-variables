@@ -1,0 +1,179 @@
+{
+  "ra_deg": 80.08874886378563,
+  "dec_deg": -69.21384381868442,
+  "search_radius_arcsec": 30,
+  "matching_radius_arcsec": 2,
+  "catalogs": {
+    "gaia_dr3_variables": {
+      "catalog": "I/358/varisum",
+      "mirror": "vizier.cfa.harvard.edu",
+      "status": "completed",
+      "tables": [
+        {
+          "table": "I/358/varisum",
+          "rows": 4,
+          "within_2_arcsec": 0,
+          "matches": [],
+          "nearest_arcsec": 12.07688391614281,
+          "nearest_id": "4658273910973452544",
+          "sha256": "60a41c4ab9edc92e44725f5078f6306a7a2e43ec4d708a79a0853944d8ca3568"
+        }
+      ],
+      "errors": [
+        {
+          "host": "vizier.cds.unistra.fr",
+          "error": "HTTPError"
+        }
+      ]
+    },
+    "gaia_dr3_sources": {
+      "catalog": "I/355/gaiadr3",
+      "mirror": "vizier.cfa.harvard.edu",
+      "status": "completed",
+      "tables": [
+        {
+          "table": "I/355/gaiadr3",
+          "rows": 260,
+          "within_2_arcsec": 0,
+          "matches": [],
+          "nearest_arcsec": 2.5340655438638717,
+          "nearest_id": "4658273906686023168",
+          "sha256": "2d4f0baeb30f898a32c70a8aff93296b448c79c1343f197526a7ffe202f5319f"
+        }
+      ],
+      "errors": [
+        {
+          "host": "vizier.cds.unistra.fr",
+          "error": "HTTPError"
+        }
+      ]
+    },
+    "macho_variables": {
+      "catalog": "II/247",
+      "mirror": "vizier.cfa.harvard.edu",
+      "status": "completed",
+      "tables": [
+        {
+          "table": "II/247/machovar",
+          "rows": 1,
+          "within_2_arcsec": 0,
+          "matches": [],
+          "nearest_arcsec": 28.439879178183283,
+          "nearest_id": "80.6469.135",
+          "sha256": "80da13e794bcf31cfa178a171ed7a27f1b77e161573dee3c9fa0ebcc3203e035"
+        }
+      ],
+      "errors": [
+        {
+          "host": "vizier.cds.unistra.fr",
+          "error": "HTTPError"
+        }
+      ]
+    },
+    "macho_eclipsers": {
+      "catalog": "J/ApJ/663/249/table1",
+      "mirror": "vizier.cfa.harvard.edu",
+      "status": "completed",
+      "tables": [],
+      "errors": [
+        {
+          "host": "vizier.cds.unistra.fr",
+          "error": "HTTPError"
+        }
+      ]
+    },
+    "ogle_iii_lpv": {
+      "catalog": "J/AcA/59/239/catalog",
+      "mirror": "vizier.cfa.harvard.edu",
+      "status": "completed",
+      "tables": [
+        {
+          "table": "J/AcA/59/239/catalog",
+          "rows": 3,
+          "within_2_arcsec": 0,
+          "matches": [],
+          "nearest_arcsec": 12.16460854084933,
+          "nearest_id": "42831",
+          "sha256": "7f19e4af8f5c0a8651041cc1e0853a8b40b0cae92ca3f750bc074628a13f0f82"
+        }
+      ],
+      "errors": [
+        {
+          "host": "vizier.cds.unistra.fr",
+          "error": "HTTPError"
+        }
+      ]
+    },
+    "eros2_periodic": {
+      "catalog": "J/A+A/566/A43",
+      "mirror": "vizier.cfa.harvard.edu",
+      "status": "completed",
+      "tables": [
+        {
+          "table": "J/A+A/566/A43/table2",
+          "rows": 3,
+          "within_2_arcsec": 0,
+          "matches": [],
+          "nearest_arcsec": 21.693240407356264,
+          "nearest_id": "lm0010k24877",
+          "sha256": "93894bf8c0d8a149d061cacaa8e0f5f7b061c8cfe6dac9a446880dca8e4135d0"
+        }
+      ],
+      "errors": [
+        {
+          "host": "vizier.cds.unistra.fr",
+          "error": "HTTPError"
+        }
+      ]
+    },
+    "ogle_rrlyr": {
+      "status": "completed",
+      "rows": 41471,
+      "nearest_id": "OGLE-LMC-RRLYR-11912",
+      "nearest_arcsec": 13.970749923992448,
+      "within_2_arcsec": 0
+    },
+    "ogle_cep": {
+      "status": "completed",
+      "rows": 4713,
+      "nearest_id": "OGLE-LMC-CEP-1609",
+      "nearest_arcsec": 183.66557840533426,
+      "within_2_arcsec": 0
+    },
+    "ogle_ecl": {
+      "status": "completed",
+      "rows": 63252,
+      "nearest_id": "OGLE-LMC-ELL-02666",
+      "nearest_arcsec": 28.231566733549517,
+      "within_2_arcsec": 0
+    },
+    "ogle_dsct": {
+      "status": "completed",
+      "rows": 15256,
+      "nearest_id": "OGLE-LMC-DSCT-08529",
+      "nearest_arcsec": 75.54715927812073,
+      "within_2_arcsec": 0
+    },
+    "ogle_t2cep": {
+      "status": "completed",
+      "rows": 291,
+      "nearest_id": "OGLE-LMC-T2CEP-097",
+      "nearest_arcsec": 29.091229913147885,
+      "within_2_arcsec": 0
+    },
+    "ogle_acep": {
+      "status": "completed",
+      "rows": 148,
+      "nearest_id": "OGLE-LMC-ACEP-035",
+      "nearest_arcsec": 841.9377826446977,
+      "within_2_arcsec": 0
+    },
+    "ogle_hb": {
+      "status": "completed",
+      "rows": 439,
+      "nearest_id": "OGLE-LMC-HB-0216",
+      "nearest_arcsec": 149.325547339995,
+      "within_2_arcsec": 0
+    }
+  }
+}
