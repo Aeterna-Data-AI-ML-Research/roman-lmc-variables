@@ -94,6 +94,9 @@
   border-radius: 7px;
   background: var(--color-panel);
 }
+.discovery-thumbnail-link { display: block; }
+.discovery-thumbnail-link:hover .discovery-thumbnail { filter: brightness(1.08); }
+.discovery-thumbnail-link:focus-visible { outline: 3px solid var(--sea); outline-offset: -3px; }
 .discovery-thumbnail { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
 .discovery-card-copy {
   display: flex;
