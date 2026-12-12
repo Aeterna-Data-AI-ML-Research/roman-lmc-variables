@@ -1,7 +1,8 @@
 # Two Short-Period Signals in Roman LMC Commissioning Source WFI09-184508
 
-**Roman LMC project**\
-Commissioning discovery report · 12 December 2026
+**Moran Zavdi** · Independent Researcher, Tel Aviv, Israel · ORCID [0009-0006-0494-9741](https://orcid.org/0009-0006-0494-9741)
+
+**Keywords** · Variable stars — Delta Scuti variable stars — Large Magellanic Cloud — Space telescopes — Time series analysis — Photometry
 
 ## Abstract
 
