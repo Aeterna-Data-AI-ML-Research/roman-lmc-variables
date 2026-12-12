@@ -55,6 +55,8 @@ The worst calibrated WCS round-trip residual across 1,121 checks was 1.12e-09 px
 
 The finder marks source 820, neighbor 806, and the long-period variable OGLE-LMC-LPV-45339. Flagged pixels in the bright star’s core are masked. The phase fold shows 114 usable visits from the independent timing sequence, repeated over two plotted cycles. [Discovery record](wfi01-820/README.md) · [Manuscript](wfi01-820/MANUSCRIPT_ROMAN_WFI01_SOURCE_820.md)
 
+The [homepage finder](../../../site/images/wfi01-820-finder.png) shows a 96 × 54 native-pixel crop of the same calibrated WFI01/F146 product, `r0101802001001001081_0001_wfi01_f146_cal.asdf`. It uses a power-law stretch with exponent 0.4, masks nonzero `DQ`, and enlarges the native grid with nearest-neighbor interpolation. The clickable marker uses the product WCS at RA 80.3740844430°, Dec −69.5322668474°. The PNG metadata records the parent cutout checksum and marker position. The supplied animation and still next to the finder are artist’s illustrations.
+
 ## Reproduce
 
 Stage the hash-pinned Python 3.12 ARM64 graphics wheels listed in `config/roman-graphics-requirements.txt` under `tmp/roman-lmc-graphics/wheels/`. The render and verification containers install them offline into their private filesystems. All stages reuse the pinned science image with networking disabled, 1.5 CPU cores, a 2 GiB RAM and memory-plus-swap ceiling, one numerical thread, and read-only science inputs.
